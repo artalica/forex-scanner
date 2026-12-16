@@ -1,0 +1,15 @@
+{
+  "generated_at_utc": "2026-12-16 12:27:50",
+  "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
+  "candles_per_series": 200,
+  "pairs_requested": 1,
+  "pairs_ok": [],
+  "pairs_failed": {
+    "EURUSD": [
+      "téléchargement impossible (HTTP 503) : https://datafeed.dukascopy.com/datafeed/EURUSD/2026/06/BID_candles_hour_1.bi5"
+    ]
+  },
+  "warnings": {},
+  "last_closed_candle": {},
+  "status": "FAILED"
+}
