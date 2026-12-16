@@ -10,6 +10,15 @@ Sortie :
 
 Aucune clé API, aucun accès à un compte de trading, aucun passage d'ordre.
 
+Version 3 (erreurs HTTP 503) :
+  - journal détaillé : chaque fichier (tentatives, code HTTP, taille, durée,
+    nombre de bougies décodées) est écrit dans data/download_log.txt ;
+  - nouvelles tentatives espacées de façon croissante (5 s, 10 s, 20 s, 40 s...)
+    et respect de l'en-tête Retry-After ; pause entre deux requêtes ;
+  - les mois déjà téléchargés et clos sont conservés dans data/cache : une
+    exécution interrompue par un 503 reprend là où elle s'est arrêtée, et les
+    exécutions suivantes ne téléchargent plus que les deux derniers mois.
+
 Version 2 :
   - une bougie H4/D1 est refusée si une des bougies H1 qui la composent manque
     (fermeture du week-end prise en compte) ;
@@ -31,8 +40,10 @@ import csv
 import json
 import lzma
 import os
+import random
 import struct
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -61,6 +72,13 @@ MAX_JUMP_PCT = 5.0       # saut de prix anormal entre deux bougies (en %)
 # ces jours-là donne un avertissement et non une erreur. Modifiable.
 REDUCED_LIQUIDITY_DAYS = {(12, 24), (12, 25), (12, 26), (12, 31), (1, 1), (1, 2)}
 OUT_DIR = "data"
+CACHE_DIR = os.path.join(OUT_DIR, "cache")
+LOG_FILE = os.path.join(OUT_DIR, "download_log.txt")
+MAX_ATTEMPTS = 5          # tentatives par fichier
+REQUEST_TIMEOUT = 30      # secondes
+MIN_INTERVAL = 0.4        # pause minimale entre deux requêtes (secondes)
+MAX_FAILED_MONTHS = 3     # abandon d'une paire après N mois en échec
+WORKERS = 2               # paires traitées en parallèle
 BASE_URL = "https://datafeed.dukascopy.com/datafeed"
 
 NY = ZoneInfo("America/New_York")
@@ -97,26 +115,109 @@ def months_needed(now_utc):
     return out
 
 
+_log_lines = []
+_log_lock = threading.Lock()
+_throttle_lock = threading.Lock()
+_last_request = [0.0]
+
+
+def log(msg):
+    line = f"{datetime.now(UTC):%H:%M:%S} {msg}"
+    with _log_lock:
+        _log_lines.append(line)
+    print(line, flush=True)
+
+
+def throttle():
+    """Espace les requêtes pour ne pas surcharger le serveur."""
+    with _throttle_lock:
+        wait = _last_request[0] + MIN_INTERVAL - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last_request[0] = time.monotonic()
+
+
 def fetch_month(pair, year, month):
     """Télécharge le fichier mensuel de bougies H1. None si absent (404)."""
     # Attention : dans l'URL Dukascopy, les mois commencent à 00 (janvier = 00)
     url = f"{BASE_URL}/{pair}/{year}/{month - 1:02d}/BID_candles_hour_1.bi5"
+    tag = f"{pair} {year}-{month:02d}"
     last_err = None
-    for attempt in range(1, 5):
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        wait = None
+        t0 = time.monotonic()
         try:
-            req = urllib.request.Request(
-                url, headers={"User-Agent": "Mozilla/5.0 (forex-scanner)"}
-            )
-            with urllib.request.urlopen(req, timeout=40) as resp:
-                return resp.read()
+            throttle()
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                              "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                "Accept": "*/*",
+            })
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+                raw = resp.read()
+            log(f"{tag} tentative {attempt}/{MAX_ATTEMPTS} : HTTP 200, "
+                f"{len(raw)} octets, {time.monotonic() - t0:.1f}s")
+            return raw
         except urllib.error.HTTPError as e:
+            dur = time.monotonic() - t0
             if e.code == 404:
+                log(f"{tag} tentative {attempt}/{MAX_ATTEMPTS} : HTTP 404 (fichier absent), {dur:.1f}s")
                 return None
             last_err = f"HTTP {e.code}"
+            ra = e.headers.get("Retry-After") if e.headers else None
+            if ra and str(ra).isdigit():
+                wait = min(int(ra), 90)
+            log(f"{tag} tentative {attempt}/{MAX_ATTEMPTS} : HTTP {e.code}, {dur:.1f}s"
+                + (f", Retry-After={ra}" if ra else ""))
         except Exception as e:  # réseau, délai dépassé...
-            last_err = str(e)
-        time.sleep(2 * attempt)
+            last_err = f"{type(e).__name__}: {e}"
+            log(f"{tag} tentative {attempt}/{MAX_ATTEMPTS} : {last_err}, "
+                f"{time.monotonic() - t0:.1f}s")
+        if attempt < MAX_ATTEMPTS:
+            if wait is None:
+                wait = min(60, 5 * 2 ** (attempt - 1)) + random.uniform(0, 2)
+            time.sleep(wait)
     raise RuntimeError(f"téléchargement impossible ({last_err}) : {url}")
+
+
+def is_cacheable(year, month, now_utc):
+    """Un mois n'est mis en cache que s'il est clos depuis plus d'un mois."""
+    y, m = now_utc.year, now_utc.month
+    m -= 1
+    if m == 0:
+        y, m = y - 1, 12          # mois précédent
+    return (year, month) < (y, m)
+
+
+def cache_path(pair, year, month):
+    return os.path.join(CACHE_DIR, pair, f"{year}-{month:02d}.bi5")
+
+
+def load_month(pair, year, month, now_utc):
+    """Retourne (bougies H1 du mois, origine). Utilise le cache si possible."""
+    tag = f"{pair} {year}-{month:02d}"
+    cacheable = is_cacheable(year, month, now_utc)
+    path = cache_path(pair, year, month)
+    if cacheable and os.path.exists(path) and os.path.getsize(path) > 0:
+        try:
+            with open(path, "rb") as f:
+                candles = parse_month(pair, year, month, f.read())
+            log(f"{tag} : cache, {len(candles)} bougies H1")
+            return candles
+        except Exception as e:
+            log(f"{tag} : cache illisible ({e}), nouveau téléchargement")
+            os.remove(path)
+    raw = fetch_month(pair, year, month)
+    if raw is None:
+        return []
+    candles = parse_month(pair, year, month, raw)
+    span = f", du {candles[0]['utc']:%m-%d %H:%M} au {candles[-1]['utc']:%m-%d %H:%M} UTC" if candles else ""
+    log(f"{tag} : {len(candles)} bougies H1 décodées{span}")
+    if cacheable and raw:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(raw)
+    return candles
 
 
 def parse_month(pair, year, month, raw):
@@ -319,11 +420,19 @@ def process_pair(pair, now_utc):
     result = {"pair": pair, "errors": [], "warnings": [], "H4": [], "D1": []}
     try:
         h1 = []
+        failed = []
         for (y, m) in months_needed(now_utc):
-            raw = fetch_month(pair, y, m)
-            if raw is None:
-                continue
-            h1.extend(parse_month(pair, y, m, raw))
+            try:
+                h1.extend(load_month(pair, y, m, now_utc))
+            except Exception as e:
+                failed.append(f"{y}-{m:02d}")
+                log(f"{pair} {y}-{m:02d} : ECHEC - {e}")
+                if len(failed) >= MAX_FAILED_MONTHS:
+                    break
+        if failed:
+            result["errors"].append(
+                f"mois non téléchargés : {', '.join(failed)} (voir data/download_log.txt)")
+            return result
         # suppression des doublons, tri chronologique
         uniq = {c["utc"]: c for c in h1}
         h1 = [uniq[k] for k in sorted(uniq)]
@@ -371,7 +480,7 @@ def main():
     generated = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     print(f"Début : {now_utc:%Y-%m-%d %H:%M} UTC - {len(pairs)} paire(s) : {', '.join(pairs)}")
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         results = list(ex.map(lambda p: process_pair(p, now_utc), pairs))
 
     ok = [r for r in results if not r["errors"]]
@@ -416,6 +525,8 @@ def main():
     with open(os.path.join(OUT_DIR, "status.json"), "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
+    with open(LOG_FILE, "w", encoding="utf-8") as f:
+        f.write(f"Journal du {generated}\n" + "\n".join(_log_lines) + "\n")
     for r in ko:
         for e in r["errors"][:5]:
             print(f"::error::{r['pair']} : {e}")
