@@ -64,3 +64,18 @@ Journal du 2026-12-16T13:02:52Z
 14:27:08 EURUSD 2026-11 : 720 bougies H1 décodées, du 11-01 00:00 au 11-30 23:00 UTC
 14:27:22 EURUSD 2026-12 tentative 1/5 : HTTP 404 (fichier absent), 13.6s
 14:27:22 EURUSD : 8016 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 48}
+
+===== Exécution du 2026-12-16T18:09:27Z =====
+18:09:27 EURUSD 2026-01 : cache, 744 bougies H1
+18:09:27 EURUSD 2026-02 : cache, 672 bougies H1
+18:09:27 EURUSD 2026-03 : cache, 744 bougies H1
+18:09:27 EURUSD 2026-04 : cache, 720 bougies H1
+18:09:27 EURUSD 2026-05 : cache, 744 bougies H1
+18:09:27 EURUSD 2026-06 : cache, 720 bougies H1
+18:09:27 EURUSD 2026-07 : cache, 744 bougies H1
+18:09:27 EURUSD 2026-08 : cache, 744 bougies H1
+18:09:27 EURUSD 2026-09 : cache, 720 bougies H1
+18:09:27 EURUSD 2026-10 : cache, 744 bougies H1
+18:09:27 EURUSD 2026-11 : cache, 720 bougies H1
+18:09:44 EURUSD 2026-12 tentative 1/5 : HTTP 404 (fichier absent), 16.9s
+18:09:44 EURUSD : 8016 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 48}

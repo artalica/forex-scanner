@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-16 14:26:42",
+  "generated_at_utc": "2026-12-16 18:09:27",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 1,
   "pairs_ok": [],
   "pairs_failed": {
     "EURUSD": [
-      "données trop anciennes : dernière bougie H1 = 2026-11-30 23:00 UTC (retard 374 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-11-30 23:00 UTC (retard 378 h)"
     ]
   },
   "warnings": {},
