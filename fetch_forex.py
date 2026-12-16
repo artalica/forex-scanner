@@ -10,6 +10,21 @@ Sortie :
 
 Aucune clé API, aucun accès à un compte de trading, aucun passage d'ordre.
 
+Version 4 (données réelles Dukascopy) :
+  - les fichiers mensuels contiennent 24 enregistrements par jour calendaire,
+    y compris marché fermé : les enregistrements "plats à volume nul"
+    (open = high = low = close, volume 0) sont reconnus comme du remplissage et
+    écartés ; ils ne comptent jamais comme des bougies de marché ;
+  - les trous d'ouverture et de fermeture hebdomadaires sont conservés tels
+    quels (non comblés, sans erreur) ; seul un trou EN COURS de semaine de
+    marché est une erreur ;
+  - un mois n'est mis en cache qu'une fois définitivement clos (2 jours après
+    la fin du mois) ; seul le mois en cours est téléchargé chaque jour ;
+  - budget de temps (TIME_BUDGET_MIN) : l'exécution s'arrête proprement,
+    conserve le cache et peut être relancée pour reprendre ;
+  - le journal est complété à chaque exécution (statistiques sur les
+    enregistrements de week-end incluses).
+
 Version 3 (erreurs HTTP 503) :
   - journal détaillé : chaque fichier (tentatives, code HTTP, taille, durée,
     nombre de bougies décodées) est écrit dans data/download_log.txt ;
@@ -79,6 +94,9 @@ REQUEST_TIMEOUT = 30      # secondes
 MIN_INTERVAL = 0.4        # pause minimale entre deux requêtes (secondes)
 MAX_FAILED_MONTHS = 3     # abandon d'une paire après N mois en échec
 WORKERS = 2               # paires traitées en parallèle
+FINAL_AFTER_DAYS = 2      # un mois est "définitif" 2 jours après sa fin
+TIME_BUDGET_MIN = float(os.environ.get("TIME_BUDGET_MIN", "15"))  # durée max d'une exécution
+LOG_MAX_BYTES = 200_000   # le journal est tronqué au-delà
 BASE_URL = "https://datafeed.dukascopy.com/datafeed"
 
 NY = ZoneInfo("America/New_York")
@@ -115,6 +133,11 @@ def months_needed(now_utc):
     return out
 
 
+class DeadlineExceeded(RuntimeError):
+    """Budget de temps de l'exécution épuisé."""
+
+
+_deadline = [None]   # instant limite (time.monotonic) ; None = pas de limite
 _log_lines = []
 _log_lock = threading.Lock()
 _throttle_lock = threading.Lock()
@@ -145,6 +168,8 @@ def fetch_month(pair, year, month):
     last_err = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         wait = None
+        if _deadline[0] is not None and time.monotonic() > _deadline[0]:
+            raise DeadlineExceeded("temps imparti épuisé (relancer : la reprise se fait depuis le cache)")
         t0 = time.monotonic()
         try:
             throttle()
@@ -181,12 +206,26 @@ def fetch_month(pair, year, month):
 
 
 def is_cacheable(year, month, now_utc):
-    """Un mois n'est mis en cache que s'il est clos depuis plus d'un mois."""
-    y, m = now_utc.year, now_utc.month
-    m -= 1
-    if m == 0:
-        y, m = y - 1, 12          # mois précédent
-    return (year, month) < (y, m)
+    """
+    Un mois n'est mis en cache qu'une fois définitivement clos : FINAL_AFTER_DAYS
+    jours après sa fin. Le mois en cours (et celui qui vient de finir) sont
+    donc retéléchargés ; les mois plus anciens ne le sont plus.
+    """
+    ny, nm = (year + 1, 1) if month == 12 else (year, month + 1)
+    final_at = datetime(ny, nm, 1, tzinfo=UTC) + timedelta(days=FINAL_AFTER_DAYS)
+    return now_utc >= final_at
+
+
+def prune_cache(pair, now_utc):
+    """Supprime les fichiers du cache devenus inutiles (hors période utile)."""
+    d = os.path.join(CACHE_DIR, pair)
+    if not os.path.isdir(d):
+        return
+    keep = {f"{y}-{m:02d}.bi5" for (y, m) in months_needed(now_utc)}
+    for name in os.listdir(d):
+        if name not in keep:
+            os.remove(os.path.join(d, name))
+            log(f"{pair} : cache {name} supprimé (hors période utile)")
 
 
 def cache_path(pair, year, month):
@@ -247,38 +286,92 @@ def bucket_start(server_dt, hours):
                              second=0, microsecond=0)
 
 
-def aggregate(h1, hours, now_server):
+def is_filler(c):
+    """Enregistrement de remplissage : prix identiques et volume nul."""
+    return c["volume"] == 0 and c["open"] == c["high"] == c["low"] == c["close"]
+
+
+def split_filler(h1):
     """
-    Regroupe les H1 en H4 (hours=4) ou D1 (hours=24).
-    - Le marché est fermé du samedi 00:00 au lundi 00:00 (heure serveur) :
-      aucune bougie n'est attendue ni acceptée sur ces créneaux.
-    - Chaque bougie indique les heures H1 manquantes ("missing").
-    - Seules les bougies clôturées sont conservées.
-    Retourne (liste des N dernières bougies, nombre de H1 ignorées le week-end).
+    Sépare les vraies bougies des enregistrements de remplissage et établit
+    des statistiques sur leur nature, notamment le week-end (heure serveur).
     """
-    buckets = {}
-    ignored = 0
+    real = []
+    stats = {"records": len(h1), "filler": 0, "filler_on_weekend": 0,
+             "real_on_weekend": 0, "records_on_weekend": 0,
+             "weekly_first_real_hour": {}}
+    first_of_week = {}
     for c in h1:
         s = to_server(c["utc"])
-        if s.weekday() >= 5:          # samedi / dimanche (heure serveur)
+        weekend = s.weekday() >= 5
+        stats["records_on_weekend"] += weekend
+        if is_filler(c):
+            stats["filler"] += 1
+            stats["filler_on_weekend"] += weekend
+            continue
+        if weekend:
+            stats["real_on_weekend"] += 1
+        else:
+            key = s.isocalendar()[:2]
+            if key not in first_of_week or s < first_of_week[key]:
+                first_of_week[key] = s
+        real.append(c)
+    for s in first_of_week.values():
+        label = f"{s.strftime('%a')} {s.hour:02d}h"
+        stats["weekly_first_real_hour"][label] = stats["weekly_first_real_hour"].get(label, 0) + 1
+    return real, stats
+
+
+def aggregate(h1, hours, now_server):
+    """
+    Regroupe les vraies bougies H1 en H4 (hours=4) ou D1 (hours=24).
+    - Samedi et dimanche (heure serveur) : marché fermé, rien n'est retenu.
+    - Pour chaque semaine, la plage attendue va de la première à la dernière
+      bougie réelle de la semaine : les trous d'ouverture et de fermeture
+      hebdomadaires sont conservés tels quels. Seule une heure absente à
+      l'INTÉRIEUR de cette plage est signalée ("missing").
+    - Pour la semaine en cours, la plage s'étend jusqu'à la dernière heure
+      clôturée, afin de détecter un retard de publication.
+    - Seules les bougies clôturées sont conservées.
+    Retourne (liste des N dernières bougies, nombre de H1 réelles ignorées le week-end).
+    """
+    ignored = 0
+    slots = {}
+    for c in h1:
+        s = to_server(c["utc"])
+        if s.weekday() >= 5:
             ignored += 1
             continue
-        start = bucket_start(s, hours)
-        if start not in buckets:
-            buckets[start] = {"utc": c["utc"] - (s - start), "rows": {}}
-        slot = s.replace(minute=0, second=0, microsecond=0)
-        buckets[start]["rows"][slot] = c
+        slots[s.replace(minute=0, second=0, microsecond=0)] = c
+    week_range = {}
+    for s in slots:
+        k = s.isocalendar()[:2]
+        lo, hi = week_range.get(k, (s, s))
+        week_range[k] = (min(lo, s), max(hi, s))
+    if week_range and now_server.weekday() < 5:
+        last_closed = now_server.replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)
+        k = last_closed.isocalendar()[:2]
+        if k == max(week_range):
+            lo, hi = week_range[k]
+            week_range[k] = (lo, max(hi, last_closed))
+
+    buckets = {}
+    for s, c in slots.items():
+        buckets.setdefault(bucket_start(s, hours), {})[s] = c
     out = []
     for start in sorted(buckets):
         if start + timedelta(hours=hours) > now_server:
             continue  # bougie encore en cours : exclue
-        slots = buckets[start]["rows"]
-        rows = [slots[k] for k in sorted(slots)]
+        have = buckets[start]
+        rows = [have[k] for k in sorted(have)]
+        lo, hi = week_range[start.isocalendar()[:2]]
         missing = [start + timedelta(hours=k) for k in range(hours)
-                   if (start + timedelta(hours=k)) not in slots]
+                   if (start + timedelta(hours=k)) not in have
+                   and lo <= start + timedelta(hours=k) <= hi]
+        first = min(have)
         out.append({
             "server": start,
-            "utc": buckets[start]["utc"],
+            "utc": have[first]["utc"] - (first - start),
             "open": rows[0]["open"],
             "high": max(r["high"] for r in rows),
             "low": min(r["low"] for r in rows),
@@ -417,13 +510,18 @@ def check_series(rows, tf, hours, now_server):
 # Traitement d'une paire
 # --------------------------------------------------------------------------
 def process_pair(pair, now_utc):
-    result = {"pair": pair, "errors": [], "warnings": [], "H4": [], "D1": []}
+    result = {"pair": pair, "errors": [], "warnings": [], "H4": [], "D1": [], "stats": {}}
     try:
+        prune_cache(pair, now_utc)
         h1 = []
         failed = []
         for (y, m) in months_needed(now_utc):
             try:
                 h1.extend(load_month(pair, y, m, now_utc))
+            except DeadlineExceeded as e:
+                failed.append(f"{y}-{m:02d}")
+                log(f"{pair} {y}-{m:02d} : {e}")
+                break
             except Exception as e:
                 failed.append(f"{y}-{m:02d}")
                 log(f"{pair} {y}-{m:02d} : ECHEC - {e}")
@@ -431,12 +529,19 @@ def process_pair(pair, now_utc):
                     break
         if failed:
             result["errors"].append(
-                f"mois non téléchargés : {', '.join(failed)} (voir data/download_log.txt)")
+                f"mois non téléchargés : {', '.join(failed)} (voir data/download_log.txt ; "
+                f"relancer pour reprendre depuis le cache)")
             return result
         # suppression des doublons, tri chronologique
         uniq = {c["utc"]: c for c in h1}
         h1 = [uniq[k] for k in sorted(uniq)]
         h1 = [c for c in h1 if c["utc"] < now_utc]
+        h1, stats = split_filler(h1)
+        result["stats"] = stats
+        log(f"{pair} : {stats['records']} enregistrements, dont {stats['filler']} de remplissage "
+            f"(plats, volume nul) ; week-end : {stats['records_on_weekend']} enregistrements, "
+            f"{stats['filler_on_weekend']} de remplissage, {stats['real_on_weekend']} réels ; "
+            f"1re bougie réelle de la semaine : {stats['weekly_first_real_hour']}")
 
         result["errors"] += check_h1(h1, now_utc)
         if result["errors"]:
@@ -448,7 +553,7 @@ def process_pair(pair, now_utc):
             result[tf] = rows
             if ignored and tf == "H4":
                 result["warnings"].append(
-                    f"{ignored} bougie(s) H1 ignorée(s) car situées sur la fermeture du week-end")
+                    f"{ignored} bougie(s) H1 réelle(s) ignorée(s) car situées sur la fermeture du week-end")
             errs, warns = check_series(rows, tf, hours, now_server)
             result["errors"] += errs
             result["warnings"] += warns
@@ -478,6 +583,7 @@ def main():
     if os.path.exists(old_csv):
         os.remove(old_csv)
     generated = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    _deadline[0] = time.monotonic() + TIME_BUDGET_MIN * 60
 
     print(f"Début : {now_utc:%Y-%m-%d %H:%M} UTC - {len(pairs)} paire(s) : {', '.join(pairs)}")
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
@@ -494,6 +600,7 @@ def main():
         "pairs_ok": [r["pair"] for r in ok],
         "pairs_failed": {r["pair"]: r["errors"][:10] for r in ko},
         "warnings": {r["pair"]: r["warnings"] for r in results if r["warnings"]},
+        "record_stats": {r["pair"]: r["stats"] for r in results if r["stats"]},
         "last_closed_candle": {},
         "status": "OK" if not ko else ("PARTIAL" if ok else "FAILED"),
     }
@@ -525,8 +632,12 @@ def main():
     with open(os.path.join(OUT_DIR, "status.json"), "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
+    previous = ""
+    if os.path.exists(LOG_FILE) and os.path.getsize(LOG_FILE) < LOG_MAX_BYTES:
+        with open(LOG_FILE, encoding="utf-8") as f:
+            previous = f.read()
     with open(LOG_FILE, "w", encoding="utf-8") as f:
-        f.write(f"Journal du {generated}\n" + "\n".join(_log_lines) + "\n")
+        f.write(previous + f"\n===== Exécution du {generated} =====\n" + "\n".join(_log_lines) + "\n")
     for r in ko:
         for e in r["errors"][:5]:
             print(f"::error::{r['pair']} : {e}")
