@@ -79,3 +79,23 @@ Journal du 2026-12-16T13:02:52Z
 18:09:27 EURUSD 2026-11 : cache, 720 bougies H1
 18:09:44 EURUSD 2026-12 tentative 1/5 : HTTP 404 (fichier absent), 16.9s
 18:09:44 EURUSD : 8016 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 48}
+
+===== Exécution du 2026-12-16T18:21:25Z (version 5.1 (reconstruction M1 du mois en cours, 2026-12-16)) =====
+18:21:25 Programme fetch_forex.py - version 5.1 (reconstruction M1 du mois en cours, 2026-12-16)
+18:21:25 EURUSD 2026-01 : cache, 744 bougies H1
+18:21:25 EURUSD 2026-02 : cache, 672 bougies H1
+18:21:25 EURUSD 2026-03 : cache, 744 bougies H1
+18:21:25 EURUSD 2026-04 : cache, 720 bougies H1
+18:21:25 EURUSD 2026-05 : cache, 744 bougies H1
+18:21:25 EURUSD 2026-06 : cache, 720 bougies H1
+18:21:25 EURUSD 2026-07 : cache, 744 bougies H1
+18:21:25 EURUSD 2026-08 : cache, 744 bougies H1
+18:21:25 EURUSD 2026-09 : cache, 720 bougies H1
+18:21:25 EURUSD 2026-10 : cache, 744 bougies H1
+18:21:25 EURUSD 2026-11 : cache, 720 bougies H1
+18:21:26 EURUSD 2026-12 tentative 1/5 : HTTP 503, 0.5s
+18:21:31 EURUSD 2026-12 tentative 2/5 : HTTP 503, 0.3s
+18:21:42 EURUSD 2026-12 tentative 3/5 : HTTP 503, 0.4s
+18:22:32 EURUSD 2026-12 tentative 4/5 : TimeoutError: The read operation timed out, 30.3s
+18:23:35 EURUSD 2026-12 tentative 5/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 22.2s
+18:23:35 EURUSD 2026-12 : ECHEC - téléchargement impossible (URLError: <urlopen error [Errno 104] Connection reset by peer>) : https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/BID_candles_hour_1.bi5
