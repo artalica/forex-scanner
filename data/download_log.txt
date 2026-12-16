@@ -1,0 +1,49 @@
+Journal du 2026-12-16T13:02:52Z
+13:03:27 EURUSD 2026-01 tentative 1/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 34.3s
+13:03:48 EURUSD 2026-01 tentative 2/5 : HTTP 200, 6008 octets, 15.9s
+13:03:48 EURUSD 2026-01 : 744 bougies H1 décodées, du 01-01 00:00 au 01-31 23:00 UTC
+13:04:04 EURUSD 2026-02 tentative 1/5 : HTTP 200, 5752 octets, 16.3s
+13:04:04 EURUSD 2026-02 : 672 bougies H1 décodées, du 02-01 00:00 au 02-28 23:00 UTC
+13:04:16 EURUSD 2026-03 tentative 1/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 12.2s
+13:04:48 EURUSD 2026-03 tentative 2/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 25.0s
+13:05:10 EURUSD 2026-03 tentative 3/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 11.9s
+13:06:01 EURUSD 2026-03 tentative 4/5 : URLError: <urlopen error timed out>, 30.1s
+13:06:59 EURUSD 2026-03 tentative 5/5 : HTTP 200, 6647 octets, 17.0s
+13:06:59 EURUSD 2026-03 : 744 bougies H1 décodées, du 03-01 00:00 au 03-31 23:00 UTC
+13:07:17 EURUSD 2026-04 tentative 1/5 : HTTP 200, 6500 octets, 17.6s
+13:07:17 EURUSD 2026-04 : 720 bougies H1 décodées, du 04-01 00:00 au 04-30 23:00 UTC
+13:07:47 EURUSD 2026-05 tentative 1/5 : URLError: <urlopen error timed out>, 30.1s
+13:07:53 EURUSD 2026-05 tentative 2/5 : HTTP 503, 0.4s
+13:08:05 EURUSD 2026-05 tentative 3/5 : HTTP 503, 0.4s
+13:08:26 EURUSD 2026-05 tentative 4/5 : HTTP 503, 0.4s
+13:09:31 EURUSD 2026-05 tentative 5/5 : HTTP 200, 6167 octets, 23.9s
+13:09:31 EURUSD 2026-05 : 744 bougies H1 décodées, du 05-01 00:00 au 05-31 23:00 UTC
+13:09:47 EURUSD 2026-06 tentative 1/5 : HTTP 200, 6385 octets, 15.9s
+13:09:47 EURUSD 2026-06 : 720 bougies H1 décodées, du 06-01 00:00 au 06-30 23:00 UTC
+13:09:56 EURUSD 2026-07 tentative 1/5 : HTTP 503, 8.7s
+13:10:19 EURUSD 2026-07 tentative 2/5 : HTTP 503, 17.6s
+13:11:01 EURUSD 2026-07 tentative 3/5 : URLError: <urlopen error timed out>, 30.1s
+13:11:48 EURUSD 2026-07 tentative 4/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 26.2s
+13:12:43 EURUSD 2026-07 tentative 5/5 : HTTP 200, 6526 octets, 15.3s
+13:12:43 EURUSD 2026-07 : 744 bougies H1 décodées, du 07-01 00:00 au 07-31 23:00 UTC
+13:13:06 EURUSD 2026-08 tentative 1/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 22.9s
+13:13:41 EURUSD 2026-08 tentative 2/5 : URLError: <urlopen error timed out>, 30.0s
+13:14:12 EURUSD 2026-08 tentative 3/5 : HTTP 200, 6009 octets, 20.1s
+13:14:12 EURUSD 2026-08 : 744 bougies H1 décodées, du 08-01 00:00 au 08-31 23:00 UTC
+13:14:21 EURUSD 2026-09 tentative 1/5 : HTTP 200, 6303 octets, 9.7s
+13:14:21 EURUSD 2026-09 : 720 bougies H1 décodées, du 09-01 00:00 au 09-30 23:00 UTC
+13:14:22 EURUSD 2026-10 tentative 1/5 : HTTP 503, 0.4s
+13:14:59 EURUSD 2026-10 tentative 2/5 : TimeoutError: The read operation timed out, 30.3s
+13:15:40 EURUSD 2026-10 tentative 3/5 : TimeoutError: The read operation timed out, 30.3s
+13:16:13 EURUSD 2026-10 tentative 4/5 : HTTP 503, 12.4s
+13:16:55 EURUSD 2026-10 tentative 5/5 : HTTP 503, 0.4s
+13:16:55 EURUSD 2026-10 : ECHEC - téléchargement impossible (HTTP 503) : https://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/BID_candles_hour_1.bi5
+13:16:56 EURUSD 2026-11 tentative 1/5 : HTTP 503, 0.4s
+13:17:02 EURUSD 2026-11 tentative 2/5 : HTTP 503, 0.4s
+13:17:20 EURUSD 2026-11 tentative 3/5 : HTTP 503, 7.6s
+13:18:07 EURUSD 2026-11 tentative 4/5 : HTTP 200, 6180 octets, 26.2s
+13:18:07 EURUSD 2026-11 : 720 bougies H1 décodées, du 11-01 00:00 au 11-30 23:00 UTC
+13:18:32 EURUSD 2026-12 tentative 1/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 25.0s
+13:18:49 EURUSD 2026-12 tentative 2/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 11.8s
+13:19:42 EURUSD 2026-12 tentative 3/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 41.9s
+13:20:12 EURUSD 2026-12 tentative 4/5 : HTTP 404 (fichier absent), 8.3s
