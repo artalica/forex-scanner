@@ -10,6 +10,23 @@ Sortie :
 
 Aucune clé API, aucun accès à un compte de trading, aucun passage d'ordre.
 
+Version 5.1 : le numéro de version est inscrit au démarrage du journal
+  (ligne "Programme fetch_forex.py - version ..."), dans l'en-tête de chaque
+  exécution de data/download_log.txt, dans data/status.json ("program_version")
+  et dans les annotations de l'exécution GitHub.
+
+Version 5 (mois en cours indisponible en H1) :
+  - le fichier mensuel H1 d'un mois en cours (ou tout juste terminé) peut être
+    absent (HTTP 404) : les bougies H1 sont alors reconstruites depuis les
+    fichiers JOURNALIERS M1 (data/cache/<paire>/days) ;
+  - une heure n'est reconstruite que si elle est entièrement écoulée ; les
+    minutes de remplissage (plates, volume nul) sont écartées ;
+  - un jour de semaine dont le fichier M1 est absent, ou une dernière heure non
+    publiée, restent détectés par les mêmes contrôles de trous et de fraîcheur
+    (aucun critère assoupli) ;
+  - les jours déjà clos sont mis en cache ; seuls les 2 derniers jours sont
+    retéléchargés.
+
 Version 4 (données réelles Dukascopy) :
   - les fichiers mensuels contiennent 24 enregistrements par jour calendaire,
     y compris marché fermé : les enregistrements "plats à volume nul"
@@ -79,6 +96,7 @@ ALL_PAIRS = [
     "CHFJPY",
 ]
 
+PROGRAM_VERSION = "5.1 (reconstruction M1 du mois en cours, 2026-12-16)"
 N_CANDLES = 200          # nombre de bougies clôturées à conserver
 HISTORY_DAYS = 330       # profondeur de téléchargement (D1 : 200 jours ouvrés)
 MAX_LAG_HOURS = 6        # retard maximal toléré sur la dernière bougie H1
@@ -97,6 +115,7 @@ WORKERS = 2               # paires traitées en parallèle
 FINAL_AFTER_DAYS = 2      # un mois est "définitif" 2 jours après sa fin
 TIME_BUDGET_MIN = float(os.environ.get("TIME_BUDGET_MIN", "15"))  # durée max d'une exécution
 LOG_MAX_BYTES = 200_000   # le journal est tronqué au-delà
+MIN_MINUTES_PER_HOUR = 30  # sous ce seuil, une H1 reconstruite depuis M1 donne un avertissement
 BASE_URL = "https://datafeed.dukascopy.com/datafeed"
 
 NY = ZoneInfo("America/New_York")
@@ -160,11 +179,8 @@ def throttle():
         _last_request[0] = time.monotonic()
 
 
-def fetch_month(pair, year, month):
-    """Télécharge le fichier mensuel de bougies H1. None si absent (404)."""
-    # Attention : dans l'URL Dukascopy, les mois commencent à 00 (janvier = 00)
-    url = f"{BASE_URL}/{pair}/{year}/{month - 1:02d}/BID_candles_hour_1.bi5"
-    tag = f"{pair} {year}-{month:02d}"
+def fetch_url(url, tag):
+    """Télécharge une URL Dukascopy avec nouvelles tentatives. None si absente (404)."""
     last_err = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         wait = None
@@ -205,6 +221,116 @@ def fetch_month(pair, year, month):
     raise RuntimeError(f"téléchargement impossible ({last_err}) : {url}")
 
 
+def fetch_month(pair, year, month):
+    """Fichier mensuel de bougies H1. None si absent (404)."""
+    # Attention : dans l'URL Dukascopy, les mois commencent à 00 (janvier = 00)
+    url = f"{BASE_URL}/{pair}/{year}/{month - 1:02d}/BID_candles_hour_1.bi5"
+    return fetch_url(url, f"{pair} {year}-{month:02d}")
+
+
+def fetch_day(pair, date):
+    """Fichier journalier de bougies M1. None si absent (404)."""
+    # Mois à partir de 00, jours à partir de 01
+    url = f"{BASE_URL}/{pair}/{date.year}/{date.month - 1:02d}/{date.day:02d}/BID_candles_min_1.bi5"
+    return fetch_url(url, f"{pair} {date:%Y-%m-%d} M1")
+
+
+def prev_month(now_utc):
+    return (now_utc.year - 1, 12) if now_utc.month == 1 else (now_utc.year, now_utc.month - 1)
+
+
+def day_cache_path(pair, date):
+    return os.path.join(CACHE_DIR, pair, "days", f"{date:%Y-%m-%d}.bi5")
+
+
+def load_day(pair, date, now_utc):
+    """Retourne (minutes, origine) avec origine = 'cache' | 'reseau' | 'absent'."""
+    label = f"{pair} {date:%Y-%m-%d} M1"
+    cacheable = now_utc >= date + timedelta(days=FINAL_AFTER_DAYS)
+    path = day_cache_path(pair, date)
+    if cacheable and os.path.exists(path) and os.path.getsize(path) > 0:
+        try:
+            with open(path, "rb") as f:
+                return parse_records(pair, date, f.read(), label), "cache"
+        except Exception as e:
+            log(f"{label} : cache illisible ({e}), nouveau téléchargement")
+            os.remove(path)
+    raw = fetch_day(pair, date)
+    if raw is None:
+        return [], "absent"
+    minutes = parse_records(pair, date, raw, label)
+    if cacheable and raw:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(raw)
+    return minutes, "reseau"
+
+
+def minutes_to_h1(minutes, now_utc):
+    """
+    Construit des bougies H1 à partir de bougies M1. Les minutes de remplissage
+    sont écartées ; une heure non entièrement écoulée n'est jamais produite.
+    Retourne (bougies H1, nombre de minutes de remplissage écartées).
+    """
+    groups, filler = {}, 0
+    for c in minutes:
+        if c["volume"] == 0 and c["open"] == c["high"] == c["low"] == c["close"]:
+            filler += 1
+            continue
+        hs = c["utc"].replace(minute=0, second=0, microsecond=0)
+        groups.setdefault(hs, []).append(c)
+    out = []
+    for hs in sorted(groups):
+        if hs + timedelta(hours=1) > now_utc:
+            continue
+        rows = sorted(groups[hs], key=lambda r: r["utc"])
+        out.append({
+            "utc": hs,
+            "open": rows[0]["open"], "high": max(r["high"] for r in rows),
+            "low": min(r["low"] for r in rows), "close": rows[-1]["close"],
+            "volume": sum(r["volume"] for r in rows), "n_min": len(rows),
+        })
+    return out, filler
+
+
+def load_days(pair, year, month, now_utc):
+    """Reconstruit les H1 d'un mois depuis les fichiers journaliers M1."""
+    tag = f"{pair} {year}-{month:02d}"
+    nxt = datetime(year + (month == 12), month % 12 + 1, 1, tzinfo=UTC)
+    d = datetime(year, month, 1, tzinfo=UTC)
+    minutes, counts = [], {"cache": 0, "reseau": 0, "absent": 0}
+    while d < nxt and d <= now_utc:
+        if d.weekday() != 5:          # samedi UTC : marché toujours fermé
+            recs, origin = load_day(pair, d, now_utc)
+            minutes.extend(recs)
+            counts[origin] += 1
+            if origin == "absent" and d.weekday() < 5:
+                log(f"{pair} {d:%Y-%m-%d} : fichier M1 absent (HTTP 404)")
+        d += timedelta(days=1)
+    h1, filler = minutes_to_h1(minutes, now_utc)
+    span = f", du {h1[0]['utc']:%m-%d %H:%M} au {h1[-1]['utc']:%m-%d %H:%M} UTC" if h1 else ""
+    log(f"{tag} : reconstruit depuis M1 - {counts['reseau']} fichier(s) téléchargé(s), "
+        f"{counts['cache']} en cache, {counts['absent']} absent(s) ; {len(h1)} bougies H1{span} ; "
+        f"{filler} minutes de remplissage écartées")
+    return h1
+
+
+def prune_days(pair, now_utc):
+    d = os.path.join(CACHE_DIR, pair, "days")
+    if not os.path.isdir(d):
+        return
+    for name in os.listdir(d):
+        try:
+            y, m = int(name[:4]), int(name[5:7])
+        except ValueError:
+            continue
+        if (y, m) < prev_month(now_utc) or os.path.exists(cache_path(pair, y, m)):
+            os.remove(os.path.join(d, name))
+            log(f"{pair} : cache jour {name} supprimé (mois couvert ou hors période)")
+    if not os.listdir(d):
+        os.rmdir(d)
+
+
 def is_cacheable(year, month, now_utc):
     """
     Un mois n'est mis en cache qu'une fois définitivement clos : FINAL_AFTER_DAYS
@@ -223,9 +349,12 @@ def prune_cache(pair, now_utc):
         return
     keep = {f"{y}-{m:02d}.bi5" for (y, m) in months_needed(now_utc)}
     for name in os.listdir(d):
+        if os.path.isdir(os.path.join(d, name)):
+            continue
         if name not in keep:
             os.remove(os.path.join(d, name))
             log(f"{pair} : cache {name} supprimé (hors période utile)")
+    prune_days(pair, now_utc)
 
 
 def cache_path(pair, year, month):
@@ -248,6 +377,9 @@ def load_month(pair, year, month, now_utc):
             os.remove(path)
     raw = fetch_month(pair, year, month)
     if raw is None:
+        if (year, month) >= prev_month(now_utc):
+            log(f"{tag} : fichier mensuel H1 absent (HTTP 404) ; reconstruction depuis les fichiers journaliers M1")
+            return load_days(pair, year, month, now_utc)
         return []
     candles = parse_month(pair, year, month, raw)
     span = f", du {candles[0]['utc']:%m-%d %H:%M} au {candles[-1]['utc']:%m-%d %H:%M} UTC" if candles else ""
@@ -259,24 +391,28 @@ def load_month(pair, year, month, now_utc):
     return candles
 
 
-def parse_month(pair, year, month, raw):
-    """Décompresse et décode un fichier mensuel -> liste de bougies H1."""
+def parse_records(pair, base, raw, label):
+    """Décompresse et décode un fichier Dukascopy (mensuel H1 ou journalier M1)."""
     if not raw:
         return []
     data = lzma.LZMADecompressor(format=lzma.FORMAT_AUTO).decompress(raw)
     if len(data) % RECORD.size != 0:
-        raise ValueError(f"fichier {year}-{month:02d} corrompu (taille inattendue)")
-    base = datetime(year, month, 1, tzinfo=UTC)
+        raise ValueError(f"fichier {label} corrompu (taille inattendue)")
     div = price_divisor(pair)
-    candles = []
+    out = []
     for off in range(0, len(data), RECORD.size):
         secs, o, c, l, h, v = RECORD.unpack_from(data, off)
-        candles.append({
+        out.append({
             "utc": base + timedelta(seconds=secs),
             "open": o / div, "high": h / div, "low": l / div, "close": c / div,
             "volume": float(v),
         })
-    return candles
+    return out
+
+
+def parse_month(pair, year, month, raw):
+    """Fichier mensuel -> liste de bougies H1."""
+    return parse_records(pair, datetime(year, month, 1, tzinfo=UTC), raw, f"{year}-{month:02d}")
 
 
 def bucket_start(server_dt, hours):
@@ -537,6 +673,15 @@ def process_pair(pair, now_utc):
         h1 = [uniq[k] for k in sorted(uniq)]
         h1 = [c for c in h1 if c["utc"] < now_utc]
         h1, stats = split_filler(h1)
+        stats["h1_from_m1"] = sum(1 for c in h1 if "n_min" in c)
+        thin = [c for c in h1 if c.get("n_min", MIN_MINUTES_PER_HOUR) < MIN_MINUTES_PER_HOUR]
+        if stats["h1_from_m1"]:
+            log(f"{pair} : {stats['h1_from_m1']} bougies H1 reconstruites depuis M1")
+        if thin:
+            ex = ", ".join(f"{c['utc']:%m-%d %H:%M} ({c['n_min']} min)" for c in thin[:4])
+            result["warnings"].append(
+                f"{len(thin)} bougie(s) H1 reconstruite(s) depuis M1 avec moins de "
+                f"{MIN_MINUTES_PER_HOUR} minutes réelles - ex. {ex} (UTC)")
         result["stats"] = stats
         log(f"{pair} : {stats['records']} enregistrements, dont {stats['filler']} de remplissage "
             f"(plats, volume nul) ; week-end : {stats['records_on_weekend']} enregistrements, "
@@ -585,6 +730,8 @@ def main():
     generated = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     _deadline[0] = time.monotonic() + TIME_BUDGET_MIN * 60
 
+    log(f"Programme fetch_forex.py - version {PROGRAM_VERSION}")
+    print(f"::notice title=Version du programme::fetch_forex.py {PROGRAM_VERSION}")
     print(f"Début : {now_utc:%Y-%m-%d %H:%M} UTC - {len(pairs)} paire(s) : {', '.join(pairs)}")
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
         results = list(ex.map(lambda p: process_pair(p, now_utc), pairs))
@@ -593,6 +740,7 @@ def main():
     ko = [r for r in results if r["errors"]]
 
     status = {
+        "program_version": PROGRAM_VERSION,
         "generated_at_utc": now_utc.strftime("%Y-%m-%d %H:%M:%S"),
         "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
         "candles_per_series": N_CANDLES,
@@ -637,7 +785,7 @@ def main():
         with open(LOG_FILE, encoding="utf-8") as f:
             previous = f.read()
     with open(LOG_FILE, "w", encoding="utf-8") as f:
-        f.write(previous + f"\n===== Exécution du {generated} =====\n" + "\n".join(_log_lines) + "\n")
+        f.write(previous + f"\n===== Exécution du {generated} (version {PROGRAM_VERSION}) =====\n" + "\n".join(_log_lines) + "\n")
     for r in ko:
         for e in r["errors"][:5]:
             print(f"::error::{r['pair']} : {e}")
