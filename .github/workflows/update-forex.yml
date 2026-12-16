@@ -1,0 +1,56 @@
+
+name: Mise à jour des données Forex
+
+on:
+  # Exécution automatique chaque jour à 04h17 UTC
+  # = 05h17 (hiver) ou 06h17 (été) en France, donc avant 8 h même avec un retard de GitHub
+  schedule:
+    - cron: "17 4 * * *"
+  # Lancement manuel depuis l'onglet Actions (bouton "Run workflow")
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "Paires à traiter : ALL ou une liste (ex. EURUSD,GBPUSD)"
+        default: "EURUSD"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forex-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Télécharger et contrôler les données
+        env:
+          # ESSAI : seule la paire EURUSD est traitée.
+          # Après validation, remplacer EURUSD par ALL sur la ligne ci-dessous.
+          PAIRS: ${{ github.event.inputs.pairs || 'EURUSD' }}
+        run: python fetch_forex.py
+
+      - name: Publier les fichiers mis à jour
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data
+          git add data
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+          else
+            git commit -m "Données Forex du $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
