@@ -80,22 +80,47 @@ Journal du 2026-12-16T13:02:52Z
 18:09:44 EURUSD 2026-12 tentative 1/5 : HTTP 404 (fichier absent), 16.9s
 18:09:44 EURUSD : 8016 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 48}
 
-===== Exécution du 2026-12-16T18:21:25Z (version 5.1 (reconstruction M1 du mois en cours, 2026-12-16)) =====
-18:21:25 Programme fetch_forex.py - version 5.1 (reconstruction M1 du mois en cours, 2026-12-16)
-18:21:25 EURUSD 2026-01 : cache, 744 bougies H1
-18:21:25 EURUSD 2026-02 : cache, 672 bougies H1
-18:21:25 EURUSD 2026-03 : cache, 744 bougies H1
-18:21:25 EURUSD 2026-04 : cache, 720 bougies H1
-18:21:25 EURUSD 2026-05 : cache, 744 bougies H1
-18:21:25 EURUSD 2026-06 : cache, 720 bougies H1
-18:21:25 EURUSD 2026-07 : cache, 744 bougies H1
-18:21:25 EURUSD 2026-08 : cache, 744 bougies H1
-18:21:25 EURUSD 2026-09 : cache, 720 bougies H1
-18:21:25 EURUSD 2026-10 : cache, 744 bougies H1
-18:21:25 EURUSD 2026-11 : cache, 720 bougies H1
-18:21:26 EURUSD 2026-12 tentative 1/5 : HTTP 503, 0.5s
-18:21:31 EURUSD 2026-12 tentative 2/5 : HTTP 503, 0.3s
-18:21:42 EURUSD 2026-12 tentative 3/5 : HTTP 503, 0.4s
-18:22:32 EURUSD 2026-12 tentative 4/5 : TimeoutError: The read operation timed out, 30.3s
-18:23:35 EURUSD 2026-12 tentative 5/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 22.2s
-18:23:35 EURUSD 2026-12 : ECHEC - téléchargement impossible (URLError: <urlopen error [Errno 104] Connection reset by peer>) : https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/BID_candles_hour_1.bi5
+===== Exécution du 2026-12-16T18:23:43Z (version 5.1 (reconstruction M1 du mois en cours, 2026-12-16)) =====
+18:23:43 Programme fetch_forex.py - version 5.1 (reconstruction M1 du mois en cours, 2026-12-16)
+18:23:43 EURUSD 2026-01 : cache, 744 bougies H1
+18:23:43 EURUSD 2026-02 : cache, 672 bougies H1
+18:23:43 EURUSD 2026-03 : cache, 744 bougies H1
+18:23:43 EURUSD 2026-04 : cache, 720 bougies H1
+18:23:43 EURUSD 2026-05 : cache, 744 bougies H1
+18:23:43 EURUSD 2026-06 : cache, 720 bougies H1
+18:23:43 EURUSD 2026-07 : cache, 744 bougies H1
+18:23:43 EURUSD 2026-08 : cache, 744 bougies H1
+18:23:43 EURUSD 2026-09 : cache, 720 bougies H1
+18:23:43 EURUSD 2026-10 : cache, 744 bougies H1
+18:23:43 EURUSD 2026-11 : cache, 720 bougies H1
+18:24:14 EURUSD 2026-12 tentative 1/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 30.5s
+18:24:47 EURUSD 2026-12 tentative 2/5 : HTTP 404 (fichier absent), 27.7s
+18:24:47 EURUSD 2026-12 : fichier mensuel H1 absent (HTTP 404) ; reconstruction depuis les fichiers journaliers M1
+18:25:17 EURUSD 2026-12-01 M1 tentative 1/5 : URLError: <urlopen error timed out>, 30.1s
+18:25:53 EURUSD 2026-12-01 M1 tentative 2/5 : URLError: <urlopen error timed out>, 30.1s
+18:26:34 EURUSD 2026-12-01 M1 tentative 3/5 : URLError: <urlopen error timed out>, 30.1s
+18:27:40 EURUSD 2026-12-01 M1 tentative 4/5 : HTTP 200, 11657 octets, 43.4s
+18:27:54 EURUSD 2026-12-02 M1 tentative 1/5 : HTTP 200, 11873 octets, 14.2s
+18:28:06 EURUSD 2026-12-03 M1 tentative 1/5 : HTTP 200, 11905 octets, 12.6s
+18:28:17 EURUSD 2026-12-04 M1 tentative 1/5 : HTTP 200, 11129 octets, 10.2s
+18:28:26 EURUSD 2026-12-06 M1 tentative 1/5 : HTTP 200, 2791 octets, 9.0s
+18:28:32 EURUSD 2026-12-07 M1 tentative 1/5 : HTTP 200, 11881 octets, 6.4s
+18:28:38 EURUSD 2026-12-08 M1 tentative 1/5 : HTTP 200, 11649 octets, 5.9s
+18:28:45 EURUSD 2026-12-09 M1 tentative 1/5 : HTTP 200, 11826 octets, 6.7s
+18:29:00 EURUSD 2026-12-10 M1 tentative 1/5 : HTTP 503, 15.2s
+18:29:30 EURUSD 2026-12-10 M1 tentative 2/5 : HTTP 503, 24.4s
+18:29:40 EURUSD 2026-12-10 M1 tentative 3/5 : HTTP 503, 0.3s
+18:30:11 EURUSD 2026-12-10 M1 tentative 4/5 : HTTP 503, 10.9s
+18:31:19 EURUSD 2026-12-10 M1 tentative 5/5 : HTTP 200, 12112 octets, 27.4s
+18:31:49 EURUSD 2026-12-11 M1 tentative 1/5 : URLError: <urlopen error timed out>, 30.1s
+18:32:26 EURUSD 2026-12-11 M1 tentative 2/5 : URLError: <urlopen error timed out>, 30.1s
+18:33:16 EURUSD 2026-12-11 M1 tentative 3/5 : HTTP 200, 11226 octets, 39.6s
+18:33:27 EURUSD 2026-12-13 M1 tentative 1/5 : HTTP 200, 2762 octets, 10.2s
+18:33:40 EURUSD 2026-12-14 M1 tentative 1/5 : HTTP 200, 11703 octets, 13.7s
+18:33:51 EURUSD 2026-12-15 M1 tentative 1/5 : HTTP 503, 10.3s
+18:34:07 EURUSD 2026-12-15 M1 tentative 2/5 : HTTP 200, 11843 octets, 11.8s
+18:34:23 EURUSD 2026-12-16 M1 tentative 1/5 : HTTP 404 (fichier absent), 15.7s
+18:34:23 EURUSD 2026-12-16 : fichier M1 absent (HTTP 404)
+18:34:23 EURUSD 2026-12 : reconstruit depuis M1 - 13 fichier(s) téléchargé(s), 0 en cache, 1 absent(s) ; 264 bougies H1, du 12-01 00:00 au 12-15 23:00 UTC ; 2891 minutes de remplissage écartées
+18:34:23 EURUSD : 264 bougies H1 reconstruites depuis M1
+18:34:23 EURUSD : 8280 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 50}
