@@ -124,3 +124,28 @@ Journal du 2026-12-16T13:02:52Z
 18:34:23 EURUSD 2026-12 : reconstruit depuis M1 - 13 fichier(s) téléchargé(s), 0 en cache, 1 absent(s) ; 264 bougies H1, du 12-01 00:00 au 12-15 23:00 UTC ; 2891 minutes de remplissage écartées
 18:34:23 EURUSD : 264 bougies H1 reconstruites depuis M1
 18:34:23 EURUSD : 8280 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 50}
+
+===== Exécution du 2026-12-17T04:55:39Z (version 5.1 (reconstruction M1 du mois en cours, 2026-12-16)) =====
+04:55:39 Programme fetch_forex.py - version 5.1 (reconstruction M1 du mois en cours, 2026-12-16)
+04:55:39 EURUSD 2026-01 : cache, 744 bougies H1
+04:55:39 EURUSD 2026-02 : cache, 672 bougies H1
+04:55:39 EURUSD 2026-03 : cache, 744 bougies H1
+04:55:39 EURUSD 2026-04 : cache, 720 bougies H1
+04:55:39 EURUSD 2026-05 : cache, 744 bougies H1
+04:55:39 EURUSD 2026-06 : cache, 720 bougies H1
+04:55:39 EURUSD 2026-07 : cache, 744 bougies H1
+04:55:39 EURUSD 2026-08 : cache, 744 bougies H1
+04:55:39 EURUSD 2026-09 : cache, 720 bougies H1
+04:55:39 EURUSD 2026-10 : cache, 744 bougies H1
+04:55:39 EURUSD 2026-11 : cache, 720 bougies H1
+04:55:52 EURUSD 2026-12 tentative 1/5 : HTTP 404 (fichier absent), 13.2s
+04:55:52 EURUSD 2026-12 : fichier mensuel H1 absent (HTTP 404) ; reconstruction depuis les fichiers journaliers M1
+04:56:22 EURUSD 2026-12-15 M1 tentative 1/5 : HTTP 200, 11843 octets, 29.5s
+04:56:52 EURUSD 2026-12-16 M1 tentative 1/5 : TimeoutError: The read operation timed out, 30.2s
+04:57:19 EURUSD 2026-12-16 M1 tentative 2/5 : HTTP 200, 11638 octets, 21.8s
+04:57:29 EURUSD 2026-12-17 M1 tentative 1/5 : HTTP 503, 9.4s
+04:57:47 EURUSD 2026-12-17 M1 tentative 2/5 : HTTP 503, 11.2s
+04:58:03 EURUSD 2026-12-17 M1 tentative 3/5 : HTTP 503, 5.2s
+04:58:39 EURUSD 2026-12-17 M1 tentative 4/5 : HTTP 503, 15.0s
+04:59:21 EURUSD 2026-12-17 M1 tentative 5/5 : HTTP 503, 0.4s
+04:59:21 EURUSD 2026-12 : ECHEC - téléchargement impossible (HTTP 503) : https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/17/BID_candles_min_1.bi5
