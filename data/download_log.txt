@@ -222,3 +222,30 @@ Journal du 2026-12-16T13:02:52Z
 22:17:58 EURUSD : complément H1 absent (recent_h1/EURUSD.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée
 22:17:58 EURUSD : 288 bougies H1 reconstruites depuis M1
 22:17:58 EURUSD : 8304 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 50}
+
+===== Exécution du 2026-12-17T22:28:25Z (version 6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)) =====
+22:28:25 Programme fetch_forex.py - version 6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)
+22:28:25 EURUSD 2026-01 : cache, 744 bougies H1
+22:28:25 EURUSD 2026-02 : cache, 672 bougies H1
+22:28:25 EURUSD 2026-03 : cache, 744 bougies H1
+22:28:25 EURUSD 2026-04 : cache, 720 bougies H1
+22:28:25 EURUSD 2026-05 : cache, 744 bougies H1
+22:28:25 EURUSD 2026-06 : cache, 720 bougies H1
+22:28:25 EURUSD 2026-07 : cache, 744 bougies H1
+22:28:25 EURUSD 2026-08 : cache, 744 bougies H1
+22:28:25 EURUSD 2026-09 : cache, 720 bougies H1
+22:28:25 EURUSD 2026-10 : cache, 744 bougies H1
+22:28:25 EURUSD 2026-11 : cache, 720 bougies H1
+22:28:29 EURUSD 2026-12 tentative 1/5 : HTTP 503, 3.7s
+22:28:45 EURUSD 2026-12 tentative 2/5 : HTTP 503, 9.8s
+22:28:56 EURUSD 2026-12 tentative 3/5 : HTTP 503, 0.4s
+22:29:18 EURUSD 2026-12 tentative 4/5 : HTTP 503, 0.3s
+22:30:00 EURUSD 2026-12 tentative 5/5 : HTTP 404 (fichier absent), 1.4s
+22:30:00 EURUSD 2026-12 : fichier mensuel H1 absent (HTTP 404) ; reconstruction depuis les fichiers journaliers M1
+22:30:02 EURUSD 2026-12-16 M1 tentative 1/5 : HTTP 200, 11638 octets, 1.7s
+22:30:04 EURUSD 2026-12-17 M1 tentative 1/5 : HTTP 404 (fichier absent), 1.9s
+22:30:04 EURUSD 2026-12-17 : fichier M1 absent (HTTP 404)
+22:30:04 EURUSD 2026-12 : reconstruit depuis M1 - 1 fichier(s) téléchargé(s), 13 en cache, 1 absent(s) ; 288 bougies H1, du 12-01 00:00 au 12-16 23:00 UTC ; 2894 minutes de remplissage écartées
+22:30:04 EURUSD : complément H1 - 22 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 49 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+22:30:04 EURUSD : 288 bougies H1 reconstruites depuis M1
+22:30:04 EURUSD : 8326 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 50}

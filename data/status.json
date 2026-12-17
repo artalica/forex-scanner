@@ -1,23 +1,17 @@
 {
   "program_version": "6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)",
-  "generated_at_utc": "2026-12-17 22:15:46",
+  "generated_at_utc": "2026-12-17 22:28:25",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 1,
-  "pairs_ok": [],
-  "pairs_failed": {
-    "EURUSD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-16 23:00 UTC (retard 22 h)"
-    ]
-  },
-  "warnings": {
-    "EURUSD": [
-      "complément H1 absent (recent_h1/EURUSD.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée"
-    ]
-  },
+  "pairs_ok": [
+    "EURUSD"
+  ],
+  "pairs_failed": {},
+  "warnings": {},
   "record_stats": {
     "EURUSD": {
-      "records": 8304,
+      "records": 8326,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -27,10 +21,10 @@
         "Mon 00h": 50
       },
       "alt": {
-        "status": "absent",
-        "added": 0,
+        "status": "utilisé",
+        "added": 22,
         "replaced_thin": 0,
-        "compared": 0,
+        "compared": 49,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -38,6 +32,9 @@
       "h1_from_m1": 288
     }
   },
-  "last_closed_candle": {},
-  "status": "FAILED"
+  "last_closed_candle": {
+    "EURUSD_H4": "2026-12-17 20:00",
+    "EURUSD_D1": "2026-12-17 00:00"
+  },
+  "status": "OK"
 }
