@@ -1,4 +1,3 @@
-
 name: Test indépendant - bougies H1 temps réel (dukascopy-node)
 
 # Ce workflow est SÉPARÉ du workflow principal : il ne modifie ni fetch_forex.py,
@@ -21,7 +20,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -40,6 +39,14 @@ jobs:
           # Affiche dans le journal les adresses appelées et la provenance des données
           DEBUG: "dukascopy-node:urls,dukascopy-node:fetcher"
         run: node test_realtime.mjs
+
+      # Compare heure par heure le cache du programme principal (données Dukascopy déjà téléchargées)
+      # avec les mêmes mois récupérés chez dukascopy-node. Lecture seule.
+      - name: Comparer avec le cache du programme principal
+        if: always()
+        env:
+          INSTRUMENTS: ${{ github.event.inputs.instruments || 'eurusd' }}
+        run: python3 compare_sources.py
 
       # Publication limitée au dossier test_realtime/ ; le reste du dépôt n'est jamais modifié.
       - name: Publier les résultats du test
