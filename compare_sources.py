@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """
 Compare, heure par heure, deux sources de bougies H1 EURUSD (prix Bid) :
