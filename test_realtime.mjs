@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const VERSION = 'test_realtime 1.1 (2026-12-17)';
+const VERSION = 'test_realtime 1.2 (2026-12-17)';
 const OUT = 'test_realtime';
 const HOUR = 3600e3;
 const DAY = 24 * HOUR;
@@ -288,6 +288,29 @@ async function testInstrument(lib, instrument) {
     if (compared === 0) warn(`aucune bougie H4 du CSV principal comparable dans la fenêtre (${incomplete} incomplète(s))`);
     else if (equal === compared) pass('concordance_csv_h4', `${compared} bougies H4 du programme principal reconstituées à l'identique depuis les H1 temps réel`);
     else fail('concordance_csv_h4', `${equal}/${compared} bougies H4 identiques ; écart max ${worst.toFixed(dec + 1)}${worstAt ? ` pour la H4 de ${isoShort(worstAt)} UTC` : ''}`);
+  }
+  // 9) mois complets du cache : enregistrés pour compare_sources.py --------------------------------------------
+  // Pour chaque mois déjà présent dans data/cache/<PAIRE>/ (programme principal), on télécharge le même
+  // mois chez dukascopy-node ; la comparaison heure par heure est faite par compare_sources.py.
+  try {
+    const cdir = path.join('data', 'cache', instrument.toUpperCase());
+    const months = fs.existsSync(cdir)
+      ? fs.readdirSync(cdir).filter((f) => /^\d{4}-\d{2}\.bi5$/.test(f)).map((f) => f.slice(0, 7)).sort() : [];
+    const maxMonths = parseInt(process.env.MONTHS_MAX || '4', 10);
+    const chosen = months.slice(-maxMonths);
+    if (chosen.length === 0) warn('aucun mois dans data/cache : comparaison mensuelle des sources ignorée');
+    for (const ym of chosen) {
+      const y = parseInt(ym.slice(0, 4), 10); const m = parseInt(ym.slice(5, 7), 10);
+      const a = Date.UTC(y, m - 1, 1); const b = Date.UTC(y, m, 1);
+      const rows = await lib.getHistoricalRates({
+        instrument, timeframe: 'h1', priceType: 'bid', format: 'json', volumes: true,
+        dates: { from: new Date(a), to: new Date(b) }, wafMode: 'off', requestIntervalMs: 300,
+      });
+      fs.writeFileSync(path.join(OUT, `month_${instrument}_${ym}.json`), JSON.stringify(rows));
+      log(`       mois ${ym} : ${rows.length} bougies H1 enregistrées pour la comparaison avec le cache`);
+    }
+  } catch (e) {
+    warn(`téléchargement des mois complets impossible : ${describeError(e)}`);
   }
   return R;
 }
