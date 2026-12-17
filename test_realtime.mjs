@@ -1,5 +1,3 @@
-
-#!/usr/bin/env node
 // =============================================================================
 // TEST INDÉPENDANT - bougies H1 "temps réel" de Dukascopy via dukascopy-node
 //
