@@ -109,7 +109,7 @@ ALL_PAIRS = [
     "CHFJPY",
 ]
 
-PROGRAM_VERSION = "6.0 (complément H1 des heures récentes, 2026-12-17)"
+PROGRAM_VERSION = "6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)"
 N_CANDLES = 200          # nombre de bougies clôturées à conserver
 HISTORY_DAYS = 330       # profondeur de téléchargement (D1 : 200 jours ouvrés)
 MAX_LAG_HOURS = 6        # retard maximal toléré sur la dernière bougie H1
@@ -710,6 +710,21 @@ def merge_recent(pair, h1, now_utc):
     warnings = []
     alt, rejected = load_recent(pair)
     if alt is None:
+        path = os.path.join(RECENT_DIR, f"{pair}.json")
+        msg = (f"complément H1 absent ({path} introuvable) : l'étape 'Récupérer les heures H1 récentes' "
+               f"n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée")
+        log(f"{pair} : {msg}")
+        st = os.path.join(RECENT_DIR, "_status.json")
+        if os.path.exists(st):
+            try:
+                d = json.load(open(st, encoding="utf-8"))
+                why = d.get("fatal") or (d.get("pairs", {}).get(pair) or {}).get("error")
+                if why:
+                    log(f"{pair} : cause enregistrée par fetch_recent_h1.mjs : {why}")
+                    msg += f" - cause : {why}"
+            except Exception:
+                pass
+        warnings.append(msg)
         return h1, info, warnings
     info["status"], info["rejected"] = "utilisé", rejected
     if rejected:
