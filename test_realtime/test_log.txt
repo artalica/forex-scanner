@@ -1,13 +1,16 @@
-16:25:28 Programme test_realtime 1.0 (2026-12-16)
-16:25:28 Node v20.20.2 ; instruments : eurusd
-16:25:28 dukascopy-node version 1.52.0
-16:25:28 --- EURUSD : appel à 2026-12-17T16:25:28.376Z ; fenêtre demandée depuis 2026-12-16T00:00:00Z
-16:25:28 OK     appel_api : 40 bougies reçues
-16:25:28 OK     unite_timestamp : millisecondes (premier timestamp brut : 1797379200000)
-16:25:28 OK     integrite : pas de doublon, timestamps alignés sur l'heure, OHLC cohérent
-16:25:28 OK     bougie_en_cours : aucune bougie non clôturée dans la réponse (heure en cours absente ou marché fermé)
-16:25:28 OK     trous : aucune heure manquante entre 12-16 00:00 et 12-17 15:00 UTC
-16:25:28 OK     fraicheur : dernière bougie clôturée = 12-17 15:00 UTC, exactement l'attendue
-16:25:28        bougies H1 clôturées aujourd'hui (UTC) : 16 (de 12-17 00:00 à 12-17 15:00)
-16:25:28 ECHEC  concordance_m1 : 23/24 heures identiques ; écart max 0.000090 à 12-16 23:00 ; seulement en temps réel : 0 ; seulement en M1 : 0
-16:25:28 AVERT. data/forex_candles.csv absent : comparaison avec les H4 du programme principal ignorée
+16:37:05 Programme test_realtime 1.1 (2026-12-17)
+16:37:05 Node v20.20.2 ; instruments : eurusd
+16:37:05 dukascopy-node version 1.52.0
+16:37:05 --- EURUSD : appel à 2026-12-17T16:37:05.123Z ; fenêtre demandée depuis 2026-12-16T00:00:00Z
+16:37:05 OK     appel_api : 40 bougies reçues
+16:37:05 OK     unite_timestamp : millisecondes (premier timestamp brut : 1797379200000)
+16:37:05 OK     integrite : pas de doublon, timestamps alignés sur l'heure, OHLC cohérent
+16:37:05 OK     bougie_en_cours : aucune bougie non clôturée dans la réponse (heure en cours absente ou marché fermé)
+16:37:05 OK     trous : aucune heure manquante entre 12-16 00:00 et 12-17 15:00 UTC
+16:37:05 OK     fraicheur : dernière bougie clôturée = 12-17 15:00 UTC, exactement l'attendue
+16:37:05        bougies H1 clôturées aujourd'hui (UTC) : 16 (de 12-17 00:00 à 12-17 15:00)
+16:37:05        veille 12-16 23:00 UTC : temps réel O1.06680 H1.06726 L1.06673 C1.06712 | M1 O1.06680 H1.06726 L1.06673 C1.06721 (59 minutes) | écart sur : close (0.9 pip)
+16:37:05 ECHEC  concordance_m1 : 23/24 heures identiques (veille) ; écart max 0.90 pip à 12-16 23:00 ; seulement en temps réel : 0 ; seulement en M1 : 0
+16:37:05        M1 temps réel du jour : 996 minutes reçues
+16:37:05 OK     concordance_m1_jour : 16 heures identiques (jour)
+16:37:05 AVERT. data/forex_candles.csv absent : comparaison avec les H4 du programme principal ignorée
