@@ -11,7 +11,7 @@
 //   4. l'absence de trous sur les heures où le marché est ouvert ;
 //   5. la FRAÎCHEUR : la dernière bougie clôturée doit être exactement l'attendue ;
 //   6. la cohérence OHLC (prix, doublons, alignement horaire) ;
-//   7. la concordance avec les M1 de la veille (même bibliothèque) ;
+//   7. la concordance avec les M1 de la veille ET du jour, avec le détail de chaque écart ;
 //   8. la concordance avec les bougies H4 déjà présentes dans data/forex_candles.csv
 //      (données du programme principal, source historique).
 //
@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const VERSION = 'test_realtime 1.0 (2026-12-16)';
+const VERSION = 'test_realtime 1.1 (2026-12-17)';
 const OUT = 'test_realtime';
 const HOUR = 3600e3;
 const DAY = 24 * HOUR;
@@ -210,31 +210,58 @@ async function testInstrument(lib, instrument) {
       c.low.toFixed(dec), c.close.toFixed(dec), c.volume, 'dukascopy-node realtime'].join(',')));
   fs.writeFileSync(path.join(OUT, `realtime_h1_${instrument}.csv`), csv.join('\n') + '\n');
 
-  // 7) concordance avec les M1 de la veille ------------------------------------------------------
-  try {
-    const m1raw = await lib.getHistoricalRates({
-      instrument, timeframe: 'm1', priceType: 'bid', format: 'json', volumes: true,
-      dates: { from: new Date(from), to: new Date(dayStart) }, wafMode: 'off', requestIntervalMs: 300,
-    });
-    const m1 = normalize(m1raw); toMs(m1);
+  // 7) concordance avec les M1 (veille, puis journée en cours) -----------------------------------
+  const details = [];
+  function compareWithM1(key, label, m1, lo, hi) {
+    toMs(m1);
     const agg = aggregateM1(m1);
-    let compared = 0; let equal = 0; let worst = 0; let worstH = null; const onlyRt = []; const onlyM1 = [];
+    let compared = 0; let equal = 0; let worst = 0; let worstH = null;
+    const onlyRt = []; const onlyM1 = [];
     for (const [h, c] of agg) {
+      if (h < lo || h >= hi) continue;
       const r = byTs.get(h);
       if (!r) { onlyM1.push(h); continue; }
       compared++;
       const d = maxDiff(r, c);
       if (d <= tol) equal++;
+      else {
+        const f = (x) => `O${x.open.toFixed(dec)} H${x.high.toFixed(dec)} L${x.low.toFixed(dec)} C${x.close.toFixed(dec)}`;
+        const fields = ['open', 'high', 'low', 'close'].filter((k) => Math.abs(r[k] - c[k]) > tol)
+          .map((k) => `${k} (${(Math.abs(r[k] - c[k]) * 10 ** (dec - 1)).toFixed(1)} pip)`);
+        log(`       ${label} ${isoShort(h)} UTC : temps réel ${f(r)} | M1 ${f(c)} (${c.n} minutes) | écart sur : ${fields.join(', ')}`);
+        details.push({ source: label, hour_utc: iso(h), realtime: r, from_m1: c, fields });
+      }
       if (d > worst) { worst = d; worstH = h; }
     }
-    for (const h of byTs.keys()) if (h >= from && h < dayStart && !agg.has(h)) onlyRt.push(h);
-    R.numbers.m1_compared = compared; R.numbers.m1_equal = equal; R.numbers.m1_max_diff = worst;
-    if (compared === 0) fail('concordance_m1', `aucune heure comparable (M1 reçues : ${m1.length})`);
-    else if (equal === compared && onlyRt.length === 0 && onlyM1.length === 0) pass('concordance_m1', `${compared} heures de la veille identiques (écart max ${worst.toFixed(dec + 1)})`);
-    else fail('concordance_m1', `${equal}/${compared} heures identiques ; écart max ${worst.toFixed(dec + 1)}${worstH ? ` à ${isoShort(worstH)}` : ''} ; seulement en temps réel : ${onlyRt.length} ; seulement en M1 : ${onlyM1.length}`);
+    for (const h of byTs.keys()) if (h >= lo && h < hi && !agg.has(h)) onlyRt.push(h);
+    R.numbers[`${key}_compared`] = compared; R.numbers[`${key}_equal`] = equal; R.numbers[`${key}_max_diff`] = worst;
+    const tail = `écart max ${(worst * 10 ** (dec - 1)).toFixed(2)} pip${worstH ? ` à ${isoShort(worstH)}` : ''} ; seulement en temps réel : ${onlyRt.length} ; seulement en M1 : ${onlyM1.length}`;
+    if (compared === 0) fail(key, `aucune heure comparable (M1 reçues : ${m1.length})`);
+    else if (equal === compared && onlyRt.length === 0 && onlyM1.length === 0) pass(key, `${compared} heures identiques (${label})`);
+    else fail(key, `${equal}/${compared} heures identiques (${label}) ; ${tail}`);
+  }
+  try {
+    const m1raw = await lib.getHistoricalRates({
+      instrument, timeframe: 'm1', priceType: 'bid', format: 'json', volumes: true,
+      dates: { from: new Date(from), to: new Date(dayStart) }, wafMode: 'off', requestIntervalMs: 300,
+    });
+    compareWithM1('concordance_m1', 'veille', normalize(m1raw), from, dayStart);
   } catch (e) {
     warn(`comparaison avec les M1 de la veille impossible : ${describeError(e)}`);
   }
+  try {
+    const m1rt = await lib.getRealTimeRates({
+      instrument, timeframe: 'm1', priceType: 'bid', format: 'json', volumes: true,
+      dates: { from: new Date(dayStart) }, wafMode: 'off', requestIntervalMs: 300,
+    });
+    const m1t = normalize(m1rt);
+    log(`       M1 temps réel du jour : ${m1t.length} minutes reçues`);
+    if (m1t.length === 0) warn('M1 du jour : réponse vide, comparaison avec les H1 du jour ignorée');
+    else compareWithM1('concordance_m1_jour', 'jour', m1t, dayStart, hourNow);
+  } catch (e) {
+    warn(`M1 temps réel du jour impossibles : ${describeError(e)}`);
+  }
+  fs.writeFileSync(path.join(OUT, 'm1_vs_h1_differences.json'), JSON.stringify(details, null, 2));
 
   // 8) concordance avec le CSV H4 du programme principal ------------------------------------------------
   const csvFile = path.join('data', 'forex_candles.csv');
