@@ -1,6 +1,6 @@
 {
   "program_version": "6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)",
-  "generated_at_utc": "2026-12-17 21:51:57",
+  "generated_at_utc": "2026-12-17 21:53:56",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 1,

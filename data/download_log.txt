@@ -174,27 +174,26 @@ Journal du 2026-12-16T13:02:52Z
 21:34:23 EURUSD : 288 bougies H1 reconstruites depuis M1
 21:34:23 EURUSD : 8304 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 50}
 
-===== Exécution du 2026-12-17T21:51:57Z (version 6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)) =====
-21:51:57 Programme fetch_forex.py - version 6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)
-21:51:57 EURUSD 2026-01 : cache, 744 bougies H1
-21:51:57 EURUSD 2026-02 : cache, 672 bougies H1
-21:51:57 EURUSD 2026-03 : cache, 744 bougies H1
-21:51:57 EURUSD 2026-04 : cache, 720 bougies H1
-21:51:57 EURUSD 2026-05 : cache, 744 bougies H1
-21:51:57 EURUSD 2026-06 : cache, 720 bougies H1
-21:51:57 EURUSD 2026-07 : cache, 744 bougies H1
-21:51:57 EURUSD 2026-08 : cache, 744 bougies H1
-21:51:57 EURUSD 2026-09 : cache, 720 bougies H1
-21:51:57 EURUSD 2026-10 : cache, 744 bougies H1
-21:51:57 EURUSD 2026-11 : cache, 720 bougies H1
-21:52:27 EURUSD 2026-12 tentative 1/5 : URLError: <urlopen error timed out>, 30.2s
-21:52:45 EURUSD 2026-12 tentative 2/5 : URLError: <urlopen error [Errno 104] Connection reset by peer>, 11.2s
-21:53:14 EURUSD 2026-12 tentative 3/5 : HTTP 404 (fichier absent), 18.0s
-21:53:14 EURUSD 2026-12 : fichier mensuel H1 absent (HTTP 404) ; reconstruction depuis les fichiers journaliers M1
-21:53:32 EURUSD 2026-12-16 M1 tentative 1/5 : HTTP 200, 11638 octets, 17.1s
-21:53:48 EURUSD 2026-12-17 M1 tentative 1/5 : HTTP 404 (fichier absent), 16.0s
-21:53:48 EURUSD 2026-12-17 : fichier M1 absent (HTTP 404)
-21:53:48 EURUSD 2026-12 : reconstruit depuis M1 - 1 fichier(s) téléchargé(s), 13 en cache, 1 absent(s) ; 288 bougies H1, du 12-01 00:00 au 12-16 23:00 UTC ; 2894 minutes de remplissage écartées
-21:53:48 EURUSD : complément H1 absent (recent_h1/EURUSD.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée
-21:53:48 EURUSD : 288 bougies H1 reconstruites depuis M1
-21:53:48 EURUSD : 8304 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 50}
+===== Exécution du 2026-12-17T21:53:56Z (version 6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)) =====
+21:53:56 Programme fetch_forex.py - version 6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)
+21:53:56 EURUSD 2026-01 : cache, 744 bougies H1
+21:53:56 EURUSD 2026-02 : cache, 672 bougies H1
+21:53:56 EURUSD 2026-03 : cache, 744 bougies H1
+21:53:56 EURUSD 2026-04 : cache, 720 bougies H1
+21:53:56 EURUSD 2026-05 : cache, 744 bougies H1
+21:53:56 EURUSD 2026-06 : cache, 720 bougies H1
+21:53:56 EURUSD 2026-07 : cache, 744 bougies H1
+21:53:56 EURUSD 2026-08 : cache, 744 bougies H1
+21:53:56 EURUSD 2026-09 : cache, 720 bougies H1
+21:53:56 EURUSD 2026-10 : cache, 744 bougies H1
+21:53:56 EURUSD 2026-11 : cache, 720 bougies H1
+21:54:16 EURUSD 2026-12 tentative 1/5 : HTTP 404 (fichier absent), 19.7s
+21:54:16 EURUSD 2026-12 : fichier mensuel H1 absent (HTTP 404) ; reconstruction depuis les fichiers journaliers M1
+21:54:26 EURUSD 2026-12-16 M1 tentative 1/5 : HTTP 503, 10.3s
+21:54:51 EURUSD 2026-12-16 M1 tentative 2/5 : HTTP 200, 11638 octets, 18.4s
+21:55:06 EURUSD 2026-12-17 M1 tentative 1/5 : HTTP 404 (fichier absent), 14.2s
+21:55:06 EURUSD 2026-12-17 : fichier M1 absent (HTTP 404)
+21:55:06 EURUSD 2026-12 : reconstruit depuis M1 - 1 fichier(s) téléchargé(s), 13 en cache, 1 absent(s) ; 288 bougies H1, du 12-01 00:00 au 12-16 23:00 UTC ; 2894 minutes de remplissage écartées
+21:55:06 EURUSD : complément H1 absent (recent_h1/EURUSD.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée
+21:55:06 EURUSD : 288 bougies H1 reconstruites depuis M1
+21:55:06 EURUSD : 8304 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 50}
