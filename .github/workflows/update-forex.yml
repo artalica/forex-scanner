@@ -32,6 +32,23 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Complément FACULTATIF : les heures H1 des dernières 72 h qui manquent encore chez Dukascopy
+      # (typiquement le début de la journée en cours). Si cette étape échoue, le programme
+      # principal continue sans complément et applique les mêmes contrôles de fraîcheur.
+      - name: Installer Node.js (complément)
+        continue-on-error: true
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Récupérer les heures H1 récentes (complément)
+        continue-on-error: true
+        env:
+          PAIRS: ${{ github.event.inputs.pairs || 'EURUSD' }}
+        run: |
+          npm install --no-save --no-audit --no-fund dukascopy-node@1.52.0
+          node fetch_recent_h1.mjs
+
       - name: Télécharger et contrôler les données
         env:
           # ESSAI : seule la paire EURUSD est traitée.
