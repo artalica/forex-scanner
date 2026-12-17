@@ -1,16 +1,20 @@
-16:37:05 Programme test_realtime 1.1 (2026-12-17)
-16:37:05 Node v20.20.2 ; instruments : eurusd
-16:37:05 dukascopy-node version 1.52.0
-16:37:05 --- EURUSD : appel à 2026-12-17T16:37:05.123Z ; fenêtre demandée depuis 2026-12-16T00:00:00Z
-16:37:05 OK     appel_api : 40 bougies reçues
-16:37:05 OK     unite_timestamp : millisecondes (premier timestamp brut : 1797379200000)
-16:37:05 OK     integrite : pas de doublon, timestamps alignés sur l'heure, OHLC cohérent
-16:37:05 OK     bougie_en_cours : aucune bougie non clôturée dans la réponse (heure en cours absente ou marché fermé)
-16:37:05 OK     trous : aucune heure manquante entre 12-16 00:00 et 12-17 15:00 UTC
-16:37:05 OK     fraicheur : dernière bougie clôturée = 12-17 15:00 UTC, exactement l'attendue
-16:37:05        bougies H1 clôturées aujourd'hui (UTC) : 16 (de 12-17 00:00 à 12-17 15:00)
-16:37:05        veille 12-16 23:00 UTC : temps réel O1.06680 H1.06726 L1.06673 C1.06712 | M1 O1.06680 H1.06726 L1.06673 C1.06721 (59 minutes) | écart sur : close (0.9 pip)
-16:37:05 ECHEC  concordance_m1 : 23/24 heures identiques (veille) ; écart max 0.90 pip à 12-16 23:00 ; seulement en temps réel : 0 ; seulement en M1 : 0
-16:37:05        M1 temps réel du jour : 996 minutes reçues
-16:37:05 OK     concordance_m1_jour : 16 heures identiques (jour)
-16:37:05 AVERT. data/forex_candles.csv absent : comparaison avec les H4 du programme principal ignorée
+21:03:50 Programme test_realtime 1.2 (2026-12-17)
+21:03:50 Node v20.20.2 ; instruments : eurusd
+21:03:50 dukascopy-node version 1.52.0
+21:03:50 --- EURUSD : appel à 2026-12-17T21:03:50.583Z ; fenêtre demandée depuis 2026-12-16T00:00:00Z
+21:03:50 OK     appel_api : 44 bougies reçues
+21:03:50 OK     unite_timestamp : millisecondes (premier timestamp brut : 1797379200000)
+21:03:50 OK     integrite : pas de doublon, timestamps alignés sur l'heure, OHLC cohérent
+21:03:50 OK     bougie_en_cours : aucune bougie non clôturée dans la réponse (heure en cours absente ou marché fermé)
+21:03:50 ECHEC  trous : 1 heure(s) de marché ouvert absente(s) : 12-17 20:00 (UTC)
+21:03:50 ECHEC  fraicheur : dernière bougie clôturée attendue 12-17 20:00 UTC, trouvée 12-17 19:00 UTC (retard 1 h)
+21:03:50        bougies H1 clôturées aujourd'hui (UTC) : 20 (de 12-17 00:00 à 12-17 19:00)
+21:03:50        veille 12-16 23:00 UTC : temps réel O1.06680 H1.06726 L1.06673 C1.06712 | M1 O1.06680 H1.06726 L1.06673 C1.06721 (59 minutes) | écart sur : close (0.9 pip)
+21:03:50 ECHEC  concordance_m1 : 23/24 heures identiques (veille) ; écart max 0.90 pip à 12-16 23:00 ; seulement en temps réel : 0 ; seulement en M1 : 0
+21:03:50        M1 temps réel du jour : 1263 minutes reçues
+21:03:50 ECHEC  concordance_m1_jour : 20/20 heures identiques (jour) ; écart max 0.00 pip ; seulement en temps réel : 0 ; seulement en M1 : 1
+21:03:50 AVERT. data/forex_candles.csv absent : comparaison avec les H4 du programme principal ignorée
+21:03:50        mois 2026-08 : 507 bougies H1 enregistrées pour la comparaison avec le cache
+21:03:51        mois 2026-09 : 528 bougies H1 enregistrées pour la comparaison avec le cache
+21:03:51        mois 2026-10 : 525 bougies H1 enregistrées pour la comparaison avec le cache
+21:03:51        mois 2026-11 : 506 bougies H1 enregistrées pour la comparaison avec le cache
