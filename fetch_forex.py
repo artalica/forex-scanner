@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """
 Téléchargement des bougies H4 et D1 (200 dernières bougies clôturées) pour
@@ -9,6 +8,20 @@ Sortie :
   data/status.json        -> rapport de contrôle (erreurs, fraîcheur, etc.)
 
 Aucune clé API, aucun accès à un compte de trading, aucun passage d'ordre.
+
+Version 6.0 (heures récentes manquantes) :
+  - source de COMPLÉMENT : les heures H1 clôturées des dernières 72 h qui manquent
+    (typiquement le début de la journée en cours, dont le fichier Dukascopy n'est pas
+    encore publié) sont prises dans recent_h1/<PAIRE>.json, produit par
+    fetch_recent_h1.mjs (bibliothèque dukascopy-node, Bid, bougies clôturées seulement) ;
+  - les données du cache restent PRIORITAIRES : une heure déjà connue n'est jamais
+    remplacée (sauf une heure reconstruite depuis M1 avec moins de 30 minutes réelles) ;
+    un écart de plus de 10 pips entre les deux sources donne un avertissement ;
+  - si le fichier de complément est absent ou inexploitable, le programme se comporte
+    exactement comme la version 5.1 (mêmes contrôles de trous et de fraîcheur) ;
+  - nouvelle dernière colonne du CSV : alt_h1 = nombre d'heures H1 de la bougie venant
+    du complément (0 le plus souvent). Les volumes des deux sources ne sont pas
+    comparables : ne pas s'appuyer sur le volume des bougies où alt_h1 > 0.
 
 Version 5.1 : le numéro de version est inscrit au démarrage du journal
   (ligne "Programme fetch_forex.py - version ..."), dans l'en-tête de chaque
@@ -96,7 +109,7 @@ ALL_PAIRS = [
     "CHFJPY",
 ]
 
-PROGRAM_VERSION = "5.1 (reconstruction M1 du mois en cours, 2026-12-16)"
+PROGRAM_VERSION = "6.0 (complément H1 des heures récentes, 2026-12-17)"
 N_CANDLES = 200          # nombre de bougies clôturées à conserver
 HISTORY_DAYS = 330       # profondeur de téléchargement (D1 : 200 jours ouvrés)
 MAX_LAG_HOURS = 6        # retard maximal toléré sur la dernière bougie H1
@@ -104,6 +117,9 @@ MAX_JUMP_PCT = 5.0       # saut de prix anormal entre deux bougies (en %)
 # Jours à liquidité réduite (mois, jour en heure serveur) : une bougie H1 manquante
 # ces jours-là donne un avertissement et non une erreur. Modifiable.
 REDUCED_LIQUIDITY_DAYS = {(12, 24), (12, 25), (12, 26), (12, 31), (1, 1), (1, 2)}
+RECENT_DIR = os.environ.get("RECENT_DIR", "recent_h1")  # fichiers de complément
+RECENT_HOURS = 72          # fenêtre dans laquelle le complément peut boucher des heures
+ALT_TOL_PIPS = 10.0        # écart toléré entre les deux sources (au-delà : avertissement)
 OUT_DIR = "data"
 CACHE_DIR = os.path.join(OUT_DIR, "cache")
 LOG_FILE = os.path.join(OUT_DIR, "download_log.txt")
@@ -514,6 +530,7 @@ def aggregate(h1, hours, now_server):
             "close": rows[-1]["close"],
             "volume": sum(r["volume"] for r in rows),
             "n_h1": len(rows),
+            "n_alt": sum(1 for r in rows if r.get("alt")),
             "missing": missing,
         })
     return out[-N_CANDLES:], ignored
@@ -645,6 +662,93 @@ def check_series(rows, tf, hours, now_server):
 # --------------------------------------------------------------------------
 # Traitement d'une paire
 # --------------------------------------------------------------------------
+def pip_size(pair):
+    return 0.01 if pair.endswith("JPY") else 0.0001
+
+
+def load_recent(pair):
+    """
+    Lit recent_h1/<PAIRE>.json. Retourne (dict heure UTC -> bougie, nombre de lignes rejetées),
+    ou (None, 0) si le fichier est absent ou illisible.
+    """
+    path = os.path.join(RECENT_DIR, f"{pair}.json")
+    if not os.path.exists(path):
+        return None, 0
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)
+        assert isinstance(rows, list)
+    except Exception as e:
+        log(f"{pair} : complément illisible ({e}), ignoré")
+        return None, 0
+    out, rejected = {}, 0
+    for r in rows:
+        try:
+            a = r if isinstance(r, dict) else dict(zip(("timestamp", "open", "high", "low", "close", "volume"), r))
+            ts = int(a["timestamp"])
+            ts = ts * 1000 if ts < 1e11 else ts
+            utc = datetime.fromtimestamp(ts / 1000, UTC)
+            o, h, l, c = (float(a[k]) for k in ("open", "high", "low", "close"))
+            ok = (utc.minute == 0 and utc.second == 0 and min(o, h, l, c) > 0
+                  and h >= max(o, c, l) and l <= min(o, c, h))
+            if not ok:
+                raise ValueError("bougie invalide")
+            out[utc] = {"utc": utc, "open": o, "high": h, "low": l, "close": c,
+                        "volume": float(a.get("volume") or 0), "alt": True}
+        except Exception:
+            rejected += 1
+    return out, rejected
+
+
+def merge_recent(pair, h1, now_utc):
+    """
+    Complète h1 avec les heures clôturées des RECENT_HOURS dernières heures qui MANQUENT.
+    Les données déjà présentes restent prioritaires. Retourne (h1, infos, avertissements).
+    """
+    info = {"status": "absent", "added": 0, "replaced_thin": 0, "compared": 0,
+            "conflicts": 0, "max_diff_pips": 0.0, "rejected": 0}
+    warnings = []
+    alt, rejected = load_recent(pair)
+    if alt is None:
+        return h1, info, warnings
+    info["status"], info["rejected"] = "utilisé", rejected
+    if rejected:
+        warnings.append(f"complément : {rejected} bougie(s) invalide(s) ignorée(s)")
+    pip = pip_size(pair)
+    have = {c["utc"]: c for c in h1}
+    start = now_utc - timedelta(hours=RECENT_HOURS)
+    big = []
+    for hour in sorted(alt):
+        if hour < start or hour + timedelta(hours=1) > now_utc:
+            continue                       # hors fenêtre, ou heure non clôturée
+        a, cur = alt[hour], have.get(hour)
+        if cur is None:
+            have[hour] = a
+            info["added"] += 1
+        elif is_filler(cur):
+            info["conflicts"] += 1         # le cache dit "marché fermé", le complément a une bougie
+        elif "n_min" in cur and cur["n_min"] < MIN_MINUTES_PER_HOUR:
+            have[hour] = a                 # heure reconstruite depuis M1 trop incomplète
+            info["replaced_thin"] += 1
+        else:
+            d = max(abs(a[k] - cur[k]) for k in ("open", "high", "low", "close")) / pip
+            info["compared"] += 1
+            info["max_diff_pips"] = max(info["max_diff_pips"], round(d, 1))
+            if d > ALT_TOL_PIPS:
+                big.append((hour, d))
+    if info["conflicts"]:
+        warnings.append(f"complément : {info['conflicts']} heure(s) marquée(s) fermée(s) dans le cache "
+                        f"mais présentes dans le complément (cache conservé)")
+    if big:
+        ex = ", ".join(f"{h:%m-%d %H:%M} ({d:.1f} pips)" for h, d in big[:4])
+        warnings.append(f"complément : {len(big)} heure(s) avec plus de {ALT_TOL_PIPS:.0f} pips d'écart "
+                        f"entre les deux sources - ex. {ex} UTC (cache conservé)")
+    log(f"{pair} : complément H1 - {info['added']} heure(s) ajoutée(s), {info['replaced_thin']} heure(s) "
+        f"M1 incomplète(s) remplacée(s), {info['compared']} heure(s) comparée(s) "
+        f"(écart max {info['max_diff_pips']} pips), {info['conflicts']} conflit(s)")
+    return [have[k] for k in sorted(have)], info, warnings
+
+
 def process_pair(pair, now_utc):
     result = {"pair": pair, "errors": [], "warnings": [], "H4": [], "D1": [], "stats": {}}
     try:
@@ -672,7 +776,10 @@ def process_pair(pair, now_utc):
         uniq = {c["utc"]: c for c in h1}
         h1 = [uniq[k] for k in sorted(uniq)]
         h1 = [c for c in h1 if c["utc"] < now_utc]
+        h1, alt_info, alt_warn = merge_recent(pair, h1, now_utc)
+        result["warnings"] += alt_warn
         h1, stats = split_filler(h1)
+        stats["alt"] = alt_info
         stats["h1_from_m1"] = sum(1 for c in h1 if "n_min" in c)
         thin = [c for c in h1 if c.get("n_min", MIN_MINUTES_PER_HOUR) < MIN_MINUTES_PER_HOUR]
         if stats["h1_from_m1"]:
@@ -758,7 +865,7 @@ def main():
         with open(tmp, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["pair", "timeframe", "date", "time", "open", "high",
-                        "low", "close", "volume", "utc_datetime", "generated_utc"])
+                        "low", "close", "volume", "utc_datetime", "generated_utc", "alt_h1"])
             for r in sorted(ok, key=lambda x: x["pair"]):
                 d = decimals(r["pair"])
                 for tf in ("H4", "D1"):
@@ -772,6 +879,7 @@ def main():
                             f"{c['volume']:.0f}",
                             c["utc"].strftime("%Y-%m-%dT%H:%M:%SZ"),
                             generated,
+                            c.get("n_alt", 0),
                         ])
                     status["last_closed_candle"][f"{r['pair']}_{tf}"] = \
                         c["server"].strftime("%Y-%m-%d %H:%M")
