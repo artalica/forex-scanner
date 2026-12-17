@@ -1,17 +1,39 @@
 {
-  "program_version": "5.1 (reconstruction M1 du mois en cours, 2026-12-16)",
-  "generated_at_utc": "2026-12-17 04:55:39",
+  "program_version": "6.0 (complément H1 des heures récentes, 2026-12-17)",
+  "generated_at_utc": "2026-12-17 21:33:09",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 1,
   "pairs_ok": [],
   "pairs_failed": {
     "EURUSD": [
-      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-16 23:00 UTC (retard 21 h)"
     ]
   },
   "warnings": {},
-  "record_stats": {},
+  "record_stats": {
+    "EURUSD": {
+      "records": 8304,
+      "filler": 2326,
+      "filler_on_weekend": 2304,
+      "real_on_weekend": 0,
+      "records_on_weekend": 2304,
+      "weekly_first_real_hour": {
+        "Fri 00h": 1,
+        "Mon 00h": 50
+      },
+      "alt": {
+        "status": "absent",
+        "added": 0,
+        "replaced_thin": 0,
+        "compared": 0,
+        "conflicts": 0,
+        "max_diff_pips": 0.0,
+        "rejected": 0
+      },
+      "h1_from_m1": 288
+    }
+  },
   "last_closed_candle": {},
   "status": "FAILED"
 }
