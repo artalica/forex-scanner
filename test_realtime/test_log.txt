@@ -1,0 +1,13 @@
+16:19:25 Programme test_realtime 1.0 (2026-12-16)
+16:19:25 Node v20.20.2 ; instruments : eurusd
+16:19:25 dukascopy-node version 1.52.0
+16:19:25 --- EURUSD : appel à 2026-12-17T16:19:25.313Z ; fenêtre demandée depuis 2026-12-16T00:00:00Z
+16:19:25 OK     appel_api : 40 bougies reçues
+16:19:25 OK     unite_timestamp : millisecondes (premier timestamp brut : 1797379200000)
+16:19:25 OK     integrite : pas de doublon, timestamps alignés sur l'heure, OHLC cohérent
+16:19:25 OK     bougie_en_cours : aucune bougie non clôturée dans la réponse (heure en cours absente ou marché fermé)
+16:19:25 OK     trous : aucune heure manquante entre 12-16 00:00 et 12-17 15:00 UTC
+16:19:25 OK     fraicheur : dernière bougie clôturée = 12-17 15:00 UTC, exactement l'attendue
+16:19:25        bougies H1 clôturées aujourd'hui (UTC) : 16 (de 12-17 00:00 à 12-17 15:00)
+16:19:25 ECHEC  concordance_m1 : 23/24 heures identiques ; écart max 0.000090 à 12-16 23:00 ; seulement en temps réel : 0 ; seulement en M1 : 0
+16:19:25 AVERT. data/forex_candles.csv absent : comparaison avec les H4 du programme principal ignorée

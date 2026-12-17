@@ -1,0 +1,53 @@
+{
+  "version": "test_realtime 1.0 (2026-12-16)",
+  "generated_utc": "2026-12-17T16:19:25.584Z",
+  "verdict": "ECHEC",
+  "results": [
+    {
+      "instrument": "eurusd",
+      "ok": false,
+      "checks": {
+        "appel_api": {
+          "ok": true,
+          "msg": "40 bougies reçues"
+        },
+        "unite_timestamp": {
+          "ok": true,
+          "msg": "millisecondes (premier timestamp brut : 1797379200000)"
+        },
+        "integrite": {
+          "ok": true,
+          "msg": "pas de doublon, timestamps alignés sur l'heure, OHLC cohérent"
+        },
+        "bougie_en_cours": {
+          "ok": true,
+          "msg": "aucune bougie non clôturée dans la réponse (heure en cours absente ou marché fermé)"
+        },
+        "trous": {
+          "ok": true,
+          "msg": "aucune heure manquante entre 12-16 00:00 et 12-17 15:00 UTC"
+        },
+        "fraicheur": {
+          "ok": true,
+          "msg": "dernière bougie clôturée = 12-17 15:00 UTC, exactement l'attendue"
+        },
+        "concordance_m1": {
+          "ok": false,
+          "msg": "23/24 heures identiques ; écart max 0.000090 à 12-16 23:00 ; seulement en temps réel : 0 ; seulement en M1 : 0"
+        }
+      },
+      "warnings": [
+        "data/forex_candles.csv absent : comparaison avec les H4 du programme principal ignorée"
+      ],
+      "numbers": {
+        "timestamp_unit": "millisecondes",
+        "in_progress_excluded": 0,
+        "filler_closed": 0,
+        "closed_today": 16,
+        "m1_compared": 24,
+        "m1_equal": 23,
+        "m1_max_diff": 0.00008999999999992347
+      }
+    }
+  ]
+}
