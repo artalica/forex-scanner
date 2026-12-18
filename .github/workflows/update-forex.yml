@@ -1,0 +1,92 @@
+name: Mise à jour des données Forex
+
+on:
+  # Exécution automatique chaque jour à 04h17 UTC
+  # = 05h17 (hiver) ou 06h17 (été) en France, donc avant 8 h même avec un retard de GitHub
+  schedule:
+    - cron: "17 4 * * *"
+  # Lancement manuel depuis l'onglet Actions (bouton "Run workflow")
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "Paires à traiter : ALL ou une liste (ex. EURUSD,GBPUSD)"
+        default: "EURUSD"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forex-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Complément FACULTATIF : les heures H1 des dernières 72 h qui manquent encore chez Dukascopy
+      # (typiquement le début de la journée en cours). Si cette étape échoue, le programme
+      # principal continue sans complément et applique les mêmes contrôles de fraîcheur.
+      - name: Installer Node.js (complément)
+        continue-on-error: true
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Récupérer les heures H1 récentes (complément)
+        continue-on-error: true
+        env:
+          PAIRS: ${{ github.event.inputs.pairs || 'EURUSD' }}
+        run: |
+          npm install --no-save --no-audit --no-fund dukascopy-node@1.52.0
+          node fetch_recent_h1.mjs
+
+      - name: Télécharger et contrôler les données
+        env:
+          # ESSAI : seule la paire EURUSD est traitée.
+          # Après validation, remplacer EURUSD par ALL sur la ligne ci-dessous.
+          PAIRS: ${{ github.event.inputs.pairs || 'EURUSD' }}
+        run: python fetch_forex.py
+
+      # Publication sans conflit possible : seuls les fichiers GÉNÉRÉS par le programme
+      # (data/cache, forex_candles.csv, status.json, download_log.txt) sont remplacés.
+      # Tout le reste du dépôt est repris tel qu'il est sur GitHub au moment de la publication.
+      - name: Publier les fichiers mis à jour
+        if: always()
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data
+          SAVE="$(mktemp -d)"
+          cp -a data/. "$SAVE"/
+          for i in 1 2 3 4 5; do
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+            mkdir -p data
+            rm -rf data/cache data/forex_candles.csv data/status.json data/download_log.txt
+            cp -a "$SAVE"/. data/
+            git add -A data
+            if git diff --cached --quiet; then
+              echo "Aucun changement à publier."
+              exit 0
+            fi
+            git commit -m "Données Forex du $(date -u +%Y-%m-%d)"
+            if git push origin "HEAD:$BRANCH"; then
+              echo "Publication réussie (tentative $i)."
+              exit 0
+            fi
+            echo "::warning::Publication refusée (tentative $i/5), nouvelle tentative..."
+            sleep $((i * 5))
+          done
+          echo "::error::Publication impossible après 5 tentatives. Les données restent disponibles dans les journaux de l'exécution."
+          exit 1
