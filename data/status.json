@@ -1,15 +1,17 @@
 {
   "program_version": "6.2 (mois en cours directement en M1, 2026-12-18)",
-  "generated_at_utc": "2026-12-18 17:30:07",
+  "generated_at_utc": "2026-12-18 17:59:04",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
   "pairs_ok": [
     "EURUSD",
-    "EURGBP",
-    "EURJPY"
+    "EURGBP"
   ],
   "pairs_failed": {
+    "EURJPY": [
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
     "EURCHF": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
@@ -17,10 +19,10 @@
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "EURAUD": [
-      "mois non téléchargés : 2026-03, 2026-04 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-10, 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "EURNZD": [
-      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-05, 2026-07, 2026-08 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "GBPUSD": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
@@ -129,34 +131,11 @@
         "rejected": 0
       },
       "h1_from_m1": 312
-    },
-    "EURJPY": {
-      "records": 8345,
-      "filler": 2326,
-      "filler_on_weekend": 2304,
-      "real_on_weekend": 0,
-      "records_on_weekend": 2304,
-      "weekly_first_real_hour": {
-        "Fri 00h": 1,
-        "Mon 00h": 50
-      },
-      "alt": {
-        "status": "utilisé",
-        "added": 17,
-        "replaced_thin": 0,
-        "compared": 54,
-        "conflicts": 0,
-        "max_diff_pips": 0.0,
-        "rejected": 0
-      },
-      "h1_from_m1": 312
     }
   },
   "last_closed_candle": {
     "EURGBP_H4": "2026-12-18 12:00",
     "EURGBP_D1": "2026-12-17 00:00",
-    "EURJPY_H4": "2026-12-18 12:00",
-    "EURJPY_D1": "2026-12-17 00:00",
     "EURUSD_H4": "2026-12-18 12:00",
     "EURUSD_D1": "2026-12-17 00:00"
   },
