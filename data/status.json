@@ -1,88 +1,98 @@
 {
   "program_version": "6.2 (mois en cours directement en M1, 2026-12-18)",
-  "generated_at_utc": "2026-12-18 13:51:36",
+  "generated_at_utc": "2026-12-18 15:37:14",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
-  "pairs_requested": 3,
-  "pairs_ok": [
-    "EURUSD",
-    "GBPUSD",
-    "USDJPY"
-  ],
-  "pairs_failed": {},
+  "pairs_requested": 28,
+  "pairs_ok": [],
+  "pairs_failed": {
+    "EURUSD": [
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "EURGBP": [
+      "mois non téléchargés : 2026-01, 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "EURJPY": [
+      "mois non téléchargés : 2026-02, 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "EURCHF": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "EURCAD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "EURAUD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "EURNZD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "GBPUSD": [
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "GBPJPY": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "GBPCHF": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "GBPCAD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "GBPAUD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "GBPNZD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "USDJPY": [
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "USDCHF": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "USDCAD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "AUDUSD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "AUDJPY": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "AUDCHF": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "AUDCAD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "AUDNZD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "NZDUSD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "NZDJPY": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "NZDCHF": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "NZDCAD": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "CADJPY": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "CADCHF": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "CHFJPY": [
+      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ]
+  },
   "warnings": {},
-  "record_stats": {
-    "EURUSD": {
-      "records": 8341,
-      "filler": 2326,
-      "filler_on_weekend": 2304,
-      "real_on_weekend": 0,
-      "records_on_weekend": 2304,
-      "weekly_first_real_hour": {
-        "Fri 00h": 1,
-        "Mon 00h": 50
-      },
-      "alt": {
-        "status": "utilisé",
-        "added": 13,
-        "replaced_thin": 0,
-        "compared": 58,
-        "conflicts": 0,
-        "max_diff_pips": 0.0,
-        "rejected": 0
-      },
-      "h1_from_m1": 312
-    },
-    "GBPUSD": {
-      "records": 8341,
-      "filler": 2326,
-      "filler_on_weekend": 2304,
-      "real_on_weekend": 0,
-      "records_on_weekend": 2304,
-      "weekly_first_real_hour": {
-        "Fri 00h": 1,
-        "Mon 00h": 50
-      },
-      "alt": {
-        "status": "utilisé",
-        "added": 13,
-        "replaced_thin": 0,
-        "compared": 58,
-        "conflicts": 0,
-        "max_diff_pips": 0.0,
-        "rejected": 0
-      },
-      "h1_from_m1": 312
-    },
-    "USDJPY": {
-      "records": 8340,
-      "filler": 2326,
-      "filler_on_weekend": 2304,
-      "real_on_weekend": 0,
-      "records_on_weekend": 2304,
-      "weekly_first_real_hour": {
-        "Fri 00h": 1,
-        "Mon 00h": 50
-      },
-      "alt": {
-        "status": "utilisé",
-        "added": 12,
-        "replaced_thin": 0,
-        "compared": 58,
-        "conflicts": 0,
-        "max_diff_pips": 0.0,
-        "rejected": 0
-      },
-      "h1_from_m1": 312
-    }
-  },
-  "last_closed_candle": {
-    "EURUSD_H4": "2026-12-18 08:00",
-    "EURUSD_D1": "2026-12-17 00:00",
-    "GBPUSD_H4": "2026-12-18 08:00",
-    "GBPUSD_D1": "2026-12-17 00:00",
-    "USDJPY_H4": "2026-12-18 08:00",
-    "USDJPY_D1": "2026-12-17 00:00"
-  },
-  "status": "OK"
+  "record_stats": {},
+  "last_closed_candle": {},
+  "status": "FAILED"
 }
