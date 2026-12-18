@@ -1,6 +1,6 @@
 {
   "program_version": "6.2 (mois en cours directement en M1, 2026-12-18)",
-  "generated_at_utc": "2026-12-18 22:03:40",
+  "generated_at_utc": "2026-12-18 22:20:26",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
@@ -11,11 +11,13 @@
     "EURCAD",
     "EURAUD",
     "EURNZD",
-    "GBPUSD",
-    "GBPJPY"
+    "GBPUSD"
   ],
   "pairs_failed": {
     "EURUSD": [
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "GBPJPY": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "GBPCHF": [
@@ -25,7 +27,7 @@
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "GBPAUD": [
-      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-01, 2026-03 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "GBPNZD": [
       "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
@@ -224,27 +226,6 @@
         "rejected": 0
       },
       "h1_from_m1": 312
-    },
-    "GBPJPY": {
-      "records": 8350,
-      "filler": 2326,
-      "filler_on_weekend": 2304,
-      "real_on_weekend": 0,
-      "records_on_weekend": 2304,
-      "weekly_first_real_hour": {
-        "Fri 00h": 1,
-        "Mon 00h": 50
-      },
-      "alt": {
-        "status": "utilisé",
-        "added": 22,
-        "replaced_thin": 0,
-        "compared": 49,
-        "conflicts": 0,
-        "max_diff_pips": 0.0,
-        "rejected": 0
-      },
-      "h1_from_m1": 312
     }
   },
   "last_closed_candle": {
@@ -260,8 +241,6 @@
     "EURJPY_D1": "2026-12-18 00:00",
     "EURNZD_H4": "2026-12-18 20:00",
     "EURNZD_D1": "2026-12-18 00:00",
-    "GBPJPY_H4": "2026-12-18 20:00",
-    "GBPJPY_D1": "2026-12-18 00:00",
     "GBPUSD_H4": "2026-12-18 20:00",
     "GBPUSD_D1": "2026-12-18 00:00"
   },
