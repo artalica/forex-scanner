@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """
 Téléchargement des bougies H4 et D1 (200 dernières bougies clôturées) pour
@@ -8,6 +9,12 @@ Sortie :
   data/status.json        -> rapport de contrôle (erreurs, fraîcheur, etc.)
 
 Aucune clé API, aucun accès à un compte de trading, aucun passage d'ordre.
+
+Version 6.2 : le fichier mensuel H1 du mois en cours n'étant pas publié par Dukascopy
+  (HTTP 404 chaque jour), il n'est plus demandé : le mois en cours est reconstruit
+  directement depuis les fichiers journaliers M1. Un fichier mensuel inaccessible
+  (HTTP 503 répétés) pour le mois qui vient de se terminer est remplacé de la même façon.
+  Un mois plus ancien inaccessible reste une erreur.
 
 Version 6.0 (heures récentes manquantes) :
   - source de COMPLÉMENT : les heures H1 clôturées des dernières 72 h qui manquent
@@ -109,7 +116,7 @@ ALL_PAIRS = [
     "CHFJPY",
 ]
 
-PROGRAM_VERSION = "6.1 (complément H1 des heures récentes, journal explicite, 2026-12-17)"
+PROGRAM_VERSION = "6.2 (mois en cours directement en M1, 2026-12-18)"
 N_CANDLES = 200          # nombre de bougies clôturées à conserver
 HISTORY_DAYS = 330       # profondeur de téléchargement (D1 : 200 jours ouvrés)
 MAX_LAG_HOURS = 6        # retard maximal toléré sur la dernière bougie H1
@@ -391,7 +398,22 @@ def load_month(pair, year, month, now_utc):
         except Exception as e:
             log(f"{tag} : cache illisible ({e}), nouveau téléchargement")
             os.remove(path)
-    raw = fetch_month(pair, year, month)
+    # Mois en cours : Dukascopy ne publie pas encore son fichier mensuel H1 (HTTP 404 constaté
+    # chaque jour). On passe directement aux fichiers journaliers M1 : inutile de perdre
+    # plusieurs minutes en tentatives, et surtout un HTTP 503 ne doit pas faire échouer le mois.
+    if (year, month) == (now_utc.year, now_utc.month):
+        log(f"{tag} : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1")
+        return load_days(pair, year, month, now_utc)
+    try:
+        raw = fetch_month(pair, year, month)
+    except DeadlineExceeded:
+        raise
+    except Exception as e:
+        if (year, month) >= prev_month(now_utc):
+            # mois qui vient de se terminer : le fichier M1 donne les mêmes bougies
+            log(f"{tag} : fichier mensuel H1 inaccessible ({e}) ; reconstruction depuis les fichiers journaliers M1")
+            return load_days(pair, year, month, now_utc)
+        raise
     if raw is None:
         if (year, month) >= prev_month(now_utc):
             log(f"{tag} : fichier mensuel H1 absent (HTTP 404) ; reconstruction depuis les fichiers journaliers M1")
