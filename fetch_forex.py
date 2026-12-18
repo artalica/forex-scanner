@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """
 Téléchargement des bougies H4 et D1 (200 dernières bougies clôturées) pour
