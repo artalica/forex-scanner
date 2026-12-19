@@ -1,6 +1,6 @@
 {
   "program_version": "6.2 (mois en cours directement en M1, 2026-12-18)",
-  "generated_at_utc": "2026-12-19 10:40:48",
+  "generated_at_utc": "2026-12-19 11:18:31",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
@@ -12,23 +12,21 @@
     "EURCAD",
     "EURAUD",
     "EURNZD",
+    "GBPJPY",
     "GBPCAD"
   ],
   "pairs_failed": {
     "GBPUSD": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
-    "GBPJPY": [
-      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
-    ],
     "GBPCHF": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "GBPAUD": [
-      "mois non téléchargés : 2026-03, 2026-05, 2026-06 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "GBPNZD": [
-      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-04 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "USDJPY": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
@@ -92,7 +90,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 59,
+        "compared": 58,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -113,7 +111,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 59,
+        "compared": 58,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -134,7 +132,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 59,
+        "compared": 58,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -155,7 +153,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 59,
+        "compared": 58,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -176,7 +174,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 59,
+        "compared": 58,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -197,7 +195,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 59,
+        "compared": 58,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -218,7 +216,28 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 59,
+        "compared": 58,
+        "conflicts": 0,
+        "max_diff_pips": 0.0,
+        "rejected": 0
+      },
+      "h1_from_m1": 334
+    },
+    "GBPJPY": {
+      "records": 8350,
+      "filler": 2326,
+      "filler_on_weekend": 2304,
+      "real_on_weekend": 0,
+      "records_on_weekend": 2304,
+      "weekly_first_real_hour": {
+        "Fri 00h": 1,
+        "Mon 00h": 50
+      },
+      "alt": {
+        "status": "utilisé",
+        "added": 0,
+        "replaced_thin": 0,
+        "compared": 58,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -239,7 +258,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 59,
+        "compared": 58,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -263,7 +282,9 @@
     "EURUSD_H4": "2026-12-18 20:00",
     "EURUSD_D1": "2026-12-18 00:00",
     "GBPCAD_H4": "2026-12-18 20:00",
-    "GBPCAD_D1": "2026-12-18 00:00"
+    "GBPCAD_D1": "2026-12-18 00:00",
+    "GBPJPY_H4": "2026-12-18 20:00",
+    "GBPJPY_D1": "2026-12-18 00:00"
   },
   "status": "PARTIAL"
 }
