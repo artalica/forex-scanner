@@ -1089,3 +1089,24 @@
 22:35:39 CHFJPY 2026-01 : temps imparti épuisé (relancer : la reprise se fait depuis le cache)
 22:35:51 GBPNZD 2026-01 tentative 4/5 : URLError: <urlopen error timed out>, 30.1s
 22:36:32 GBPNZD 2026-01 : temps imparti épuisé (relancer : la reprise se fait depuis le cache)
+
+===== Exécution du 2026-12-19T04:50:03Z (version 6.2 (mois en cours directement en M1, 2026-12-18)) =====
+04:50:03 Programme fetch_forex.py - version 6.2 (mois en cours directement en M1, 2026-12-18)
+04:50:03 EURUSD 2026-01 : cache, 744 bougies H1
+04:50:03 EURUSD 2026-02 : cache, 672 bougies H1
+04:50:03 EURUSD 2026-03 : cache, 744 bougies H1
+04:50:03 EURUSD 2026-04 : cache, 720 bougies H1
+04:50:03 EURUSD 2026-05 : cache, 744 bougies H1
+04:50:03 EURUSD 2026-06 : cache, 720 bougies H1
+04:50:03 EURUSD 2026-07 : cache, 744 bougies H1
+04:50:03 EURUSD 2026-08 : cache, 744 bougies H1
+04:50:03 EURUSD 2026-09 : cache, 720 bougies H1
+04:50:03 EURUSD 2026-10 : cache, 744 bougies H1
+04:50:03 EURUSD 2026-11 : cache, 720 bougies H1
+04:50:03 EURUSD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+04:50:14 EURUSD 2026-12-17 M1 tentative 1/5 : HTTP 200, 11968 octets, 10.8s
+04:50:22 EURUSD 2026-12-18 M1 tentative 1/5 : HTTP 200, 11153 octets, 8.0s
+04:50:22 EURUSD 2026-12 : reconstruit depuis M1 - 2 fichier(s) téléchargé(s), 14 en cache, 0 absent(s) ; 334 bougies H1, du 12-01 00:00 au 12-18 21:00 UTC ; 3018 minutes de remplissage écartées
+04:50:22 EURUSD : complément H1 - 0 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 65 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+04:50:22 EURUSD : 334 bougies H1 reconstruites depuis M1
+04:50:22 EURUSD : 8350 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 50}
