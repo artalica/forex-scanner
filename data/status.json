@@ -1,6 +1,6 @@
 {
   "program_version": "6.2 (mois en cours directement en M1, 2026-12-18)",
-  "generated_at_utc": "2026-12-20 20:21:04",
+  "generated_at_utc": "2026-12-20 21:04:28",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
@@ -21,23 +21,21 @@
     "USDJPY",
     "USDCHF",
     "USDCAD",
-    "AUDUSD"
+    "AUDUSD",
+    "AUDCHF"
   ],
   "pairs_failed": {
     "AUDJPY": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
-    "AUDCHF": [
+    "AUDCAD": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
-    "AUDCAD": [
-      "mois non téléchargés : 2026-11 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
-    ],
     "AUDNZD": [
-      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "NZDUSD": [
-      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "NZDJPY": [
       "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
@@ -74,7 +72,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -95,7 +93,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -116,7 +114,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -137,7 +135,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -158,7 +156,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -179,7 +177,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -200,7 +198,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -221,7 +219,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -242,7 +240,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -263,7 +261,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -284,7 +282,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -305,7 +303,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -326,7 +324,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -347,7 +345,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -368,7 +366,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -389,7 +387,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -410,7 +408,28 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 25,
+        "compared": 24,
+        "conflicts": 0,
+        "max_diff_pips": 0.0,
+        "rejected": 0
+      },
+      "h1_from_m1": 334
+    },
+    "AUDCHF": {
+      "records": 8350,
+      "filler": 2326,
+      "filler_on_weekend": 2304,
+      "real_on_weekend": 0,
+      "records_on_weekend": 2304,
+      "weekly_first_real_hour": {
+        "Fri 00h": 1,
+        "Mon 00h": 50
+      },
+      "alt": {
+        "status": "utilisé",
+        "added": 0,
+        "replaced_thin": 0,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -419,6 +438,8 @@
     }
   },
   "last_closed_candle": {
+    "AUDCHF_H4": "2026-12-18 20:00",
+    "AUDCHF_D1": "2026-12-18 00:00",
     "AUDUSD_H4": "2026-12-18 20:00",
     "AUDUSD_D1": "2026-12-18 00:00",
     "EURAUD_H4": "2026-12-18 20:00",
