@@ -1,10 +1,11 @@
 {
   "program_version": "6.2 (mois en cours directement en M1, 2026-12-18)",
-  "generated_at_utc": "2026-12-20 17:55:51",
+  "generated_at_utc": "2026-12-20 18:22:22",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
   "pairs_ok": [
+    "EURUSD",
     "EURGBP",
     "EURJPY",
     "EURCHF",
@@ -13,26 +14,27 @@
     "EURNZD",
     "GBPUSD",
     "GBPJPY",
-    "GBPCHF",
     "GBPCAD",
     "GBPAUD",
-    "GBPNZD",
     "USDJPY",
     "USDCHF",
     "USDCAD"
   ],
   "pairs_failed": {
-    "EURUSD": [
+    "GBPCHF": [
+      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+    ],
+    "GBPNZD": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "AUDUSD": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "AUDJPY": [
-      "mois non téléchargés : 2026-03, 2026-04 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-10 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "AUDCHF": [
-      "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-08 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "AUDCAD": [
       "mois non téléchargés : 2026-01 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
@@ -64,6 +66,27 @@
   },
   "warnings": {},
   "record_stats": {
+    "EURUSD": {
+      "records": 8350,
+      "filler": 2326,
+      "filler_on_weekend": 2304,
+      "real_on_weekend": 0,
+      "records_on_weekend": 2304,
+      "weekly_first_real_hour": {
+        "Fri 00h": 1,
+        "Mon 00h": 50
+      },
+      "alt": {
+        "status": "utilisé",
+        "added": 0,
+        "replaced_thin": 0,
+        "compared": 27,
+        "conflicts": 0,
+        "max_diff_pips": 0.0,
+        "rejected": 0
+      },
+      "h1_from_m1": 334
+    },
     "EURGBP": {
       "records": 8350,
       "filler": 2326,
@@ -78,7 +101,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -99,7 +122,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -120,7 +143,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -141,7 +164,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -162,7 +185,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -183,7 +206,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -204,7 +227,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -225,28 +248,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
-        "conflicts": 0,
-        "max_diff_pips": 0.0,
-        "rejected": 0
-      },
-      "h1_from_m1": 334
-    },
-    "GBPCHF": {
-      "records": 8350,
-      "filler": 2326,
-      "filler_on_weekend": 2304,
-      "real_on_weekend": 0,
-      "records_on_weekend": 2304,
-      "weekly_first_real_hour": {
-        "Fri 00h": 1,
-        "Mon 00h": 50
-      },
-      "alt": {
-        "status": "utilisé",
-        "added": 0,
-        "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -267,7 +269,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -288,28 +290,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
-        "conflicts": 0,
-        "max_diff_pips": 0.0,
-        "rejected": 0
-      },
-      "h1_from_m1": 334
-    },
-    "GBPNZD": {
-      "records": 8350,
-      "filler": 2326,
-      "filler_on_weekend": 2304,
-      "real_on_weekend": 0,
-      "records_on_weekend": 2304,
-      "weekly_first_real_hour": {
-        "Fri 00h": 1,
-        "Mon 00h": 50
-      },
-      "alt": {
-        "status": "utilisé",
-        "added": 0,
-        "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -330,7 +311,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -351,7 +332,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -372,7 +353,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 0,
-        "compared": 28,
+        "compared": 27,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -393,16 +374,14 @@
     "EURJPY_D1": "2026-12-18 00:00",
     "EURNZD_H4": "2026-12-18 20:00",
     "EURNZD_D1": "2026-12-18 00:00",
+    "EURUSD_H4": "2026-12-18 20:00",
+    "EURUSD_D1": "2026-12-18 00:00",
     "GBPAUD_H4": "2026-12-18 20:00",
     "GBPAUD_D1": "2026-12-18 00:00",
     "GBPCAD_H4": "2026-12-18 20:00",
     "GBPCAD_D1": "2026-12-18 00:00",
-    "GBPCHF_H4": "2026-12-18 20:00",
-    "GBPCHF_D1": "2026-12-18 00:00",
     "GBPJPY_H4": "2026-12-18 20:00",
     "GBPJPY_D1": "2026-12-18 00:00",
-    "GBPNZD_H4": "2026-12-18 20:00",
-    "GBPNZD_D1": "2026-12-18 00:00",
     "GBPUSD_H4": "2026-12-18 20:00",
     "GBPUSD_D1": "2026-12-18 00:00",
     "USDCAD_H4": "2026-12-18 20:00",
