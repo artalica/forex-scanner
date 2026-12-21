@@ -1,11 +1,12 @@
 {
   "program_version": "6.2 (mois en cours directement en M1, 2026-12-18)",
-  "generated_at_utc": "2026-12-21 12:58:47",
+  "generated_at_utc": "2026-12-21 13:14:17",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
   "pairs_ok": [
-    "EURUSD",
+    "EURGBP",
+    "EURJPY",
     "EURCHF",
     "EURCAD",
     "EURAUD",
@@ -20,19 +21,16 @@
     "USDCHF",
     "USDCAD",
     "AUDUSD",
-    "AUDCHF"
+    "AUDCAD"
   ],
   "pairs_failed": {
-    "EURGBP": [
-      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
-    ],
-    "EURJPY": [
+    "EURUSD": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "AUDJPY": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
-    "AUDCAD": [
+    "AUDCHF": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "AUDNZD": [
@@ -62,8 +60,8 @@
   },
   "warnings": {},
   "record_stats": {
-    "EURUSD": {
-      "records": 8364,
+    "EURGBP": {
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -74,9 +72,30 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
+        "conflicts": 0,
+        "max_diff_pips": 0.0,
+        "rejected": 0
+      },
+      "h1_from_m1": 336
+    },
+    "EURJPY": {
+      "records": 8365,
+      "filler": 2326,
+      "filler_on_weekend": 2304,
+      "real_on_weekend": 0,
+      "records_on_weekend": 2304,
+      "weekly_first_real_hour": {
+        "Fri 00h": 1,
+        "Mon 00h": 51
+      },
+      "alt": {
+        "status": "utilisé",
+        "added": 13,
+        "replaced_thin": 0,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -84,7 +103,7 @@
       "h1_from_m1": 336
     },
     "EURCHF": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -95,9 +114,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -105,7 +124,7 @@
       "h1_from_m1": 336
     },
     "EURCAD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -116,9 +135,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -126,7 +145,7 @@
       "h1_from_m1": 336
     },
     "EURAUD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -137,9 +156,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -147,7 +166,7 @@
       "h1_from_m1": 336
     },
     "EURNZD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -158,9 +177,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -168,7 +187,7 @@
       "h1_from_m1": 336
     },
     "GBPUSD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -179,9 +198,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -189,7 +208,7 @@
       "h1_from_m1": 336
     },
     "GBPJPY": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -200,9 +219,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -210,7 +229,7 @@
       "h1_from_m1": 336
     },
     "GBPCHF": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -221,9 +240,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -231,7 +250,7 @@
       "h1_from_m1": 336
     },
     "GBPCAD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -242,9 +261,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -252,7 +271,7 @@
       "h1_from_m1": 336
     },
     "GBPAUD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -263,9 +282,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -273,7 +292,7 @@
       "h1_from_m1": 336
     },
     "GBPNZD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -284,9 +303,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -294,7 +313,7 @@
       "h1_from_m1": 336
     },
     "USDJPY": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -305,9 +324,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -315,7 +334,7 @@
       "h1_from_m1": 336
     },
     "USDCHF": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -326,9 +345,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -336,7 +355,7 @@
       "h1_from_m1": 336
     },
     "USDCAD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -347,9 +366,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -357,7 +376,7 @@
       "h1_from_m1": 336
     },
     "AUDUSD": {
-      "records": 8364,
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -368,17 +387,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
       "h1_from_m1": 336
     },
-    "AUDCHF": {
-      "records": 8364,
+    "AUDCAD": {
+      "records": 8365,
       "filler": 2326,
       "filler_on_weekend": 2304,
       "real_on_weekend": 0,
@@ -389,9 +408,9 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 12,
+        "added": 13,
         "replaced_thin": 0,
-        "compared": 11,
+        "compared": 10,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -400,8 +419,8 @@
     }
   },
   "last_closed_candle": {
-    "AUDCHF_H4": "2026-12-21 08:00",
-    "AUDCHF_D1": "2026-12-18 00:00",
+    "AUDCAD_H4": "2026-12-21 08:00",
+    "AUDCAD_D1": "2026-12-18 00:00",
     "AUDUSD_H4": "2026-12-21 08:00",
     "AUDUSD_D1": "2026-12-18 00:00",
     "EURAUD_H4": "2026-12-21 08:00",
@@ -410,10 +429,12 @@
     "EURCAD_D1": "2026-12-18 00:00",
     "EURCHF_H4": "2026-12-21 08:00",
     "EURCHF_D1": "2026-12-18 00:00",
+    "EURGBP_H4": "2026-12-21 08:00",
+    "EURGBP_D1": "2026-12-18 00:00",
+    "EURJPY_H4": "2026-12-21 08:00",
+    "EURJPY_D1": "2026-12-18 00:00",
     "EURNZD_H4": "2026-12-21 08:00",
     "EURNZD_D1": "2026-12-18 00:00",
-    "EURUSD_H4": "2026-12-21 08:00",
-    "EURUSD_D1": "2026-12-18 00:00",
     "GBPAUD_H4": "2026-12-21 08:00",
     "GBPAUD_D1": "2026-12-18 00:00",
     "GBPCAD_H4": "2026-12-21 08:00",
