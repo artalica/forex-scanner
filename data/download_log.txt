@@ -1811,3 +1811,30 @@
 18:25:04 CHFJPY 2026-01 : temps imparti épuisé (relancer : la reprise se fait depuis le cache)
 18:25:24 AUDJPY 2026-12-21 M1 tentative 4/5 : URLError: <urlopen error timed out>, 30.0s
 18:26:06 AUDJPY 2026-12 : temps imparti épuisé (relancer : la reprise se fait depuis le cache)
+
+===== Exécution du 2026-12-22T04:58:57Z (version 6.2 (mois en cours directement en M1, 2026-12-18)) =====
+04:58:57 Programme fetch_forex.py - version 6.2 (mois en cours directement en M1, 2026-12-18)
+04:58:57 EURUSD 2026-01 : cache, 744 bougies H1
+04:58:57 EURUSD 2026-02 : cache, 672 bougies H1
+04:58:57 EURUSD 2026-03 : cache, 744 bougies H1
+04:58:57 EURUSD 2026-04 : cache, 720 bougies H1
+04:58:57 EURUSD 2026-05 : cache, 744 bougies H1
+04:58:57 EURUSD 2026-06 : cache, 720 bougies H1
+04:58:57 EURUSD 2026-07 : cache, 744 bougies H1
+04:58:57 EURUSD 2026-08 : cache, 744 bougies H1
+04:58:57 EURUSD 2026-09 : cache, 720 bougies H1
+04:58:57 EURUSD 2026-10 : cache, 744 bougies H1
+04:58:57 EURUSD 2026-11 : cache, 720 bougies H1
+04:58:57 EURUSD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+04:58:57 EURUSD 2026-12-20 M1 tentative 1/5 : HTTP 503, 0.5s
+04:59:19 EURUSD 2026-12-20 M1 tentative 2/5 : HTTP 200, 2801 octets, 16.5s
+04:59:50 EURUSD 2026-12-21 M1 tentative 1/5 : TimeoutError: The read operation timed out, 30.3s
+05:00:01 EURUSD 2026-12-21 M1 tentative 2/5 : HTTP 503, 4.9s
+05:00:41 EURUSD 2026-12-21 M1 tentative 3/5 : URLError: <urlopen error timed out>, 30.1s
+05:01:16 EURUSD 2026-12-21 M1 tentative 4/5 : HTTP 200, 11775 octets, 13.0s
+05:01:31 EURUSD 2026-12-22 M1 tentative 1/5 : HTTP 404 (fichier absent), 15.1s
+05:01:31 EURUSD 2026-12-22 : fichier M1 absent (HTTP 404)
+05:01:31 EURUSD 2026-12 : reconstruit depuis M1 - 2 fichier(s) téléchargé(s), 16 en cache, 1 absent(s) ; 360 bougies H1, du 12-01 00:00 au 12-21 23:00 UTC ; 4345 minutes de remplissage écartées
+05:01:31 EURUSD : complément H1 - 4 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 26 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+05:01:31 EURUSD : 360 bougies H1 reconstruites depuis M1
+05:01:31 EURUSD : 8380 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
