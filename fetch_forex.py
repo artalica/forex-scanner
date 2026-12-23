@@ -115,7 +115,7 @@ ALL_PAIRS = [
     "CHFJPY",
 ]
 
-PROGRAM_VERSION = "6.2 (mois en cours directement en M1, 2026-12-18)"
+PROGRAM_VERSION = "6.3 (cache des jours M1 des la fin du jour, sans requete du jour en cours, 2026-12-23)"
 N_CANDLES = 200          # nombre de bougies clôturées à conserver
 HISTORY_DAYS = 330       # profondeur de téléchargement (D1 : 200 jours ouvrés)
 MAX_LAG_HOURS = 6        # retard maximal toléré sur la dernière bougie H1
@@ -266,22 +266,30 @@ def day_cache_path(pair, date):
 
 
 def load_day(pair, date, now_utc):
-    """Retourne (minutes, origine) avec origine = 'cache' | 'reseau' | 'absent'."""
+    """Retourne (minutes, origine) avec origine = 'cache' | 'reseau' | 'absent'.
+
+    v6.3 : - le fichier du jour en cours n'est jamais demandé (il n'existe pas encore chez
+             Dukascopy : HTTP 404 constaté à chaque exécution, après 15 à 25 s d'attente) ;
+             ses heures closes viennent du complément temps réel.
+           - un fichier journalier téléchargé une fois la journée terminée (+1 h de marge)
+             est conservé tout de suite en cache : une relance ne le retélécharge plus,
+             donc chaque relance fait avancer le travail au lieu de le refaire."""
     label = f"{pair} {date:%Y-%m-%d} M1"
-    cacheable = now_utc >= date + timedelta(days=FINAL_AFTER_DAYS)
     path = day_cache_path(pair, date)
-    if cacheable and os.path.exists(path) and os.path.getsize(path) > 0:
+    if os.path.exists(path) and os.path.getsize(path) > 0:
         try:
             with open(path, "rb") as f:
                 return parse_records(pair, date, f.read(), label), "cache"
         except Exception as e:
             log(f"{label} : cache illisible ({e}), nouveau téléchargement")
             os.remove(path)
+    if date + timedelta(days=1) > now_utc:
+        return [], "absent"          # jour en cours : fichier non publié, pas de requête
     raw = fetch_day(pair, date)
     if raw is None:
         return [], "absent"
     minutes = parse_records(pair, date, raw, label)
-    if cacheable and raw:
+    if raw and now_utc >= date + timedelta(days=1, hours=1):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "wb") as f:
             f.write(raw)
@@ -326,7 +334,7 @@ def load_days(pair, year, month, now_utc):
             recs, origin = load_day(pair, d, now_utc)
             minutes.extend(recs)
             counts[origin] += 1
-            if origin == "absent" and d.weekday() < 5:
+            if origin == "absent" and d.weekday() < 5 and d + timedelta(days=1) <= now_utc:
                 log(f"{pair} {d:%Y-%m-%d} : fichier M1 absent (HTTP 404)")
         d += timedelta(days=1)
     h1, filler = minutes_to_h1(minutes, now_utc)
