@@ -1,6 +1,6 @@
 {
   "program_version": "6.3 (cache des jours M1 des la fin du jour, sans requete du jour en cours, 2026-12-23)",
-  "generated_at_utc": "2026-12-23 11:34:09",
+  "generated_at_utc": "2026-12-23 11:43:21",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
