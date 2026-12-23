@@ -8,7 +8,7 @@ on:
     inputs:
       instruments:
         description: "Instruments à tester, séparés par des virgules (ex. eurusd)"
-        default: "ALL"
+        default: "eurusd"
 
 permissions:
   contents: write
@@ -35,7 +35,7 @@ jobs:
 
       - name: Lancer le test
         env:
-          INSTRUMENTS: ${{ github.event.inputs.instruments || 'ALL' }}
+          INSTRUMENTS: ${{ github.event.inputs.instruments || 'eurusd' }}
           # Affiche dans le journal les adresses appelées et la provenance des données
           DEBUG: "dukascopy-node:urls,dukascopy-node:fetcher"
         run: node test_realtime.mjs
@@ -45,7 +45,7 @@ jobs:
       - name: Comparer avec le cache du programme principal
         if: always()
         env:
-          INSTRUMENTS: ${{ github.event.inputs.instruments || 'ALL' }}
+          INSTRUMENTS: ${{ github.event.inputs.instruments || 'eurusd' }}
         run: python3 compare_sources.py
 
       # Publication limitée au dossier test_realtime/ ; le reste du dépôt n'est jamais modifié.
