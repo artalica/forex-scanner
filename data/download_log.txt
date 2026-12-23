@@ -1390,3 +1390,454 @@
 11:57:44 CHFJPY : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
 11:57:44 CHFJPY : 384 bougies H1 reconstruites depuis M1
 11:57:44 CHFJPY : 8411 enregistrements, dont 2329 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 48, 'Mon 01h': 3}
+
+===== Exécution du 2026-12-23T11:59:41Z (version 6.3 (cache des jours M1 des la fin du jour, sans requete du jour en cours, 2026-12-23)) =====
+11:59:41 Programme fetch_forex.py - version 6.3 (cache des jours M1 des la fin du jour, sans requete du jour en cours, 2026-12-23)
+11:59:41 EURUSD 2026-01 : cache, 744 bougies H1
+11:59:41 EURGBP 2026-01 : cache, 744 bougies H1
+11:59:41 EURUSD 2026-02 : cache, 672 bougies H1
+11:59:41 EURGBP 2026-02 : cache, 672 bougies H1
+11:59:41 EURGBP 2026-03 : cache, 744 bougies H1
+11:59:41 EURUSD 2026-03 : cache, 744 bougies H1
+11:59:41 EURGBP 2026-04 : cache, 720 bougies H1
+11:59:41 EURUSD 2026-04 : cache, 720 bougies H1
+11:59:41 EURGBP 2026-05 : cache, 744 bougies H1
+11:59:41 EURUSD 2026-05 : cache, 744 bougies H1
+11:59:41 EURGBP 2026-06 : cache, 720 bougies H1
+11:59:41 EURUSD 2026-06 : cache, 720 bougies H1
+11:59:41 EURGBP 2026-07 : cache, 744 bougies H1
+11:59:41 EURUSD 2026-07 : cache, 744 bougies H1
+11:59:41 EURGBP 2026-08 : cache, 744 bougies H1
+11:59:41 EURUSD 2026-08 : cache, 744 bougies H1
+11:59:41 EURGBP 2026-09 : cache, 720 bougies H1
+11:59:41 EURUSD 2026-09 : cache, 720 bougies H1
+11:59:41 EURGBP 2026-10 : cache, 744 bougies H1
+11:59:41 EURUSD 2026-10 : cache, 744 bougies H1
+11:59:41 EURGBP 2026-11 : cache, 720 bougies H1
+11:59:41 EURGBP 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:41 EURUSD 2026-11 : cache, 720 bougies H1
+11:59:41 EURUSD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:42 EURGBP 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4363 minutes de remplissage écartées
+11:59:42 EURUSD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4346 minutes de remplissage écartées
+11:59:42 EURGBP : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:42 EURUSD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:42 EURUSD : 384 bougies H1 reconstruites depuis M1
+11:59:42 EURUSD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:42 EURGBP : 384 bougies H1 reconstruites depuis M1
+11:59:42 EURGBP : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:42 EURJPY 2026-01 : cache, 744 bougies H1
+11:59:42 EURCHF 2026-01 : cache, 744 bougies H1
+11:59:42 EURJPY 2026-02 : cache, 672 bougies H1
+11:59:42 EURCHF 2026-02 : cache, 672 bougies H1
+11:59:42 EURCHF 2026-03 : cache, 744 bougies H1
+11:59:42 EURJPY 2026-03 : cache, 744 bougies H1
+11:59:42 EURCHF 2026-04 : cache, 720 bougies H1
+11:59:42 EURJPY 2026-04 : cache, 720 bougies H1
+11:59:42 EURCHF 2026-05 : cache, 744 bougies H1
+11:59:42 EURJPY 2026-05 : cache, 744 bougies H1
+11:59:42 EURCHF 2026-06 : cache, 720 bougies H1
+11:59:42 EURJPY 2026-06 : cache, 720 bougies H1
+11:59:42 EURCHF 2026-07 : cache, 744 bougies H1
+11:59:42 EURJPY 2026-07 : cache, 744 bougies H1
+11:59:42 EURJPY 2026-08 : cache, 744 bougies H1
+11:59:42 EURCHF 2026-08 : cache, 744 bougies H1
+11:59:42 EURCHF 2026-09 : cache, 720 bougies H1
+11:59:42 EURJPY 2026-09 : cache, 720 bougies H1
+11:59:42 EURJPY 2026-10 : cache, 744 bougies H1
+11:59:42 EURCHF 2026-10 : cache, 744 bougies H1
+11:59:42 EURJPY 2026-11 : cache, 720 bougies H1
+11:59:42 EURJPY 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:42 EURCHF 2026-11 : cache, 720 bougies H1
+11:59:42 EURCHF 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:42 EURCHF 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4387 minutes de remplissage écartées
+11:59:42 EURJPY 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4399 minutes de remplissage écartées
+11:59:42 EURJPY : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:42 EURCHF : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:42 EURJPY : 384 bougies H1 reconstruites depuis M1
+11:59:42 EURJPY : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:42 EURCHF : 384 bougies H1 reconstruites depuis M1
+11:59:42 EURCHF : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:42 EURAUD 2026-01 : cache, 744 bougies H1
+11:59:42 EURCAD 2026-01 : cache, 744 bougies H1
+11:59:42 EURAUD 2026-02 : cache, 672 bougies H1
+11:59:42 EURCAD 2026-02 : cache, 672 bougies H1
+11:59:42 EURCAD 2026-03 : cache, 744 bougies H1
+11:59:42 EURAUD 2026-03 : cache, 744 bougies H1
+11:59:42 EURCAD 2026-04 : cache, 720 bougies H1
+11:59:42 EURCAD 2026-05 : cache, 744 bougies H1
+11:59:42 EURAUD 2026-04 : cache, 720 bougies H1
+11:59:42 EURAUD 2026-05 : cache, 744 bougies H1
+11:59:42 EURCAD 2026-06 : cache, 720 bougies H1
+11:59:42 EURCAD 2026-07 : cache, 744 bougies H1
+11:59:42 EURAUD 2026-06 : cache, 720 bougies H1
+11:59:42 EURAUD 2026-07 : cache, 744 bougies H1
+11:59:42 EURCAD 2026-08 : cache, 744 bougies H1
+11:59:42 EURAUD 2026-08 : cache, 744 bougies H1
+11:59:42 EURCAD 2026-09 : cache, 720 bougies H1
+11:59:42 EURAUD 2026-09 : cache, 720 bougies H1
+11:59:42 EURCAD 2026-10 : cache, 744 bougies H1
+11:59:42 EURAUD 2026-10 : cache, 744 bougies H1
+11:59:42 EURCAD 2026-11 : cache, 720 bougies H1
+11:59:42 EURCAD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:42 EURAUD 2026-11 : cache, 720 bougies H1
+11:59:42 EURAUD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:42 EURCAD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4397 minutes de remplissage écartées
+11:59:42 EURAUD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4356 minutes de remplissage écartées
+11:59:42 EURCAD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:42 EURAUD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:42 EURCAD : 384 bougies H1 reconstruites depuis M1
+11:59:42 EURCAD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:42 EURAUD : 384 bougies H1 reconstruites depuis M1
+11:59:42 EURAUD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:42 EURNZD 2026-01 : cache, 744 bougies H1
+11:59:42 GBPUSD 2026-01 : cache, 744 bougies H1
+11:59:42 GBPUSD 2026-02 : cache, 672 bougies H1
+11:59:42 EURNZD 2026-02 : cache, 672 bougies H1
+11:59:42 EURNZD 2026-03 : cache, 744 bougies H1
+11:59:42 GBPUSD 2026-03 : cache, 744 bougies H1
+11:59:42 EURNZD 2026-04 : cache, 720 bougies H1
+11:59:42 GBPUSD 2026-04 : cache, 720 bougies H1
+11:59:42 GBPUSD 2026-05 : cache, 744 bougies H1
+11:59:42 EURNZD 2026-05 : cache, 744 bougies H1
+11:59:42 GBPUSD 2026-06 : cache, 720 bougies H1
+11:59:42 GBPUSD 2026-07 : cache, 744 bougies H1
+11:59:42 EURNZD 2026-06 : cache, 720 bougies H1
+11:59:42 GBPUSD 2026-08 : cache, 744 bougies H1
+11:59:42 GBPUSD 2026-09 : cache, 720 bougies H1
+11:59:42 EURNZD 2026-07 : cache, 744 bougies H1
+11:59:42 EURNZD 2026-08 : cache, 744 bougies H1
+11:59:42 GBPUSD 2026-10 : cache, 744 bougies H1
+11:59:42 GBPUSD 2026-11 : cache, 720 bougies H1
+11:59:42 GBPUSD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:42 EURNZD 2026-09 : cache, 720 bougies H1
+11:59:42 EURNZD 2026-10 : cache, 744 bougies H1
+11:59:42 EURNZD 2026-11 : cache, 720 bougies H1
+11:59:42 EURNZD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:42 EURNZD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4430 minutes de remplissage écartées
+11:59:42 EURNZD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:42 GBPUSD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4399 minutes de remplissage écartées
+11:59:43 EURNZD : 384 bougies H1 reconstruites depuis M1
+11:59:43 EURNZD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:43 GBPUSD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:43 GBPUSD : 384 bougies H1 reconstruites depuis M1
+11:59:43 GBPUSD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:43 GBPCHF 2026-01 : cache, 744 bougies H1
+11:59:43 GBPJPY 2026-01 : cache, 744 bougies H1
+11:59:43 GBPCHF 2026-02 : cache, 672 bougies H1
+11:59:43 GBPJPY 2026-02 : cache, 672 bougies H1
+11:59:43 GBPJPY 2026-03 : cache, 744 bougies H1
+11:59:43 GBPCHF 2026-03 : cache, 744 bougies H1
+11:59:43 GBPJPY 2026-04 : cache, 720 bougies H1
+11:59:43 GBPCHF 2026-04 : cache, 720 bougies H1
+11:59:43 GBPCHF 2026-05 : cache, 744 bougies H1
+11:59:43 GBPJPY 2026-05 : cache, 744 bougies H1
+11:59:43 GBPCHF 2026-06 : cache, 720 bougies H1
+11:59:43 GBPJPY 2026-06 : cache, 720 bougies H1
+11:59:43 GBPCHF 2026-07 : cache, 744 bougies H1
+11:59:43 GBPCHF 2026-08 : cache, 744 bougies H1
+11:59:43 GBPJPY 2026-07 : cache, 744 bougies H1
+11:59:43 GBPCHF 2026-09 : cache, 720 bougies H1
+11:59:43 GBPJPY 2026-08 : cache, 744 bougies H1
+11:59:43 GBPCHF 2026-10 : cache, 744 bougies H1
+11:59:43 GBPJPY 2026-09 : cache, 720 bougies H1
+11:59:43 GBPCHF 2026-11 : cache, 720 bougies H1
+11:59:43 GBPCHF 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:43 GBPJPY 2026-10 : cache, 744 bougies H1
+11:59:43 GBPJPY 2026-11 : cache, 720 bougies H1
+11:59:43 GBPJPY 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:43 GBPJPY 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4435 minutes de remplissage écartées
+11:59:43 GBPCHF 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4406 minutes de remplissage écartées
+11:59:43 GBPJPY : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:43 GBPCHF : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:43 GBPJPY : 384 bougies H1 reconstruites depuis M1
+11:59:43 GBPJPY : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:43 GBPCHF : 384 bougies H1 reconstruites depuis M1
+11:59:43 GBPCHF : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:43 GBPAUD 2026-01 : cache, 744 bougies H1
+11:59:43 GBPCAD 2026-01 : cache, 744 bougies H1
+11:59:43 GBPAUD 2026-02 : cache, 672 bougies H1
+11:59:43 GBPCAD 2026-02 : cache, 672 bougies H1
+11:59:43 GBPAUD 2026-03 : cache, 744 bougies H1
+11:59:43 GBPCAD 2026-03 : cache, 744 bougies H1
+11:59:43 GBPCAD 2026-04 : cache, 720 bougies H1
+11:59:43 GBPAUD 2026-04 : cache, 720 bougies H1
+11:59:43 GBPCAD 2026-05 : cache, 744 bougies H1
+11:59:43 GBPAUD 2026-05 : cache, 744 bougies H1
+11:59:43 GBPCAD 2026-06 : cache, 720 bougies H1
+11:59:43 GBPAUD 2026-06 : cache, 720 bougies H1
+11:59:43 GBPCAD 2026-07 : cache, 744 bougies H1
+11:59:43 GBPAUD 2026-07 : cache, 744 bougies H1
+11:59:43 GBPCAD 2026-08 : cache, 744 bougies H1
+11:59:43 GBPAUD 2026-08 : cache, 744 bougies H1
+11:59:43 GBPCAD 2026-09 : cache, 720 bougies H1
+11:59:43 GBPAUD 2026-09 : cache, 720 bougies H1
+11:59:43 GBPCAD 2026-10 : cache, 744 bougies H1
+11:59:43 GBPCAD 2026-11 : cache, 720 bougies H1
+11:59:43 GBPCAD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:43 GBPAUD 2026-10 : cache, 744 bougies H1
+11:59:43 GBPAUD 2026-11 : cache, 720 bougies H1
+11:59:43 GBPAUD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:43 GBPCAD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4467 minutes de remplissage écartées
+11:59:43 GBPCAD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:43 GBPCAD : 384 bougies H1 reconstruites depuis M1
+11:59:43 GBPCAD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:43 GBPAUD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4419 minutes de remplissage écartées
+11:59:43 GBPAUD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:43 GBPAUD : 384 bougies H1 reconstruites depuis M1
+11:59:43 GBPAUD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:43 GBPNZD 2026-01 : cache, 744 bougies H1
+11:59:43 GBPNZD 2026-02 : cache, 672 bougies H1
+11:59:43 GBPNZD 2026-03 : cache, 744 bougies H1
+11:59:43 GBPNZD 2026-04 : cache, 720 bougies H1
+11:59:43 USDJPY 2026-01 : cache, 744 bougies H1
+11:59:43 USDJPY 2026-02 : cache, 672 bougies H1
+11:59:43 GBPNZD 2026-05 : cache, 744 bougies H1
+11:59:43 USDJPY 2026-03 : cache, 744 bougies H1
+11:59:43 GBPNZD 2026-06 : cache, 720 bougies H1
+11:59:43 USDJPY 2026-04 : cache, 720 bougies H1
+11:59:43 GBPNZD 2026-07 : cache, 744 bougies H1
+11:59:43 GBPNZD 2026-08 : cache, 744 bougies H1
+11:59:43 USDJPY 2026-05 : cache, 744 bougies H1
+11:59:43 GBPNZD 2026-09 : cache, 720 bougies H1
+11:59:43 USDJPY 2026-06 : cache, 720 bougies H1
+11:59:43 USDJPY 2026-07 : cache, 744 bougies H1
+11:59:43 GBPNZD 2026-10 : cache, 744 bougies H1
+11:59:43 GBPNZD 2026-11 : cache, 720 bougies H1
+11:59:43 GBPNZD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:43 USDJPY 2026-08 : cache, 744 bougies H1
+11:59:43 USDJPY 2026-09 : cache, 720 bougies H1
+11:59:43 USDJPY 2026-10 : cache, 744 bougies H1
+11:59:43 USDJPY 2026-11 : cache, 720 bougies H1
+11:59:43 USDJPY 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:43 GBPNZD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4462 minutes de remplissage écartées
+11:59:43 USDJPY 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4353 minutes de remplissage écartées
+11:59:43 GBPNZD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:43 USDJPY : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:43 GBPNZD : 384 bougies H1 reconstruites depuis M1
+11:59:43 GBPNZD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:43 USDJPY : 384 bougies H1 reconstruites depuis M1
+11:59:43 USDJPY : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:44 USDCAD 2026-01 : cache, 744 bougies H1
+11:59:44 USDCHF 2026-01 : cache, 744 bougies H1
+11:59:44 USDCHF 2026-02 : cache, 672 bougies H1
+11:59:44 USDCAD 2026-02 : cache, 672 bougies H1
+11:59:44 USDCHF 2026-03 : cache, 744 bougies H1
+11:59:44 USDCAD 2026-03 : cache, 744 bougies H1
+11:59:44 USDCHF 2026-04 : cache, 720 bougies H1
+11:59:44 USDCAD 2026-04 : cache, 720 bougies H1
+11:59:44 USDCHF 2026-05 : cache, 744 bougies H1
+11:59:44 USDCAD 2026-05 : cache, 744 bougies H1
+11:59:44 USDCHF 2026-06 : cache, 720 bougies H1
+11:59:44 USDCAD 2026-06 : cache, 720 bougies H1
+11:59:44 USDCHF 2026-07 : cache, 744 bougies H1
+11:59:44 USDCAD 2026-07 : cache, 744 bougies H1
+11:59:44 USDCAD 2026-08 : cache, 744 bougies H1
+11:59:44 USDCHF 2026-08 : cache, 744 bougies H1
+11:59:44 USDCAD 2026-09 : cache, 720 bougies H1
+11:59:44 USDCAD 2026-10 : cache, 744 bougies H1
+11:59:44 USDCHF 2026-09 : cache, 720 bougies H1
+11:59:44 USDCAD 2026-11 : cache, 720 bougies H1
+11:59:44 USDCAD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:44 USDCHF 2026-10 : cache, 744 bougies H1
+11:59:44 USDCHF 2026-11 : cache, 720 bougies H1
+11:59:44 USDCHF 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:44 USDCAD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4405 minutes de remplissage écartées
+11:59:44 USDCAD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:44 USDCAD : 384 bougies H1 reconstruites depuis M1
+11:59:44 USDCAD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:44 USDCHF 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4379 minutes de remplissage écartées
+11:59:44 USDCHF : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:44 USDCHF : 384 bougies H1 reconstruites depuis M1
+11:59:44 USDCHF : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:44 AUDUSD 2026-01 : cache, 744 bougies H1
+11:59:44 AUDJPY 2026-01 : cache, 744 bougies H1
+11:59:44 AUDUSD 2026-02 : cache, 672 bougies H1
+11:59:44 AUDJPY 2026-02 : cache, 672 bougies H1
+11:59:44 AUDUSD 2026-03 : cache, 744 bougies H1
+11:59:44 AUDJPY 2026-03 : cache, 744 bougies H1
+11:59:44 AUDUSD 2026-04 : cache, 720 bougies H1
+11:59:44 AUDUSD 2026-05 : cache, 744 bougies H1
+11:59:44 AUDJPY 2026-04 : cache, 720 bougies H1
+11:59:44 AUDJPY 2026-05 : cache, 744 bougies H1
+11:59:44 AUDUSD 2026-06 : cache, 720 bougies H1
+11:59:44 AUDUSD 2026-07 : cache, 744 bougies H1
+11:59:44 AUDJPY 2026-06 : cache, 720 bougies H1
+11:59:44 AUDUSD 2026-08 : cache, 744 bougies H1
+11:59:44 AUDJPY 2026-07 : cache, 744 bougies H1
+11:59:44 AUDJPY 2026-08 : cache, 744 bougies H1
+11:59:44 AUDUSD 2026-09 : cache, 720 bougies H1
+11:59:44 AUDUSD 2026-10 : cache, 744 bougies H1
+11:59:44 AUDJPY 2026-09 : cache, 720 bougies H1
+11:59:44 AUDUSD 2026-11 : cache, 720 bougies H1
+11:59:44 AUDUSD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:44 AUDJPY 2026-10 : cache, 744 bougies H1
+11:59:44 AUDJPY 2026-11 : cache, 720 bougies H1
+11:59:44 AUDJPY 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:44 AUDUSD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4358 minutes de remplissage écartées
+11:59:44 AUDJPY 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4374 minutes de remplissage écartées
+11:59:44 AUDJPY : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:44 AUDUSD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:44 AUDJPY : 384 bougies H1 reconstruites depuis M1
+11:59:44 AUDJPY : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:44 AUDUSD : 384 bougies H1 reconstruites depuis M1
+11:59:44 AUDUSD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:44 AUDCAD 2026-01 : cache, 744 bougies H1
+11:59:44 AUDCHF 2026-01 : cache, 744 bougies H1
+11:59:44 AUDCAD 2026-02 : cache, 672 bougies H1
+11:59:44 AUDCHF 2026-02 : cache, 672 bougies H1
+11:59:44 AUDCAD 2026-03 : cache, 744 bougies H1
+11:59:44 AUDCHF 2026-03 : cache, 744 bougies H1
+11:59:44 AUDCAD 2026-04 : cache, 720 bougies H1
+11:59:44 AUDCHF 2026-04 : cache, 720 bougies H1
+11:59:44 AUDCAD 2026-05 : cache, 744 bougies H1
+11:59:44 AUDCHF 2026-05 : cache, 744 bougies H1
+11:59:44 AUDCHF 2026-06 : cache, 720 bougies H1
+11:59:44 AUDCAD 2026-06 : cache, 720 bougies H1
+11:59:44 AUDCHF 2026-07 : cache, 744 bougies H1
+11:59:44 AUDCAD 2026-07 : cache, 744 bougies H1
+11:59:44 AUDCHF 2026-08 : cache, 744 bougies H1
+11:59:44 AUDCAD 2026-08 : cache, 744 bougies H1
+11:59:44 AUDCAD 2026-09 : cache, 720 bougies H1
+11:59:44 AUDCHF 2026-09 : cache, 720 bougies H1
+11:59:44 AUDCHF 2026-10 : cache, 744 bougies H1
+11:59:44 AUDCAD 2026-10 : cache, 744 bougies H1
+11:59:44 AUDCAD 2026-11 : cache, 720 bougies H1
+11:59:44 AUDCAD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:44 AUDCHF 2026-11 : cache, 720 bougies H1
+11:59:44 AUDCHF 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:44 AUDCAD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4375 minutes de remplissage écartées
+11:59:44 AUDCHF 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4378 minutes de remplissage écartées
+11:59:44 AUDCHF : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:44 AUDCAD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:44 AUDCHF : 384 bougies H1 reconstruites depuis M1
+11:59:44 AUDCHF : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:44 AUDCAD : 384 bougies H1 reconstruites depuis M1
+11:59:44 AUDCAD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:44 AUDNZD 2026-01 : cache, 744 bougies H1
+11:59:44 NZDUSD 2026-01 : cache, 744 bougies H1
+11:59:44 NZDUSD 2026-02 : cache, 672 bougies H1
+11:59:44 AUDNZD 2026-02 : cache, 672 bougies H1
+11:59:44 NZDUSD 2026-03 : cache, 744 bougies H1
+11:59:44 AUDNZD 2026-03 : cache, 744 bougies H1
+11:59:44 NZDUSD 2026-04 : cache, 720 bougies H1
+11:59:44 AUDNZD 2026-04 : cache, 720 bougies H1
+11:59:44 NZDUSD 2026-05 : cache, 744 bougies H1
+11:59:44 AUDNZD 2026-05 : cache, 744 bougies H1
+11:59:44 NZDUSD 2026-06 : cache, 720 bougies H1
+11:59:44 NZDUSD 2026-07 : cache, 744 bougies H1
+11:59:44 AUDNZD 2026-06 : cache, 720 bougies H1
+11:59:44 NZDUSD 2026-08 : cache, 744 bougies H1
+11:59:44 AUDNZD 2026-07 : cache, 744 bougies H1
+11:59:44 AUDNZD 2026-08 : cache, 744 bougies H1
+11:59:44 NZDUSD 2026-09 : cache, 720 bougies H1
+11:59:44 AUDNZD 2026-09 : cache, 720 bougies H1
+11:59:44 NZDUSD 2026-10 : cache, 744 bougies H1
+11:59:44 AUDNZD 2026-10 : cache, 744 bougies H1
+11:59:44 NZDUSD 2026-11 : cache, 720 bougies H1
+11:59:44 NZDUSD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:44 AUDNZD 2026-11 : cache, 720 bougies H1
+11:59:44 AUDNZD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:45 AUDNZD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4374 minutes de remplissage écartées
+11:59:45 NZDUSD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4362 minutes de remplissage écartées
+11:59:45 AUDNZD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:45 NZDUSD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:45 AUDNZD : 384 bougies H1 reconstruites depuis M1
+11:59:45 AUDNZD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:45 NZDUSD : 384 bougies H1 reconstruites depuis M1
+11:59:45 NZDUSD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:45 NZDJPY 2026-01 : cache, 744 bougies H1
+11:59:45 NZDCHF 2026-01 : cache, 744 bougies H1
+11:59:45 NZDJPY 2026-02 : cache, 672 bougies H1
+11:59:45 NZDCHF 2026-02 : cache, 672 bougies H1
+11:59:45 NZDJPY 2026-03 : cache, 744 bougies H1
+11:59:45 NZDCHF 2026-03 : cache, 744 bougies H1
+11:59:45 NZDJPY 2026-04 : cache, 720 bougies H1
+11:59:45 NZDJPY 2026-05 : cache, 744 bougies H1
+11:59:45 NZDCHF 2026-04 : cache, 720 bougies H1
+11:59:45 NZDJPY 2026-06 : cache, 720 bougies H1
+11:59:45 NZDJPY 2026-07 : cache, 744 bougies H1
+11:59:45 NZDCHF 2026-05 : cache, 744 bougies H1
+11:59:45 NZDJPY 2026-08 : cache, 744 bougies H1
+11:59:45 NZDCHF 2026-06 : cache, 720 bougies H1
+11:59:45 NZDJPY 2026-09 : cache, 720 bougies H1
+11:59:45 NZDCHF 2026-07 : cache, 744 bougies H1
+11:59:45 NZDJPY 2026-10 : cache, 744 bougies H1
+11:59:45 NZDCHF 2026-08 : cache, 744 bougies H1
+11:59:45 NZDJPY 2026-11 : cache, 720 bougies H1
+11:59:45 NZDJPY 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:45 NZDCHF 2026-09 : cache, 720 bougies H1
+11:59:45 NZDCHF 2026-10 : cache, 744 bougies H1
+11:59:45 NZDCHF 2026-11 : cache, 720 bougies H1
+11:59:45 NZDCHF 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:45 NZDJPY 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4363 minutes de remplissage écartées
+11:59:45 NZDJPY : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:45 NZDJPY : 384 bougies H1 reconstruites depuis M1
+11:59:45 NZDJPY : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:45 NZDCHF 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4384 minutes de remplissage écartées
+11:59:45 NZDCHF : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:45 NZDCHF : 384 bougies H1 reconstruites depuis M1
+11:59:45 NZDCHF : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:45 NZDCAD 2026-01 : cache, 744 bougies H1
+11:59:45 CADJPY 2026-01 : cache, 744 bougies H1
+11:59:45 NZDCAD 2026-02 : cache, 672 bougies H1
+11:59:45 CADJPY 2026-02 : cache, 672 bougies H1
+11:59:45 NZDCAD 2026-03 : cache, 744 bougies H1
+11:59:45 CADJPY 2026-03 : cache, 744 bougies H1
+11:59:45 CADJPY 2026-04 : cache, 720 bougies H1
+11:59:45 NZDCAD 2026-04 : cache, 720 bougies H1
+11:59:45 NZDCAD 2026-05 : cache, 744 bougies H1
+11:59:45 CADJPY 2026-05 : cache, 744 bougies H1
+11:59:45 CADJPY 2026-06 : cache, 720 bougies H1
+11:59:45 NZDCAD 2026-06 : cache, 720 bougies H1
+11:59:45 CADJPY 2026-07 : cache, 744 bougies H1
+11:59:45 NZDCAD 2026-07 : cache, 744 bougies H1
+11:59:45 NZDCAD 2026-08 : cache, 744 bougies H1
+11:59:45 CADJPY 2026-08 : cache, 744 bougies H1
+11:59:45 NZDCAD 2026-09 : cache, 720 bougies H1
+11:59:45 CADJPY 2026-09 : cache, 720 bougies H1
+11:59:45 NZDCAD 2026-10 : cache, 744 bougies H1
+11:59:45 CADJPY 2026-10 : cache, 744 bougies H1
+11:59:45 NZDCAD 2026-11 : cache, 720 bougies H1
+11:59:45 NZDCAD 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:45 CADJPY 2026-11 : cache, 720 bougies H1
+11:59:45 CADJPY 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:45 NZDCAD 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4375 minutes de remplissage écartées
+11:59:45 CADJPY 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4379 minutes de remplissage écartées
+11:59:45 CADJPY : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:45 NZDCAD : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:45 CADJPY : 384 bougies H1 reconstruites depuis M1
+11:59:45 CADJPY : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:45 NZDCAD : 384 bougies H1 reconstruites depuis M1
+11:59:45 NZDCAD : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:45 CHFJPY 2026-01 : cache, 744 bougies H1
+11:59:45 CADCHF 2026-01 : cache, 744 bougies H1
+11:59:45 CHFJPY 2026-02 : cache, 672 bougies H1
+11:59:45 CADCHF 2026-02 : cache, 672 bougies H1
+11:59:45 CHFJPY 2026-03 : cache, 744 bougies H1
+11:59:45 CADCHF 2026-03 : cache, 744 bougies H1
+11:59:45 CADCHF 2026-04 : cache, 720 bougies H1
+11:59:45 CHFJPY 2026-04 : cache, 720 bougies H1
+11:59:45 CADCHF 2026-05 : cache, 744 bougies H1
+11:59:45 CHFJPY 2026-05 : cache, 744 bougies H1
+11:59:45 CADCHF 2026-06 : cache, 720 bougies H1
+11:59:45 CHFJPY 2026-06 : cache, 720 bougies H1
+11:59:45 CADCHF 2026-07 : cache, 744 bougies H1
+11:59:45 CADCHF 2026-08 : cache, 744 bougies H1
+11:59:45 CHFJPY 2026-07 : cache, 744 bougies H1
+11:59:45 CHFJPY 2026-08 : cache, 744 bougies H1
+11:59:45 CADCHF 2026-09 : cache, 720 bougies H1
+11:59:45 CADCHF 2026-10 : cache, 744 bougies H1
+11:59:45 CHFJPY 2026-09 : cache, 720 bougies H1
+11:59:45 CADCHF 2026-11 : cache, 720 bougies H1
+11:59:45 CADCHF 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:45 CHFJPY 2026-10 : cache, 744 bougies H1
+11:59:45 CHFJPY 2026-11 : cache, 720 bougies H1
+11:59:45 CHFJPY 2026-12 : mois en cours, fichier mensuel H1 non publié ; reconstruction directe depuis les fichiers journaliers M1
+11:59:46 CADCHF 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4397 minutes de remplissage écartées
+11:59:46 CADCHF : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:46 CADCHF : 384 bougies H1 reconstruites depuis M1
+11:59:46 CADCHF : 8411 enregistrements, dont 2326 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 51}
+11:59:46 CHFJPY 2026-12 : reconstruit depuis M1 - 0 fichier(s) téléchargé(s), 19 en cache, 1 absent(s) ; 384 bougies H1, du 12-01 00:00 au 12-22 23:00 UTC ; 4523 minutes de remplissage écartées
+11:59:46 CHFJPY : complément H1 - 11 heure(s) ajoutée(s), 0 heure(s) M1 incomplète(s) remplacée(s), 50 heure(s) comparée(s) (écart max 0.0 pips), 0 conflit(s)
+11:59:46 CHFJPY : 384 bougies H1 reconstruites depuis M1
+11:59:46 CHFJPY : 8411 enregistrements, dont 2329 de remplissage (plats, volume nul) ; week-end : 2304 enregistrements, 2304 de remplissage, 0 réels ; 1re bougie réelle de la semaine : {'Fri 00h': 1, 'Mon 00h': 48, 'Mon 01h': 3}
