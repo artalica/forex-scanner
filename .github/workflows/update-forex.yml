@@ -10,7 +10,7 @@ on:
     inputs:
       pairs:
         description: "Paires à traiter : ALL ou une liste (ex. EURUSD,GBPUSD)"
-        default: "EURUSD"
+        default: "ALL"
 
 permissions:
   contents: write
@@ -44,16 +44,14 @@ jobs:
       - name: Récupérer les heures H1 récentes (complément)
         continue-on-error: true
         env:
-          PAIRS: ${{ github.event.inputs.pairs || 'EURUSD' }}
+          PAIRS: ${{ github.event.inputs.pairs || 'ALL' }}
         run: |
           npm install --no-save --no-audit --no-fund dukascopy-node@1.52.0
           node fetch_recent_h1.mjs
 
       - name: Télécharger et contrôler les données
         env:
-          # ESSAI : seule la paire EURUSD est traitée.
-          # Après validation, remplacer EURUSD par ALL sur la ligne ci-dessous.
-          PAIRS: ${{ github.event.inputs.pairs || 'EURUSD' }}
+          PAIRS: ${{ github.event.inputs.pairs || 'ALL' }}
         run: python fetch_forex.py
 
       # Publication sans conflit possible : seuls les fichiers GÉNÉRÉS par le programme
