@@ -1,6 +1,6 @@
 {
   "program_version": "6.3 (cache des jours M1 des la fin du jour, sans requete du jour en cours, 2026-12-23)",
-  "generated_at_utc": "2026-12-23 11:01:40",
+  "generated_at_utc": "2026-12-23 11:18:22",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
@@ -29,17 +29,15 @@
     "NZDUSD",
     "NZDJPY",
     "NZDCHF",
+    "NZDCAD",
     "CADJPY"
   ],
   "pairs_failed": {
-    "NZDCAD": [
-      "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
-    ],
     "CADCHF": [
       "mois non téléchargés : 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ],
     "CHFJPY": [
-      "mois non téléchargés : 2026-02, 2026-05 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
+      "mois non téléchargés : 2026-06, 2026-12 (voir data/download_log.txt ; relancer pour reprendre depuis le cache)"
     ]
   },
   "warnings": {},
@@ -548,6 +546,27 @@
       },
       "h1_from_m1": 384
     },
+    "NZDCAD": {
+      "records": 8411,
+      "filler": 2326,
+      "filler_on_weekend": 2304,
+      "real_on_weekend": 0,
+      "records_on_weekend": 2304,
+      "weekly_first_real_hour": {
+        "Fri 00h": 1,
+        "Mon 00h": 51
+      },
+      "alt": {
+        "status": "utilisé",
+        "added": 11,
+        "replaced_thin": 0,
+        "compared": 50,
+        "conflicts": 0,
+        "max_diff_pips": 0.0,
+        "rejected": 0
+      },
+      "h1_from_m1": 384
+    },
     "CADJPY": {
       "records": 8411,
       "filler": 2326,
@@ -609,6 +628,8 @@
     "GBPNZD_D1": "2026-12-22 00:00",
     "GBPUSD_H4": "2026-12-23 08:00",
     "GBPUSD_D1": "2026-12-22 00:00",
+    "NZDCAD_H4": "2026-12-23 08:00",
+    "NZDCAD_D1": "2026-12-22 00:00",
     "NZDCHF_H4": "2026-12-23 08:00",
     "NZDCHF_D1": "2026-12-22 00:00",
     "NZDJPY_H4": "2026-12-23 08:00",
