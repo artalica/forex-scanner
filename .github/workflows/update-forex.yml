@@ -1,3 +1,4 @@
+
 name: Mise à jour des données Forex
 
 on:
@@ -22,7 +23,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -52,7 +53,22 @@ jobs:
       - name: Télécharger et contrôler les données
         env:
           PAIRS: ${{ github.event.inputs.pairs || 'ALL' }}
-        run: python fetch_forex.py
+        run: |
+          # Jusqu'à 4 tentatives : le cache conserve tout ce qui a déjà été téléchargé,
+          # chaque reprise ne refait donc que ce qui manque (souvent une ou deux paires,
+          # quand Dukascopy renvoie des erreurs 503 ou des délais dépassés).
+          ok=0
+          for i in 1 2 3 4; do
+            if python fetch_forex.py; then ok=1; break; fi
+            if [ "$i" -lt 4 ]; then
+              echo "::warning::Tentative $i/4 incomplète (voir le journal ci-dessus) ; nouvelle tentative dans 120 secondes."
+              sleep 120
+            fi
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::Certaines paires restent en erreur après 4 tentatives (voir status.json)."
+            exit 1
+          fi
 
       # Publication sans conflit possible : seuls les fichiers GÉNÉRÉS par le programme
       # (data/cache, forex_candles.csv, status.json, download_log.txt) sont remplacés.
