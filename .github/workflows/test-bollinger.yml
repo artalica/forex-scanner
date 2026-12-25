@@ -1,0 +1,75 @@
+name: Test indépendant - Bollinger 18 en H4 UTC (comparaison MT4 LMAX)
+
+# Ce workflow est SÉPARÉ du workflow principal : il ne modifie ni data/forex_candles.csv,
+# ni status.json. Il lit le cache déjà présent dans data/cache et écrit uniquement dans
+# le dossier test_bollinger/. Lancement manuel uniquement (aucune exécution automatique).
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "Paire(s), séparées par des virgules (ex. EURUSD)"
+        default: "EURUSD"
+      date_from:
+        description: "Première date affichée (AAAA-MM-JJ)"
+        default: "2026-11-24"
+      date_to:
+        description: "Dernière date affichée, incluse (AAAA-MM-JJ)"
+        default: "2026-12-08"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forex-test-bollinger
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Calculer les bandes de Bollinger en H4 UTC
+        env:
+          PAIRS: ${{ github.event.inputs.pairs || 'EURUSD' }}
+          FROM: ${{ github.event.inputs.date_from || '2026-11-24' }}
+          TO: ${{ github.event.inputs.date_to || '2026-12-08' }}
+        run: python bollinger_check.py
+
+      # Publication limitée au dossier test_bollinger/ ; le reste du dépôt n'est jamais modifié.
+      - name: Publier les résultats du test
+        if: always()
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p test_bollinger
+          SAVE="$(mktemp -d)"
+          cp -a test_bollinger/. "$SAVE"/
+          for i in 1 2 3 4 5; do
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+            rm -rf test_bollinger
+            mkdir -p test_bollinger
+            cp -a "$SAVE"/. test_bollinger/
+            git add -A test_bollinger
+            if git diff --cached --quiet; then
+              echo "Aucun changement à publier."
+              exit 0
+            fi
+            git commit -m "Test Bollinger H4 UTC du $(date -u +%Y-%m-%d_%H%M)"
+            if git push origin "HEAD:$BRANCH"; then
+              echo "Publication réussie (tentative $i)."
+              exit 0
+            fi
+            echo "::warning::Publication refusée (tentative $i/5), nouvelle tentative..."
+            sleep $((i * 5))
+          done
