@@ -2,7 +2,7 @@
 """
 Test indépendant : bougies H4 alignées sur l'heure UTC (comme MT4 chez LMAX) + bandes de Bollinger.
 
-Version 1.4 (2026-12-26) : mois anciens téléchargés à la demande (exemples de 2025) ;
+Version 1.4.1 (2026-12-26) : mois anciens téléchargés à la demande (exemples de 2025), marge de départ D1 réduite à 35 jours ;
 version 1.3 (2026-12-26) : bougies H1 (diagnostic), D1, et heure serveur LMAX = heure de New York + 5 h (SERVER_OFFSET_HOURS=us)
 (version 1.0 : H4 seulement)
 
@@ -45,7 +45,7 @@ from datetime import datetime, timedelta, timezone
 
 import fetch_forex as ff
 
-VERSION = "1.4 (2026-12-26)"
+VERSION = "1.4.1 (2026-12-26)"
 UTC = timezone.utc
 PERIOD = 18
 DEVIATION = 2.0
@@ -205,7 +205,7 @@ def main():
     failures = 0
     for pair in pairs:
         try:
-            warm = {"H1": timedelta(days=10), "H4": timedelta(days=30)}.get(tf, timedelta(days=70))
+            warm = {"H1": timedelta(days=10), "H4": timedelta(days=30)}.get(tf, timedelta(days=35))
             h1 = load_h1(pair, now_utc, d_from - warm)
             h1 = to_server_time(h1, offset)
             now_srv = now_utc + timedelta(hours=(1 if us_dst_active(now_utc) else 0) if offset is None else offset)
