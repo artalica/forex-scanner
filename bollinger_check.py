@@ -2,7 +2,7 @@
 """
 Test indépendant : bougies H4 alignées sur l'heure UTC (comme MT4 chez LMAX) + bandes de Bollinger.
 
-Version 1.1 (2026-12-26) : ajout des bougies D1 (TF=D1) et d'un décalage d'heure serveur optionnel
+Version 1.3 (2026-12-26) : bougies H1 (diagnostic), D1, et heure serveur LMAX = heure de New York + 5 h (SERVER_OFFSET_HOURS=us)
 (version 1.0 : H4 seulement)
 
 Ce programme NE MODIFIE PAS les données de production (data/forex_candles.csv, status.json) :
@@ -25,9 +25,12 @@ Variables d'environnement :
   PAIRS  paires à traiter (défaut EURUSD, ou liste séparée par des virgules)
   FROM   première date affichée dans le fichier (AAAA-MM-JJ, défaut : 30 jours avant)
   TO     dernière date affichée, incluse (AAAA-MM-JJ, défaut : aujourd'hui)
-  TF     unité de temps : H4 (défaut) ou D1
-  SERVER_OFFSET_HOURS  heure serveur = UTC + ce nombre d'heures (défaut 0, comme LMAX en hiver) ;
-                       sert à tester si l'horloge du serveur change en heure d'été
+  TF     unité de temps : H4 (défaut), D1 ou H1 (H1 sert au diagnostic des heures d'été)
+  SERVER_OFFSET_HOURS  heure serveur par rapport à l'UTC : un nombre entier d'heures (défaut 0), ou « us » :
+                       l'horloge du serveur LMAX suit l'heure d'été des États-Unis (heure de New York + 5 h :
+                       UTC en hiver, UTC+1 du 2e dimanche de mars au 1er dimanche de novembre).
+                       Constaté sur MT4 : la bougie du dimanche soir ouvre à 22:05 heure serveur toute l'année.
+  SUNDAY_MERGE         « 1 » pour produire aussi la variante D1 « dimanche fusionné » (abandonnée, défaut : non)
 En D1 (bougies de 00h00 à 24h00 heure serveur), le dimanche soir (22h-24h UTC) peut former soit une
 petite bougie « dimanche » (comme en H4), soit être rattaché à la bougie du lundi. On ne sait pas encore
 lequel des deux MT4 utilise chez LMAX : le programme écrit donc les DEUX fichiers, et ce sont les chiffres
@@ -41,7 +44,7 @@ from datetime import datetime, timedelta, timezone
 
 import fetch_forex as ff
 
-VERSION = "1.1 (2026-12-26)"
+VERSION = "1.3 (2026-12-26)"
 UTC = timezone.utc
 PERIOD = 18
 DEVIATION = 2.0
@@ -49,15 +52,41 @@ OUT = os.environ.get("BB_OUT_DIR", "test_bollinger")
 WARMUP_BARS = 60          # bougies H4 supplémentaires avant FROM, pour que les bandes soient stables
 
 
+def _nth_sunday(year, month, n):
+    d = datetime(year, month, 1, tzinfo=UTC)
+    d += timedelta(days=(6 - d.weekday()) % 7)
+    return d + timedelta(weeks=n - 1)
+
+
+def us_dst_active(t):
+    """Vrai si l'heure d'été des États-Unis est en vigueur à l'instant t (UTC).
+    Début : 2e dimanche de mars à 07:00 UTC ; fin : 1er dimanche de novembre à 06:00 UTC."""
+    start = _nth_sunday(t.year, 3, 2).replace(hour=7)
+    end = _nth_sunday(t.year, 11, 1).replace(hour=6)
+    return start <= t < end
+
+
+def to_server_time(h1, offset):
+    """Convertit les heures UTC des bougies H1 en heure serveur LMAX.
+    offset : nombre entier d'heures, ou None pour la règle « heure de New York + 5 h »."""
+    if offset is None:
+        return [dict(c, utc=c["utc"] + timedelta(hours=1 if us_dst_active(c["utc"]) else 0)) for c in h1]
+    if offset:
+        return [dict(c, utc=c["utc"] + timedelta(hours=offset)) for c in h1]
+    return h1
+
+
 def build_bars(h1, now_srv, tf="H4", sunday_merge=False):
     """Regroupe des bougies H1 (heure serveur) en bougies H4 (00h/04h/.../20h) ou D1 (00h).
     Une bougie n'est produite que si sa période est entièrement écoulée.
     sunday_merge (D1 seulement) : les heures du dimanche soir sont rattachées à la bougie du lundi."""
-    span = timedelta(hours=4) if tf == "H4" else timedelta(days=1)
+    span = {"H1": timedelta(hours=1), "H4": timedelta(hours=4)}.get(tf, timedelta(days=1))
     groups = {}
     for c in h1:
         t = c["utc"]
-        if tf == "H4":
+        if tf == "H1":
+            start = t.replace(minute=0, second=0, microsecond=0)
+        elif tf == "H4":
             start = t.replace(hour=(t.hour // 4) * 4, minute=0, second=0, microsecond=0)
         else:
             start = t.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -142,15 +171,21 @@ def main():
         print(f"::error::Paires inconnues : {unknown}")
         sys.exit(2)
     tf = os.environ.get("TF", "H4").strip().upper() or "H4"
-    if tf not in ("H4", "D1"):
-        print(f"::error::TF inconnu : {tf} (H4 ou D1)")
+    if tf not in ("H1", "H4", "D1"):
+        print(f"::error::TF inconnu : {tf} (H1, H4 ou D1)")
         sys.exit(2)
-    try:
-        offset = int(os.environ.get("SERVER_OFFSET_HOURS", "0").strip() or "0")
-    except ValueError:
-        print("::error::SERVER_OFFSET_HOURS doit être un nombre entier")
-        sys.exit(2)
-    shift = timedelta(hours=offset)
+    raw_off = os.environ.get("SERVER_OFFSET_HOURS", "0").strip().lower() or "0"
+    if raw_off in ("us", "auto"):
+        offset = None
+        off_label = "NY+5h (heure d'été US)"
+    else:
+        try:
+            offset = int(raw_off)
+        except ValueError:
+            print("::error::SERVER_OFFSET_HOURS doit être un nombre entier ou « us »")
+            sys.exit(2)
+        off_label = f"UTC{offset:+d}"
+    merge_too = os.environ.get("SUNDAY_MERGE", "").strip() == "1"
 
     def parse(name, default):
         v = os.environ.get(name, "").strip()
@@ -161,24 +196,30 @@ def main():
 
     os.makedirs(OUT, exist_ok=True)
     ff.log(f"bollinger_check.py version {VERSION} ; paires : {', '.join(pairs)} ; unité : {tf} ; "
-           f"décalage serveur : UTC{offset:+d} ; du {d_from:%Y-%m-%d} au {d_to - timedelta(days=1):%Y-%m-%d} inclus")
+           f"heure serveur : {off_label} ; du {d_from:%Y-%m-%d} au {d_to - timedelta(days=1):%Y-%m-%d} inclus")
     failures = 0
     for pair in pairs:
         try:
-            warm = timedelta(days=30) if tf == "H4" else timedelta(days=70)
+            warm = {"H1": timedelta(days=10), "H4": timedelta(days=30)}.get(tf, timedelta(days=70))
             h1 = load_h1(pair, now_utc, d_from - warm)
-            if offset:
-                h1 = [dict(c, utc=c["utc"] + shift) for c in h1]
-            now_srv = now_utc + shift
+            h1 = to_server_time(h1, offset)
+            now_srv = now_utc + timedelta(hours=(1 if us_dst_active(now_utc) else 0) if offset is None else offset)
             dec = ff.decimals(pair) + 1
-            if tf == "H4":
+            if tf == "H1":
+                variants = [("H1_UTC_bollinger18", False, 1)]
+            elif tf == "H4":
                 variants = [("H4_UTC_bollinger18", False, 4)]
             else:
-                variants = [("D1_UTC_bollinger18", False, 20),
-                            ("D1_UTC_dimanche_fusionne_bollinger18", True, 20)]
+                variants = [("D1_UTC_bollinger18", False, 20)]
+                if merge_too:
+                    variants.append(("D1_UTC_dimanche_fusionne_bollinger18", True, 20))
             for name, merge, full_h1 in variants:
-                if offset:
+                if offset is None:
+                    name = name.replace("UTC", "serveurUS")
+                elif offset:
                     name = name.replace("UTC", f"UTC{offset:+d}")
+                if tf == "H1":
+                    name += f"_{d_from:%Y%m%d}_{(d_to - timedelta(days=1)):%Y%m%d}"
                 bars = build_bars(h1, now_srv, tf, merge)
                 mid, up, lo = bollinger([b["close"] for b in bars])
                 path = os.path.join(OUT, f"{pair}_{name}.csv")
