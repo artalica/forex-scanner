@@ -19,8 +19,8 @@ on:
         description: "Dernière date affichée, incluse (AAAA-MM-JJ)"
         default: "2026-04-10"
       server_offset_hours:
-        description: "Heure serveur = UTC + N heures (0 = comme LMAX en hiver)"
-        default: "0"
+        description: "Heure serveur LMAX : us (heure de New York + 5 h, recommandé), ou un nombre d'heures par rapport à l'UTC (0, 1...)"
+        default: "us"
 
 permissions:
   contents: write
@@ -48,7 +48,7 @@ jobs:
           TF: ${{ github.event.inputs.timeframe || 'D1' }}
           FROM: ${{ github.event.inputs.date_from || '2026-03-02' }}
           TO: ${{ github.event.inputs.date_to || '2026-04-10' }}
-          SERVER_OFFSET_HOURS: ${{ github.event.inputs.server_offset_hours || '0' }}
+          SERVER_OFFSET_HOURS: ${{ github.event.inputs.server_offset_hours || 'us' }}
         run: python bollinger_check.py
 
       # Publication limitée au dossier test_bollinger/ ; le reste du dépôt n'est jamais modifié.
