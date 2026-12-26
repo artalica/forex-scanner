@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """
 Test indépendant : bougies H4 alignées sur l'heure UTC (comme MT4 chez LMAX) + bandes de Bollinger.
