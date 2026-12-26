@@ -1,4 +1,5 @@
-name: Test indépendant - Bollinger 18 en H4 UTC (comparaison MT4 LMAX)
+
+name: Test indépendant - Bollinger 18 en H4 ou D1 UTC (comparaison MT4 LMAX)
 
 # Ce workflow est SÉPARÉ du workflow principal : il ne modifie ni data/forex_candles.csv,
 # ni status.json. Il lit le cache déjà présent dans data/cache et écrit uniquement dans
@@ -7,14 +8,20 @@ on:
   workflow_dispatch:
     inputs:
       pairs:
-        description: "Paire(s), séparées par des virgules (ex. EURUSD)"
-        default: "EURUSD"
+        description: "Paire(s), séparées par des virgules (ex. EURJPY)"
+        default: "EURJPY"
+      timeframe:
+        description: "Unité de temps : H4 ou D1"
+        default: "D1"
       date_from:
         description: "Première date affichée (AAAA-MM-JJ)"
-        default: "2026-11-24"
+        default: "2026-03-02"
       date_to:
         description: "Dernière date affichée, incluse (AAAA-MM-JJ)"
-        default: "2026-12-08"
+        default: "2026-04-10"
+      server_offset_hours:
+        description: "Heure serveur = UTC + N heures (0 = comme LMAX en hiver)"
+        default: "0"
 
 permissions:
   contents: write
@@ -36,11 +43,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Calculer les bandes de Bollinger en H4 UTC
+      - name: Calculer les bandes de Bollinger (H4 ou D1)
         env:
-          PAIRS: ${{ github.event.inputs.pairs || 'EURUSD' }}
-          FROM: ${{ github.event.inputs.date_from || '2026-11-24' }}
-          TO: ${{ github.event.inputs.date_to || '2026-12-08' }}
+          PAIRS: ${{ github.event.inputs.pairs || 'EURJPY' }}
+          TF: ${{ github.event.inputs.timeframe || 'D1' }}
+          FROM: ${{ github.event.inputs.date_from || '2026-03-02' }}
+          TO: ${{ github.event.inputs.date_to || '2026-04-10' }}
+          SERVER_OFFSET_HOURS: ${{ github.event.inputs.server_offset_hours || '0' }}
         run: python bollinger_check.py
 
       # Publication limitée au dossier test_bollinger/ ; le reste du dépôt n'est jamais modifié.
@@ -65,7 +74,7 @@ jobs:
               echo "Aucun changement à publier."
               exit 0
             fi
-            git commit -m "Test Bollinger H4 UTC du $(date -u +%Y-%m-%d_%H%M)"
+            git commit -m "Test Bollinger du $(date -u +%Y-%m-%d_%H%M)"
             if git push origin "HEAD:$BRANCH"; then
               echo "Publication réussie (tentative $i)."
               exit 0
