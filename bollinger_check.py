@@ -2,7 +2,8 @@
 """
 Test indépendant : bougies H4 alignées sur l'heure UTC (comme MT4 chez LMAX) + bandes de Bollinger.
 
-Version 1.3 (2026-12-26) : bougies H1 (diagnostic), D1, et heure serveur LMAX = heure de New York + 5 h (SERVER_OFFSET_HOURS=us)
+Version 1.4 (2026-12-26) : mois anciens téléchargés à la demande (exemples de 2025) ;
+version 1.3 (2026-12-26) : bougies H1 (diagnostic), D1, et heure serveur LMAX = heure de New York + 5 h (SERVER_OFFSET_HOURS=us)
 (version 1.0 : H4 seulement)
 
 Ce programme NE MODIFIE PAS les données de production (data/forex_candles.csv, status.json) :
@@ -44,7 +45,7 @@ from datetime import datetime, timedelta, timezone
 
 import fetch_forex as ff
 
-VERSION = "1.3 (2026-12-26)"
+VERSION = "1.4 (2026-12-26)"
 UTC = timezone.utc
 PERIOD = 18
 DEVIATION = 2.0
@@ -132,10 +133,14 @@ def load_h1(pair, now_utc, first_needed):
     """Charge les bougies H1 depuis le cache (téléchargement si absent), comme fetch_forex.py."""
     ff._deadline[0] = time.monotonic() + 10 * 60
     h1 = []
-    for (y, m) in ff.months_needed(now_utc):
-        if (y, m) < (first_needed.year, first_needed.month):
-            continue
+    # Tous les mois depuis first_needed jusqu'au mois en cours (même au-delà des 330 jours de la
+    # production : les mois anciens sont téléchargés à la demande, pour ce test seulement).
+    y, m = first_needed.year, first_needed.month
+    while (y, m) <= (now_utc.year, now_utc.month):
         h1.extend(ff.load_month(pair, y, m, now_utc))
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
     uniq = {c["utc"]: c for c in h1}
     h1 = [uniq[k] for k in sorted(uniq)]
     h1 = [c for c in h1 if c["utc"] < now_utc]
