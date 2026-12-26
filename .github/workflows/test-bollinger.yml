@@ -1,4 +1,3 @@
-
 name: Test indépendant - Bollinger 18 en H4 ou D1 UTC (comparaison MT4 LMAX)
 
 # Ce workflow est SÉPARÉ du workflow principal : il ne modifie ni data/forex_candles.csv,
