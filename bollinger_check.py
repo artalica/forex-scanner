@@ -1,8 +1,10 @@
+
 #!/usr/bin/env python3
 """
 Test indépendant : bougies H4 alignées sur l'heure UTC (comme MT4 chez LMAX) + bandes de Bollinger.
 
-Version 1.0 (2026-12-24)
+Version 1.1 (2026-12-26) : ajout des bougies D1 (TF=D1) et d'un décalage d'heure serveur optionnel
+(version 1.0 : H4 seulement)
 
 Ce programme NE MODIFIE PAS les données de production (data/forex_candles.csv, status.json) :
 il lit le cache déjà présent dans data/cache, reconstruit les bougies H4 aux heures
@@ -24,6 +26,13 @@ Variables d'environnement :
   PAIRS  paires à traiter (défaut EURUSD, ou liste séparée par des virgules)
   FROM   première date affichée dans le fichier (AAAA-MM-JJ, défaut : 30 jours avant)
   TO     dernière date affichée, incluse (AAAA-MM-JJ, défaut : aujourd'hui)
+  TF     unité de temps : H4 (défaut) ou D1
+  SERVER_OFFSET_HOURS  heure serveur = UTC + ce nombre d'heures (défaut 0, comme LMAX en hiver) ;
+                       sert à tester si l'horloge du serveur change en heure d'été
+En D1 (bougies de 00h00 à 24h00 heure serveur), le dimanche soir (22h-24h UTC) peut former soit une
+petite bougie « dimanche » (comme en H4), soit être rattaché à la bougie du lundi. On ne sait pas encore
+lequel des deux MT4 utilise chez LMAX : le programme écrit donc les DEUX fichiers, et ce sont les chiffres
+de MT4 qui diront lequel est le bon.
 """
 import math
 import os
@@ -33,7 +42,7 @@ from datetime import datetime, timedelta, timezone
 
 import fetch_forex as ff
 
-VERSION = "1.0 (2026-12-24)"
+VERSION = "1.1 (2026-12-26)"
 UTC = timezone.utc
 PERIOD = 18
 DEVIATION = 2.0
@@ -41,17 +50,24 @@ OUT = os.environ.get("BB_OUT_DIR", "test_bollinger")
 WARMUP_BARS = 60          # bougies H4 supplémentaires avant FROM, pour que les bandes soient stables
 
 
-def h4_utc(h1, now_utc):
-    """Regroupe des bougies H1 (UTC) en bougies H4 alignées sur 00h/04h/.../20h UTC.
-    Une bougie n'est produite que si sa période de 4 h est entièrement écoulée."""
+def build_bars(h1, now_srv, tf="H4", sunday_merge=False):
+    """Regroupe des bougies H1 (heure serveur) en bougies H4 (00h/04h/.../20h) ou D1 (00h).
+    Une bougie n'est produite que si sa période est entièrement écoulée.
+    sunday_merge (D1 seulement) : les heures du dimanche soir sont rattachées à la bougie du lundi."""
+    span = timedelta(hours=4) if tf == "H4" else timedelta(days=1)
     groups = {}
     for c in h1:
         t = c["utc"]
-        start = t.replace(hour=(t.hour // 4) * 4, minute=0, second=0, microsecond=0)
+        if tf == "H4":
+            start = t.replace(hour=(t.hour // 4) * 4, minute=0, second=0, microsecond=0)
+        else:
+            start = t.replace(hour=0, minute=0, second=0, microsecond=0)
+            if sunday_merge and start.weekday() == 6:
+                start += timedelta(days=1)
         groups.setdefault(start, []).append(c)
     out = []
     for start in sorted(groups):
-        if start + timedelta(hours=4) > now_utc:
+        if start + span > now_srv:
             continue
         rows = sorted(groups[start], key=lambda r: r["utc"])
         out.append({
@@ -63,6 +79,11 @@ def h4_utc(h1, now_utc):
             "n_h1": len(rows),
         })
     return out
+
+
+def h4_utc(h1, now_utc):
+    """Compatibilité avec la version 1.0 : bougies H4 alignées sur l'UTC."""
+    return build_bars(h1, now_utc, "H4")
 
 
 def bollinger(closes, period=PERIOD, dev=DEVIATION):
@@ -95,6 +116,25 @@ def load_h1(pair, now_utc, first_needed):
     return h1
 
 
+def write_csv(path, pair, bars, mid, up, lo, d_from, d_to, tf, full_h1, dec):
+    """Écrit un fichier de résultats ; retourne (nombre de lignes, nombre de bougies partielles)."""
+    n = partial = 0
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("pair,time_server,weekday,open,high,low,close,n_h1,partial,mid,upper,lower,width_pct\n")
+        for b, m, u, l in zip(bars, mid, up, lo):
+            if not (d_from <= b["utc"] < d_to) or m is None:
+                continue
+            width = (u - l) / m * 100
+            is_partial = b["n_h1"] < full_h1
+            partial += 1 if is_partial else 0
+            f.write(f"{pair},{b['utc']:%Y-%m-%d %H:%M},{b['utc']:%a},"
+                    f"{b['open']:.{dec}f},{b['high']:.{dec}f},{b['low']:.{dec}f},{b['close']:.{dec}f},"
+                    f"{b['n_h1']},{'oui' if is_partial else ''},"
+                    f"{m:.{dec}f},{u:.{dec}f},{l:.{dec}f},{width:.4f}\n")
+            n += 1
+    return n, partial
+
+
 def main():
     now_utc = datetime.now(UTC)
     pairs = [p.strip().upper() for p in os.environ.get("PAIRS", "EURUSD").split(",") if p.strip()]
@@ -102,6 +142,16 @@ def main():
     if unknown:
         print(f"::error::Paires inconnues : {unknown}")
         sys.exit(2)
+    tf = os.environ.get("TF", "H4").strip().upper() or "H4"
+    if tf not in ("H4", "D1"):
+        print(f"::error::TF inconnu : {tf} (H4 ou D1)")
+        sys.exit(2)
+    try:
+        offset = int(os.environ.get("SERVER_OFFSET_HOURS", "0").strip() or "0")
+    except ValueError:
+        print("::error::SERVER_OFFSET_HOURS doit être un nombre entier")
+        sys.exit(2)
+    shift = timedelta(hours=offset)
 
     def parse(name, default):
         v = os.environ.get(name, "").strip()
@@ -111,30 +161,30 @@ def main():
     d_to = parse("TO", now_utc.replace(hour=0, minute=0, second=0, microsecond=0)) + timedelta(days=1)
 
     os.makedirs(OUT, exist_ok=True)
-    ff.log(f"bollinger_check.py version {VERSION} ; paires : {', '.join(pairs)} ; "
-           f"du {d_from:%Y-%m-%d} au {d_to - timedelta(days=1):%Y-%m-%d} inclus")
+    ff.log(f"bollinger_check.py version {VERSION} ; paires : {', '.join(pairs)} ; unité : {tf} ; "
+           f"décalage serveur : UTC{offset:+d} ; du {d_from:%Y-%m-%d} au {d_to - timedelta(days=1):%Y-%m-%d} inclus")
     failures = 0
     for pair in pairs:
         try:
-            h1 = load_h1(pair, now_utc, d_from - timedelta(days=30))
-            bars = h4_utc(h1, now_utc)
-            mid, up, lo = bollinger([b["close"] for b in bars])
+            warm = timedelta(days=30) if tf == "H4" else timedelta(days=70)
+            h1 = load_h1(pair, now_utc, d_from - warm)
+            if offset:
+                h1 = [dict(c, utc=c["utc"] + shift) for c in h1]
+            now_srv = now_utc + shift
             dec = ff.decimals(pair) + 1
-            path = os.path.join(OUT, f"{pair}_H4_UTC_bollinger18.csv")
-            n = 0
-            with open(path, "w", encoding="utf-8") as f:
-                f.write("pair,time_utc,weekday,open,high,low,close,n_h1,partial,mid,upper,lower,width_pct\n")
-                for b, m, u, l in zip(bars, mid, up, lo):
-                    if not (d_from <= b["utc"] < d_to) or m is None:
-                        continue
-                    width = (u - l) / m * 100
-                    f.write(f"{pair},{b['utc']:%Y-%m-%d %H:%M},{b['utc']:%a},"
-                            f"{b['open']:.{dec}f},{b['high']:.{dec}f},{b['low']:.{dec}f},{b['close']:.{dec}f},"
-                            f"{b['n_h1']},{'oui' if b['n_h1'] < 4 else ''},"
-                            f"{m:.{dec}f},{u:.{dec}f},{l:.{dec}f},{width:.4f}\n")
-                    n += 1
-            ff.log(f"{pair} : {n} bougies H4 UTC écrites dans {path} "
-                   f"(dont {sum(1 for b in bars if b['n_h1'] < 4 and d_from <= b['utc'] < d_to)} partielles)")
+            if tf == "H4":
+                variants = [("H4_UTC_bollinger18", False, 4)]
+            else:
+                variants = [("D1_UTC_bollinger18", False, 20),
+                            ("D1_UTC_dimanche_fusionne_bollinger18", True, 20)]
+            for name, merge, full_h1 in variants:
+                if offset:
+                    name = name.replace("UTC", f"UTC{offset:+d}")
+                bars = build_bars(h1, now_srv, tf, merge)
+                mid, up, lo = bollinger([b["close"] for b in bars])
+                path = os.path.join(OUT, f"{pair}_{name}.csv")
+                n, partial = write_csv(path, pair, bars, mid, up, lo, d_from, d_to, tf, full_h1, dec)
+                ff.log(f"{pair} : {n} bougies {tf} écrites dans {path} (dont {partial} partielles)")
         except Exception as e:
             failures += 1
             ff.log(f"{pair} : ECHEC - {e}")
