@@ -1,6 +1,6 @@
 {
   "program_version": "6.3 (cache des jours M1 des la fin du jour, sans requete du jour en cours, 2026-12-23)",
-  "generated_at_utc": "2026-12-26 05:15:21",
+  "generated_at_utc": "2026-12-27 05:04:19",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
@@ -107,7 +107,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 1,
-        "compared": 49,
+        "compared": 25,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -128,7 +128,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 1,
-        "compared": 49,
+        "compared": 25,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -149,7 +149,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 1,
-        "compared": 49,
+        "compared": 25,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -170,7 +170,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 7,
-        "compared": 43,
+        "compared": 19,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -191,7 +191,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 5,
-        "compared": 44,
+        "compared": 20,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -212,7 +212,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 2,
-        "compared": 47,
+        "compared": 23,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -233,7 +233,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 6,
-        "compared": 41,
+        "compared": 17,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -254,7 +254,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 1,
-        "compared": 49,
+        "compared": 25,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -275,7 +275,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 1,
-        "compared": 49,
+        "compared": 25,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -296,7 +296,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 6,
-        "compared": 42,
+        "compared": 18,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -317,7 +317,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 2,
-        "compared": 45,
+        "compared": 21,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -338,7 +338,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 3,
-        "compared": 44,
+        "compared": 20,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -359,7 +359,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 6,
-        "compared": 40,
+        "compared": 16,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -380,7 +380,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 3,
-        "compared": 47,
+        "compared": 23,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -401,7 +401,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 7,
-        "compared": 43,
+        "compared": 19,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -422,7 +422,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 5,
-        "compared": 45,
+        "compared": 21,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -443,7 +443,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 7,
-        "compared": 43,
+        "compared": 19,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -464,7 +464,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 2,
-        "compared": 48,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -485,7 +485,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 1,
-        "compared": 48,
+        "compared": 24,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -506,7 +506,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 2,
-        "compared": 47,
+        "compared": 23,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -527,7 +527,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 6,
-        "compared": 44,
+        "compared": 20,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -548,7 +548,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 7,
-        "compared": 43,
+        "compared": 19,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -569,7 +569,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 1,
-        "compared": 49,
+        "compared": 25,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -590,7 +590,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 3,
-        "compared": 47,
+        "compared": 23,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -611,7 +611,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 5,
-        "compared": 45,
+        "compared": 21,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -632,7 +632,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 3,
-        "compared": 47,
+        "compared": 23,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -653,7 +653,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 8,
-        "compared": 41,
+        "compared": 17,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
@@ -675,7 +675,7 @@
         "status": "utilisé",
         "added": 0,
         "replaced_thin": 2,
-        "compared": 46,
+        "compared": 22,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
