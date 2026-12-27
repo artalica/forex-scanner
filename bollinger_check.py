@@ -41,13 +41,14 @@ de MT4 qui diront lequel est le bon.
 """
 import math
 import os
+import shutil
 import sys
 import time
 from datetime import datetime, timedelta, timezone
 
 import fetch_forex as ff
 
-VERSION = "1.5 (2026-12-26)"
+VERSION = "1.5.1 (2026-12-27)"
 UTC = timezone.utc
 PERIOD = 18
 DEVIATION = 2.0
@@ -239,7 +240,19 @@ def load_h1(pair, now_utc, first_needed):
     # production : les mois anciens sont téléchargés à la demande, pour ce test seulement).
     y, m = first_needed.year, first_needed.month
     while (y, m) <= (now_utc.year, now_utc.month):
+        mois_prod = ff.cache_path(pair, y, m)                       # data/cache/... (production)
+        mois_test = os.path.join(OUT, "cache", pair, f"{y}-{m:02d}.bi5")   # test_bollinger/cache/...
+        # Un mois déjà téléchargé par un test précédent est réutilisé (même si ce test a échoué ensuite).
+        if os.path.exists(mois_test) and not os.path.exists(mois_prod):
+            os.makedirs(os.path.dirname(mois_prod), exist_ok=True)
+            shutil.copyfile(mois_test, mois_prod)
+        deja_en_prod = os.path.exists(mois_prod)
         h1.extend(ff.load_month(pair, y, m, now_utc))
+        # Un mois téléchargé à l'instant est conservé dans test_bollinger/cache : si un mois suivant
+        # échoue (HTTP 503), le prochain lancement reprendra là où celui-ci s'est arrêté.
+        if (not deja_en_prod and os.path.exists(mois_prod) and not os.path.exists(mois_test)):
+            os.makedirs(os.path.dirname(mois_test), exist_ok=True)
+            shutil.copyfile(mois_prod, mois_test)
         m += 1
         if m == 13:
             y, m = y + 1, 1
