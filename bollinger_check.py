@@ -2,7 +2,8 @@
 """
 Test indépendant : bougies H4 alignées sur l'heure UTC (comme MT4 chez LMAX) + bandes de Bollinger.
 
-Version 1.4.1 (2026-12-26) : mois anciens téléchargés à la demande (exemples de 2025), marge de départ D1 réduite à 35 jours ;
+Version 1.5 (2026-12-26) : ajout du T3-CCI (FX Sniper) et du Trend Magic en colonnes de contrôle (D1 et H4) ;
+version 1.4.1 (2026-12-26) : mois anciens téléchargés à la demande (exemples de 2025), marge de départ D1 réduite à 35 jours ;
 version 1.3 (2026-12-26) : bougies H1 (diagnostic), D1, et heure serveur LMAX = heure de New York + 5 h (SERVER_OFFSET_HOURS=us)
 (version 1.0 : H4 seulement)
 
@@ -31,6 +32,7 @@ Variables d'environnement :
                        l'horloge du serveur LMAX suit l'heure d'été des États-Unis (heure de New York + 5 h :
                        UTC en hiver, UTC+1 du 2e dimanche de mars au 1er dimanche de novembre).
                        Constaté sur MT4 : la bougie du dimanche soir ouvre à 22:05 heure serveur toute l'année.
+  TM_CCI / TM_ATR      réglages du Trend Magic (défaut 50 et 5, comme sur le graphique de Cyrille)
   SUNDAY_MERGE         « 1 » pour produire aussi la variante D1 « dimanche fusionné » (abandonnée, défaut : non)
 En D1 (bougies de 00h00 à 24h00 heure serveur), le dimanche soir (22h-24h UTC) peut former soit une
 petite bougie « dimanche » (comme en H4), soit être rattaché à la bougie du lundi. On ne sait pas encore
@@ -45,7 +47,7 @@ from datetime import datetime, timedelta, timezone
 
 import fetch_forex as ff
 
-VERSION = "1.4.1 (2026-12-26)"
+VERSION = "1.5 (2026-12-26)"
 UTC = timezone.utc
 PERIOD = 18
 DEVIATION = 2.0
@@ -115,6 +117,106 @@ def h4_utc(h1, now_utc):
     return build_bars(h1, now_utc, "H4")
 
 
+
+# ---------------------------------------------------------------------------------------------
+# Indicateurs de confirmation (copie fidèle des fichiers .mq4 de Cyrille)
+# ---------------------------------------------------------------------------------------------
+def cci_typical(bars, period):
+    """CCI de MT4 (iCCI, prix typique = (haut + bas + clôture) / 3). None tant que l'historique manque."""
+    tp = [(b["high"] + b["low"] + b["close"]) / 3 for b in bars]
+    out = [None] * len(bars)
+    for i in range(period - 1, len(bars)):
+        w = tp[i - period + 1:i + 1]
+        m = sum(w) / period
+        md = sum(abs(x - m) for x in w) / period
+        out[i] = 0.0 if md == 0 else (tp[i] - m) / (0.015 * md)
+    return out
+
+
+def atr_sma(bars, period):
+    """ATR de MT4 (iATR) : moyenne simple de l'amplitude vraie sur `period` bougies."""
+    tr = [None] * len(bars)
+    tr[0] = bars[0]["high"] - bars[0]["low"] if bars else None
+    for i in range(1, len(bars)):
+        tr[i] = max(bars[i]["high"], bars[i - 1]["close"]) - min(bars[i]["low"], bars[i - 1]["close"])
+    out = [None] * len(bars)
+    for i in range(period - 1, len(bars)):
+        out[i] = sum(tr[i - period + 1:i + 1]) / period
+    return out
+
+
+def fx_sniper_t3cci(bars, cci_period=38, t3_period=1, b=0.618):
+    """FX Sniper's T3 CCI (réglages de Cyrille : CCI 38, T3 1 ; avec T3 = 1 le lissage disparaît)."""
+    b2 = b * b
+    b3 = b2 * b
+    c1, c2 = -b3, 3 * (b2 + b3)
+    c3, c4 = -3 * (2 * b2 + b + b3), 1 + 3 * b + b3 + 3 * b2
+    n = max(1, t3_period)
+    n = 1 + 0.5 * (n - 1)
+    w1 = 2 / (n + 1)
+    w2 = 1 - w1
+    e = [0.0] * 6
+    raw = cci_typical(bars, cci_period)
+    out = [None] * len(bars)
+    for i, c in enumerate(raw):
+        if c is None:
+            continue
+        e[0] = w1 * c + w2 * e[0]
+        for k in range(1, 6):
+            e[k] = w1 * e[k - 1] + w2 * e[k]
+        out[i] = c1 * e[5] + c2 * e[4] + c3 * e[3] + c4 * e[2]
+    return out
+
+
+def trend_magic(bars, cci_period=50, atr_period=5):
+    """TrendMagic.mq4 : ligne bleue (up) si CCI >= 0, rouge (dn) si CCI <= 0, en escalier.
+    Retourne deux listes (up, dn) ; None = valeur vide de MT4. Le calcul repart du plus ancien."""
+    c = cci_typical(bars, cci_period)
+    a = atr_sma(bars, atr_period)
+    n = len(bars)
+    up = [None] * n
+    dn = [None] * n
+    start = max(cci_period, atr_period) + 1
+    for i in range(start, n):
+        t, last = c[i], c[i - 1]
+        if t >= 0 and last < 0:
+            up[i - 1] = dn[i - 1]
+        if t <= 0 and last > 0:
+            dn[i - 1] = up[i - 1]
+        if t >= 0:
+            v = bars[i]["low"] - a[i]
+            if up[i - 1] is None or v < up[i - 1]:      # MT4 : EMPTY_VALUE est un très grand nombre
+                v = up[i - 1]
+            up[i] = v
+        elif t <= 0:
+            v = bars[i]["high"] + a[i]
+            if dn[i - 1] is not None and v > dn[i - 1]:
+                v = dn[i - 1]
+            dn[i] = v
+    return up, dn
+
+
+def indicator_columns(bars, tm_cci, tm_atr):
+    """Colonnes supplémentaires du fichier de résultats (liste de (nom, valeurs formatées))."""
+    t38 = fx_sniper_t3cci(bars, 38, 1)
+    t14 = fx_sniper_t3cci(bars, 14, 5)
+    up, dn = trend_magic(bars, tm_cci, tm_atr)
+
+    def zone(v):
+        return "" if v is None else ("hausse" if v > 50 else "baisse" if v < -50 else "neutre")
+
+    def color(u, d):
+        return "bleu" if u is not None and d is None else ("rouge" if d is not None and u is None else "")
+    cols = [
+        ("t3cci_38_1", t38),
+        ("t3cci_zone", [zone(v) for v in t38]),
+        ("t3cci_14_5", t14),
+        ("tm_up_bleu", up),
+        ("tm_dn_rouge", dn),
+    ]
+    return cols
+
+
 def bollinger(closes, period=PERIOD, dev=DEVIATION):
     """Bandes de Bollinger façon MT4. Retourne trois listes (médiane, haute, basse) ; None au début."""
     mid, up, lo = [], [], []
@@ -131,7 +233,7 @@ def bollinger(closes, period=PERIOD, dev=DEVIATION):
 
 def load_h1(pair, now_utc, first_needed):
     """Charge les bougies H1 depuis le cache (téléchargement si absent), comme fetch_forex.py."""
-    ff._deadline[0] = time.monotonic() + 10 * 60
+    ff._deadline[0] = time.monotonic() + 22 * 60
     h1 = []
     # Tous les mois depuis first_needed jusqu'au mois en cours (même au-delà des 330 jours de la
     # production : les mois anciens sont téléchargés à la demande, pour ce test seulement).
@@ -149,12 +251,22 @@ def load_h1(pair, now_utc, first_needed):
     return h1
 
 
-def write_csv(path, pair, bars, mid, up, lo, d_from, d_to, tf, full_h1, dec):
+def _fmt(v, dec):
+    if v is None:
+        return ""
+    if isinstance(v, str):
+        return v
+    return f"{v:.{dec}f}" if abs(v) < 1000 else f"{v:.2f}"
+
+
+def write_csv(path, pair, bars, mid, up, lo, d_from, d_to, tf, full_h1, dec, extra=None):
     """Écrit un fichier de résultats ; retourne (nombre de lignes, nombre de bougies partielles)."""
     n = partial = 0
     with open(path, "w", encoding="utf-8") as f:
-        f.write("pair,time_server,weekday,open,high,low,close,n_h1,partial,mid,upper,lower,width_pct\n")
-        for b, m, u, l in zip(bars, mid, up, lo):
+        extra = extra or []
+        head = "pair,time_server,weekday,open,high,low,close,n_h1,partial,mid,upper,lower,width_pct"
+        f.write(head + "".join("," + name for name, _ in extra) + "\n")
+        for idx, (b, m, u, l) in enumerate(zip(bars, mid, up, lo)):
             if not (d_from <= b["utc"] < d_to) or m is None:
                 continue
             width = (u - l) / m * 100
@@ -163,7 +275,8 @@ def write_csv(path, pair, bars, mid, up, lo, d_from, d_to, tf, full_h1, dec):
             f.write(f"{pair},{b['utc']:%Y-%m-%d %H:%M},{b['utc']:%a},"
                     f"{b['open']:.{dec}f},{b['high']:.{dec}f},{b['low']:.{dec}f},{b['close']:.{dec}f},"
                     f"{b['n_h1']},{'oui' if is_partial else ''},"
-                    f"{m:.{dec}f},{u:.{dec}f},{l:.{dec}f},{width:.4f}\n")
+                    f"{m:.{dec}f},{u:.{dec}f},{l:.{dec}f},{width:.4f}"
+                    + "".join("," + _fmt(vals[idx], dec) for _, vals in extra) + "\n")
             n += 1
     return n, partial
 
@@ -191,6 +304,12 @@ def main():
             sys.exit(2)
         off_label = f"UTC{offset:+d}"
     merge_too = os.environ.get("SUNDAY_MERGE", "").strip() == "1"
+    try:
+        tm_cci = int(os.environ.get("TM_CCI", "50") or "50")
+        tm_atr = int(os.environ.get("TM_ATR", "5") or "5")
+    except ValueError:
+        print("::error::TM_CCI et TM_ATR doivent être des nombres entiers")
+        sys.exit(2)
 
     def parse(name, default):
         v = os.environ.get(name, "").strip()
@@ -200,12 +319,14 @@ def main():
     d_to = parse("TO", now_utc.replace(hour=0, minute=0, second=0, microsecond=0)) + timedelta(days=1)
 
     os.makedirs(OUT, exist_ok=True)
-    ff.log(f"bollinger_check.py version {VERSION} ; paires : {', '.join(pairs)} ; unité : {tf} ; "
+    ff.log(f"bollinger_check.py version {VERSION} ; paires : {', '.join(pairs)} ; unité : {tf} ; Trend Magic CCI {tm_cci} / ATR {tm_atr} ; "
            f"heure serveur : {off_label} ; du {d_from:%Y-%m-%d} au {d_to - timedelta(days=1):%Y-%m-%d} inclus")
     failures = 0
     for pair in pairs:
         try:
-            warm = {"H1": timedelta(days=10), "H4": timedelta(days=30)}.get(tf, timedelta(days=35))
+            # Le Trend Magic repart de tout l'historique : on charge assez de bougies avant la période
+            # affichée pour que son résultat ne dépende plus du point de départ.
+            warm = {"H1": timedelta(days=10), "H4": timedelta(days=100)}.get(tf, timedelta(days=280))
             h1 = load_h1(pair, now_utc, d_from - warm)
             h1 = to_server_time(h1, offset)
             now_srv = now_utc + timedelta(hours=(1 if us_dst_active(now_utc) else 0) if offset is None else offset)
@@ -228,7 +349,8 @@ def main():
                 bars = build_bars(h1, now_srv, tf, merge)
                 mid, up, lo = bollinger([b["close"] for b in bars])
                 path = os.path.join(OUT, f"{pair}_{name}.csv")
-                n, partial = write_csv(path, pair, bars, mid, up, lo, d_from, d_to, tf, full_h1, dec)
+                extra = indicator_columns(bars, tm_cci, tm_atr) if tf in ("H4", "D1") else None
+                n, partial = write_csv(path, pair, bars, mid, up, lo, d_from, d_to, tf, full_h1, dec, extra)
                 ff.log(f"{pair} : {n} bougies {tf} écrites dans {path} (dont {partial} partielles)")
         except Exception as e:
             failures += 1
