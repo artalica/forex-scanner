@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 import bollinger_check as bc
 import fetch_forex as ff
 
-VERSION = "0.2 (2026-12-28)"
+VERSION = "0.3 (2026-12-28)"
 UTC = timezone.utc
 OUT = os.environ.get("AN_OUT_DIR", "test_analyse")
 
@@ -38,6 +38,9 @@ P = {
     "INTESTIN_EFF": 0.25,              # rapport d'efficacité sous lequel il n'y a pas de tendance
     "PERIODES": [((12, 20), (1, 5), "fin d'annee : mouvements dus aux clotures de positions, pas de tendance de fond")],
     "GAP_JOURS": 4,                    # respiration tolérée (jours KO de suite) pour la date de départ
+    "PIVOT_K": {"D1": 2, "H4": 3},     # un sommet (creux) = plus haut (bas) que K bougies de chaque côté
+    "DEPART_FENETRE": 12,              # bougies suivant le début d'un H4 OK où l'on mesure la taille des corps
+    "SERRE_DUREE_MAX": 300,            # plafond du comptage de la durée d'un resserrement
 }
 SIGNES = ("sortie", "serie", "ecart", "sniper", "tm", "moyenne")
 
@@ -153,7 +156,11 @@ def evaluer(S, tf):
             continue
         if cur:
             s = s_up if cur > 0 else s_dn
-            if s["moyenne"] and sum(s.values()) >= P["SIGNES_TIENT"]:
+            # H4 : une clôture au-delà de la courbe de Horner opposée (hausse : sous la courbe basse) met fin à la
+            # tendance tout de suite ; retomber dans le canal n'est qu'un mauvais signe, pas une sortie.
+            c = S["bars"][i]["close"]
+            casse = tf == "H4" and ((cur > 0 and c < S["el"][i]) or (cur < 0 and c > S["eh"][i]))
+            if not casse and s["moyenne"] and sum(s.values()) >= P["SIGNES_TIENT"]:
                 out.append({"dir": cur, "n": sum(s.values()), "ok": True, "signes": s})
                 continue
             cur = 0
@@ -240,6 +247,57 @@ def _jour(b):
     return b["utc"].strftime("%Y-%m-%d")
 
 
+def pivots(S, tf, i_max):
+    """Sommets et creux confirmés jusqu'à la bougie i_max (K bougies de chaque côté, bougies réelles seulement).
+    Retourne deux listes d'indices : sommets, creux."""
+    k = P["PIVOT_K"][tf]
+    bars = S["bars"]
+    hauts, bas = [], []
+    for j in range(k, i_max - k + 1):
+        if not S["real"][j]:
+            continue
+        vois = [x for x in range(j - k, j + k + 1) if x != j and S["real"][x]]
+        if all(bars[j]["high"] > bars[x]["high"] for x in vois):
+            hauts.append(j)
+        if all(bars[j]["low"] < bars[x]["low"] for x in vois):
+            bas.append(j)
+    return hauts, bas
+
+
+def structure(S, tf, i, d):
+    """Structure des sommets et des creux : « H+ » = les 2 derniers sommets montent, « B+ » = les 2 derniers creux
+    montent (inverse pour la baisse : « H- », « B- »). Une structure saine en hausse : H+B+ ; en baisse : H-B-.
+    Les sommets n'ont pas besoin d'être sur des bougies consécutives."""
+    hauts, bas = pivots(S, tf, i)
+    bars = S["bars"]
+    out = ""
+    if len(hauts) >= 2:
+        out += "H+" if bars[hauts[-1]]["high"] > bars[hauts[-2]]["high"] else "H-"
+    if len(bas) >= 2:
+        out += "B+" if bars[bas[-1]]["low"] > bars[bas[-2]]["low"] else "B-"
+    return out
+
+
+def duree_serre(S, i, tf):
+    """Nombre de bougies de suite, jusqu'à i, où les bandes sont en phase 1 serrée (le précurseur)."""
+    n = 0
+    k = i
+    while k >= 0 and n < P["SERRE_DUREE_MAX"] and etat_bandes(S, k, tf) == "P1_serre":
+        n += 1
+        k -= 1
+    return n
+
+
+def debut_serie(E, i):
+    """Début de la série ininterrompue de bougies OK, de même direction, qui se termine en i (None si pas OK)."""
+    if not E[i] or not E[i]["ok"]:
+        return None
+    d, k = E[i]["dir"], i
+    while k - 1 >= 0 and E[k - 1] and E[k - 1]["ok"] and E[k - 1]["dir"] == d:
+        k -= 1
+    return k
+
+
 def synthese(pair, bars_h4, bars_d1):
     d1b = list(bars_d1)                                       # le dimanche reste dans la série (comme MT4)
     Sd, Sh = prepare(d1b, "D1"), prepare(bars_h4, "H4")
@@ -248,36 +306,56 @@ def synthese(pair, bars_h4, bars_d1):
     i = max((k for k in range(len(d1b)) if Sd["real"][k]), default=None)
     if i is None or Ed[i] is None or Eh[-1] is None:
         return None, (Sd, Ed, Pd), (Sh, Eh, Ph)
-    # dernière bougie H4 de chaque jour (clé = date serveur)
-    dernier_h4 = {}
-    for k, b in enumerate(bars_h4):
-        dernier_h4[_jour(b)] = k
-    ld, lh = Ed[i], Eh[-1]
-    direction = ld["dir"] if ld["ok"] else lh["dir"] if lh["ok"] else 0
-    # jours consécutifs H4 OK et D1 OK, et date de départ avec tolérance de respiration
-    jours, depuis, ko = 0, None, 0
-    strict = True
-    for k in range(i, -1, -1):
-        if not Sd["real"][k]:
-            continue
-        e = Ed[k]
-        kh = dernier_h4.get(_jour(d1b[k]))
-        eh = Eh[kh] if kh is not None else None
-        bon = bool(direction and e and eh and e["ok"] and eh["ok"] and e["dir"] == direction and eh["dir"] == direction)
-        if bon:
-            ko = 0
-            depuis = _jour(d1b[k])
-            if strict:
-                jours += 1
-        else:
-            strict = False
-            ko += 1
-            if ko > P["GAP_JOURS"]:
-                break
     ih = len(bars_h4) - 1
-    dep_idx = next((k for k in range(len(d1b)) if _jour(d1b[k]) == depuis), None) if depuis else None
-    p1 = serre_avant(Sd, dep_idx) if dep_idx is not None else None
-    # H4 contre D1 : nombre de bougies H4 de suite avec une direction OK inverse
+    ld, lh = Ed[i], Eh[ih]
+    # --- alignement des dates : pour chaque jour du serveur, état D1 = dernière bougie D1 réelle de date <= jour
+    #     (reportée si la bougie du jour n'est pas encore une vraie bougie), état H4 = dernière bougie H4 du jour.
+    d1_par_jour = {}
+    for k in range(i + 1):
+        if Sd["real"][k] and Ed[k] is not None:
+            d1_par_jour[_jour(d1b[k])] = k
+    jours_h4 = {}
+    for k, b in enumerate(bars_h4):
+        jours_h4[_jour(b)] = k
+    liste = sorted(jours_h4)
+    etat_jour = []                                            # (jour, état D1, état H4)
+    kd = None
+    pointeur = sorted(d1_par_jour)
+    for jr in liste:
+        while pointeur and pointeur[0] <= jr:
+            kd = d1_par_jour[pointeur.pop(0)]
+        etat_jour.append((jr, Ed[kd] if kd is not None else None, Eh[jours_h4[jr]]))
+    jr, ed_now, eh_now = etat_jour[-1]
+    ed_now = ed_now or ld
+    direction = ed_now["dir"] if ed_now["ok"] else eh_now["dir"] if eh_now and eh_now["ok"] else 0
+    h4_ok = bool(eh_now and eh_now["ok"] and direction and eh_now["dir"] == direction)
+    d1_ok = bool(ed_now and ed_now["ok"] and direction and ed_now["dir"] == direction)
+    jours, depuis, ko, strict = 0, None, 0, True
+    if h4_ok and d1_ok:
+        for jr2, e_d, e_h in reversed(etat_jour):
+            bon = bool(e_d and e_h and e_d["ok"] and e_h["ok"] and e_d["dir"] == direction and e_h["dir"] == direction)
+            if bon:
+                ko = 0
+                depuis = jr2
+                if strict:
+                    jours += 1
+            else:
+                strict = False
+                ko += 1
+                if ko > P["GAP_JOURS"]:
+                    break
+    # --- H4 : début de la série OK actuelle, vigueur du départ (information, pas un critère de durée)
+    k0 = debut_serie(Eh, ih)
+    h4_depuis, h4_nb, corps_max, p1_avant = "", 0, "", ""
+    if k0 is not None:
+        h4_depuis = f"{bars_h4[k0]['utc']:%Y-%m-%d %H:%M}"
+        h4_nb = ih - k0 + 1
+        fen = range(k0, min(ih, k0 + P["DEPART_FENETRE"]) + 1)
+        rap = [abs(bars_h4[k]["close"] - bars_h4[k]["open"]) / a for k in fen if (a := _atr(Sh, k)) > 0]
+        corps_max = f"{max(rap):.2f}" if rap else ""
+        sp = serre_avant(Sh, k0)
+        p1_avant = "" if sp is None else ("oui" if sp else "non")
+    # --- H4 contre D1
     contre = 0
     if ld["ok"]:
         for k in range(ih, -1, -1):
@@ -287,6 +365,29 @@ def synthese(pair, bars_h4, bars_d1):
                 break
     b = bars_h4[ih]
     pos = (b["close"] - Sh["lo"][ih]) / (Sh["up"][ih] - Sh["lo"][ih]) * 100
+    # --- tenue par rapport au canal de Horner (H4) : bougies de suite hors du canal, côté de la tendance
+    cdir = direction or (eh_now["dir"] if eh_now else 0)
+    hors = 0
+    for k in range(ih, -1, -1):
+        c = canal(Sh, k)
+        if (cdir > 0 and c.startswith("au_dessus")) or (cdir < 0 and c.startswith("en_dessous")):
+            hors += 1
+        else:
+            break
+    # --- précurseur (phase 1 serrée) et statut en trois niveaux
+    eb_h4, eb_d1 = etat_bandes(Sh, ih, "H4"), etat_bandes(Sd, i, "D1")
+    prec = "+".join(t for t, e in (("h4", eb_h4), ("d1", eb_d1)) if e == "P1_serre")
+    prec_n = duree_serre(Sh, ih, "H4") if eb_h4 == "P1_serre" else 0
+    if h4_ok and d1_ok:
+        statut = "tendance_installee"
+    elif h4_ok:
+        statut = "depart_h4"
+    elif d1_ok:
+        statut = "d1_seul_h4_en_pause"
+    elif prec:
+        statut = "surveillance"
+    else:
+        statut = "aucun"
 
     def noms(e):
         return "+".join(k for k in SIGNES if e["signes"][k]) if e else ""
@@ -295,26 +396,32 @@ def synthese(pair, bars_h4, bars_d1):
         return "" if v is None else ("hausse" if v > 50 else "baisse" if v < -50 else "neutre")
 
     ph, pd_ = Ph[ih], Pd[i]
+    nom_dir = {1: "haussiere", -1: "baissiere"}
     row = {
         "pair": pair,
+        "statut": statut,
         "direction": {1: "haussiere", -1: "baissiere", 0: "aucune"}[direction],
-        "h4_ok": "oui" if lh["ok"] and lh["dir"] == direction and direction else "non",
-        "d1_ok": "oui" if ld["ok"] and ld["dir"] == direction and direction else "non",
+        "h4_ok": "oui" if h4_ok else "non",
+        "d1_ok": "oui" if d1_ok else "non",
         "jours_consecutifs_h4_d1_ok": jours,
-        "depuis": depuis or "",
-        "phase1_serree_avant": "" if p1 is None else ("oui" if p1 else "non"),
+        "tendance_depuis": depuis or "",
+        "precurseur": prec,
+        "precurseur_bougies_h4": prec_n or "",
+        "h4_ok_depuis": h4_depuis,
+        "h4_ok_nb_bougies": h4_nb or "",
+        "h4_depart_corps_max": corps_max,
+        "phase1_serree_avant_h4": p1_avant,
+        "structure_h4": structure(Sh, "H4", ih, cdir), "structure_d1": structure(Sd, "D1", i, cdir),
+        "h4_bougies_hors_canal": hors,
         "h4_phase": (ph[0] if ph else ""),
-        "h4_phase_direction": ({1: "haussiere", -1: "baissiere"}.get(ph[1], "") if ph else ""),
-        "h4_bougies_depuis_changement": (ih - ph[2]) if ph else "",
-        "h4_etat_bandes": etat_bandes(Sh, ih, "H4"),
+        "h4_phase_direction": (nom_dir.get(ph[1], "") if ph else ""),
         "d1_phase": (pd_[0] if pd_ else ""),
-        "d1_phase_direction": ({1: "haussiere", -1: "baissiere"}.get(pd_[1], "") if pd_ else ""),
-        "d1_etat_bandes": etat_bandes(Sd, i, "D1"),
-        "signes_h4": noms(lh), "signes_d1": noms(ld),
-        "accord_d1_h4": ("aligne" if ld["ok"] and lh["ok"] and ld["dir"] == lh["dir"] else
-                         "contre" if ld["ok"] and lh["ok"] else "neutre"),
+        "d1_phase_direction": (nom_dir.get(pd_[1], "") if pd_ else ""),
+        "signes_h4": noms(eh_now), "signes_d1": noms(ed_now),
+        "accord_d1_h4": ("aligne" if ed_now["ok"] and eh_now["ok"] and ed_now["dir"] == eh_now["dir"] else
+                         "contre" if ed_now["ok"] and eh_now["ok"] else "neutre"),
         "h4_contre_depuis": contre,
-        "h4_position_canal": f"{pos:.0f}",
+        "h4_position_bandes": f"{int(round(pos))}",
         "cci_h4": cci_zone(Sh["t3"][ih]), "cci_d1": cci_zone(Sd["t3"][i]),
         "tm_h4": "bleu" if Sh["cci50"][ih] >= 0 else "rouge",
         "tm_d1": "bleu" if Sd["cci50"][i] >= 0 else "rouge",
@@ -326,11 +433,13 @@ def synthese(pair, bars_h4, bars_d1):
     return row, (Sd, Ed, Pd), (Sh, Eh, Ph)
 
 
-COLONNES = ["pair", "direction", "h4_ok", "d1_ok", "jours_consecutifs_h4_d1_ok", "depuis", "phase1_serree_avant",
-            "h4_phase", "h4_phase_direction", "h4_bougies_depuis_changement", "h4_etat_bandes",
-            "d1_phase", "d1_phase_direction", "d1_etat_bandes", "signes_h4", "signes_d1", "accord_d1_h4",
-            "h4_contre_depuis", "h4_position_canal", "cci_h4", "cci_d1", "tm_h4", "tm_d1",
-            "canal_h4", "canal_d1", "periode_particuliere", "derniere_bougie_d1", "derniere_bougie_h4", "remarque"]
+COLONNES = ["pair", "statut", "direction", "h4_ok", "d1_ok", "jours_consecutifs_h4_d1_ok", "tendance_depuis",
+            "precurseur", "precurseur_bougies_h4", "h4_ok_depuis", "h4_ok_nb_bougies", "h4_depart_corps_max",
+            "phase1_serree_avant_h4", "structure_h4", "structure_d1", "h4_bougies_hors_canal",
+            "h4_phase", "h4_phase_direction", "d1_phase", "d1_phase_direction",
+            "signes_h4", "signes_d1", "accord_d1_h4", "h4_contre_depuis", "h4_position_bandes",
+            "cci_h4", "cci_d1", "tm_h4", "tm_d1", "canal_h4", "canal_d1", "periode_particuliere",
+            "derniere_bougie_d1", "derniere_bougie_h4", "remarque"]
 
 
 def ecrire_detail(path, pair, tf, S, E, PH, n_last):
@@ -384,7 +493,7 @@ def main():
             ecrire_detail(os.path.join(OUT, f"{pair}_D1_detail.csv"), pair, "D1", Sd, Ed, Pd, n_d1)
             ecrire_detail(os.path.join(OUT, f"{pair}_H4_detail.csv"), pair, "H4", Sh, Eh, Ph, n_h4)
             ff.log(f"{pair} : {row['direction']} H4 {row['h4_ok']} D1 {row['d1_ok']} "
-                   f"({row['jours_consecutifs_h4_d1_ok']} j) phase H4 {row['h4_phase']} D1 {row['d1_phase']}")
+                   f"({row['jours_consecutifs_h4_d1_ok']} j) statut {row['statut']}")
         except Exception as e:
             echecs += 1
             ff.log(f"{pair} : ECHEC - {e}")
