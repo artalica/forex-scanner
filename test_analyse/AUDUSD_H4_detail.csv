@@ -22,9 +22,9 @@ AUDUSD,2026-11-26 08:00,0.66281,0.66195,0.66668,0.65721,1.430,2,baissiere,baissi
 AUDUSD,2026-11-26 12:00,0.66287,0.66199,0.66675,0.65724,1.436,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,en_dessous_touche
 AUDUSD,2026-11-26 16:00,0.66330,0.66203,0.66681,0.65725,1.445,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,en_dessous_nettement
 AUDUSD,2026-11-26 20:00,0.66354,0.66207,0.66688,0.65725,1.455,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,dedans
-AUDUSD,2026-11-27 00:00,0.66582,0.66224,0.66735,0.65713,1.543,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,au_dessus_touche
-AUDUSD,2026-11-27 04:00,0.66680,0.66247,0.66800,0.65695,1.667,2,baissiere,baissiere,3,oui,sortie+ecart+moyenne,au_dessus_touche
-AUDUSD,2026-11-27 08:00,0.66689,0.66263,0.66848,0.65678,1.765,2,baissiere,baissiere,3,oui,sortie+ecart+moyenne,au_dessus_nettement
+AUDUSD,2026-11-27 00:00,0.66582,0.66224,0.66735,0.65713,1.543,2,baissiere,baissiere,3,non,sortie+tm+moyenne,au_dessus_touche
+AUDUSD,2026-11-27 04:00,0.66680,0.66247,0.66800,0.65695,1.667,2,baissiere,haussiere,4,non,serie+ecart+sniper+tm,au_dessus_touche
+AUDUSD,2026-11-27 08:00,0.66689,0.66263,0.66848,0.65678,1.765,2,baissiere,haussiere,4,non,serie+ecart+sniper+tm,au_dessus_nettement
 AUDUSD,2026-11-27 12:00,0.66421,0.66266,0.66854,0.65679,1.773,2,baissiere,baissiere,4,oui,sortie+ecart+tm+moyenne,dedans
 AUDUSD,2026-11-27 16:00,0.66480,0.66271,0.66864,0.65678,1.789,2,baissiere,baissiere,2,non,sortie+tm,dedans
 AUDUSD,2026-11-27 20:00,0.66467,0.66278,0.66877,0.65679,1.808,2,baissiere,baissiere,2,non,sortie+tm,dedans

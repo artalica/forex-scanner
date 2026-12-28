@@ -125,8 +125,8 @@ CADJPY,2026-12-20 20:00,112.11500,111.97967,112.26849,111.69085,0.516,1,haussier
 CADJPY,2026-12-21 00:00,112.26700,111.98417,112.28785,111.68048,0.542,1,haussiere,haussiere,3,non,serie+sniper+tm,au_dessus_touche
 CADJPY,2026-12-21 04:00,112.24300,111.99794,112.32402,111.67187,0.582,1,haussiere,,3,non,ecart+sniper+tm,au_dessus_touche
 CADJPY,2026-12-21 08:00,112.02600,111.99806,112.32417,111.67194,0.582,1,haussiere,baissiere,4,oui,sortie+ecart+tm+moyenne,dedans
-CADJPY,2026-12-21 12:00,112.37300,112.01622,112.38468,111.64777,0.658,1,haussiere,baissiere,3,oui,sortie+ecart+moyenne,au_dessus_touche
-CADJPY,2026-12-21 16:00,112.40400,112.03972,112.44800,111.63145,0.729,1,haussiere,baissiere,3,oui,sortie+ecart+moyenne,au_dessus_touche
+CADJPY,2026-12-21 12:00,112.37300,112.01622,112.38468,111.64777,0.658,1,haussiere,,3,non,ecart+sniper+tm,au_dessus_touche
+CADJPY,2026-12-21 16:00,112.40400,112.03972,112.44800,111.63145,0.729,1,haussiere,,3,non,ecart+sniper+tm,au_dessus_touche
 CADJPY,2026-12-21 20:00,112.56900,112.06461,112.53895,111.59027,0.847,1,haussiere,haussiere,3,non,ecart+sniper+tm,au_dessus_nettement
 CADJPY,2026-12-22 00:00,112.52100,112.08833,112.60683,111.56984,0.925,1,haussiere,haussiere,3,non,ecart+sniper+tm,au_dessus_nettement
 CADJPY,2026-12-22 04:00,112.31800,112.10072,112.62981,111.57163,0.944,1,haussiere,haussiere,3,non,ecart+sniper+tm,au_dessus_touche

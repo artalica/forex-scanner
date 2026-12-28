@@ -23,7 +23,7 @@ AUDNZD,2026-11-26 12:00,1.21179,1.21076,1.21885,1.20266,1.337,2,baissiere,baissi
 AUDNZD,2026-11-26 16:00,1.21227,1.21052,1.21817,1.20287,1.264,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,dedans
 AUDNZD,2026-11-26 20:00,1.21307,1.21034,1.21756,1.20312,1.193,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,dedans
 AUDNZD,2026-11-27 00:00,1.21358,1.21020,1.21705,1.20334,1.133,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,dedans
-AUDNZD,2026-11-27 04:00,1.21540,1.21014,1.21679,1.20348,1.100,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,au_dessus_touche
+AUDNZD,2026-11-27 04:00,1.21540,1.21014,1.21679,1.20348,1.100,2,baissiere,baissiere,3,non,sortie+tm+moyenne,au_dessus_touche
 AUDNZD,2026-11-27 08:00,1.21550,1.21019,1.21701,1.20338,1.126,2,baissiere,haussiere,3,non,serie+sniper+tm,au_dessus_nettement
 AUDNZD,2026-11-27 12:00,1.21603,1.21047,1.21779,1.20315,1.209,2,baissiere,haussiere,3,non,serie+sniper+tm,au_dessus_touche
 AUDNZD,2026-11-27 16:00,1.21645,1.21080,1.21861,1.20298,1.291,2,baissiere,haussiere,4,non,serie+ecart+sniper+tm,au_dessus_nettement

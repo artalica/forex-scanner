@@ -22,9 +22,9 @@ AUDJPY,2026-11-26 08:00,105.59400,105.38150,106.12139,104.64161,1.404,2,baissier
 AUDJPY,2026-11-26 12:00,105.60700,105.38439,106.12737,104.64141,1.410,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,dedans
 AUDJPY,2026-11-26 16:00,105.64600,105.40222,106.15400,104.65044,1.426,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,dedans
 AUDJPY,2026-11-26 20:00,105.69500,105.41750,106.18119,104.65381,1.449,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,dedans
-AUDJPY,2026-11-27 00:00,106.03400,105.45444,106.26789,104.64100,1.543,2,baissiere,baissiere,3,oui,sortie+tm+moyenne,au_dessus_touche
-AUDJPY,2026-11-27 04:00,106.25500,105.49217,106.38387,104.60046,1.691,2,baissiere,baissiere,3,oui,sortie+ecart+moyenne,au_dessus_touche
-AUDJPY,2026-11-27 08:00,106.29900,105.52428,106.48555,104.56301,1.822,2,baissiere,baissiere,3,oui,sortie+ecart+moyenne,au_dessus_nettement
+AUDJPY,2026-11-27 00:00,106.03400,105.45444,106.26789,104.64100,1.543,2,baissiere,baissiere,3,non,sortie+tm+moyenne,au_dessus_touche
+AUDJPY,2026-11-27 04:00,106.25500,105.49217,106.38387,104.60046,1.691,2,baissiere,haussiere,4,non,serie+ecart+sniper+tm,au_dessus_touche
+AUDJPY,2026-11-27 08:00,106.29900,105.52428,106.48555,104.56301,1.822,2,baissiere,haussiere,4,non,serie+ecart+sniper+tm,au_dessus_nettement
 AUDJPY,2026-11-27 12:00,105.98000,105.54628,106.52988,104.56268,1.864,2,baissiere,haussiere,4,non,serie+ecart+sniper+tm,dedans
 AUDJPY,2026-11-27 16:00,106.08300,105.56633,106.57777,104.55489,1.916,2,baissiere,haussiere,4,non,serie+ecart+sniper+tm,dedans
 AUDJPY,2026-11-27 20:00,106.05700,105.58922,106.62510,104.55335,1.962,2,baissiere,haussiere,2,non,sniper+tm,dedans

@@ -92,7 +92,7 @@ GBPCAD,2026-12-11 16:00,1.85684,1.85998,1.86698,1.85299,0.752,3,haussiere,haussi
 GBPCAD,2026-12-11 20:00,1.85793,1.86019,1.86670,1.85368,0.700,3,haussiere,haussiere,3,oui,sortie+tm+moyenne,dedans
 GBPCAD,2026-12-13 20:00,1.85728,1.86039,1.86628,1.85449,0.634,3,haussiere,haussiere,3,oui,sortie+tm+moyenne,dedans
 GBPCAD,2026-12-14 00:00,1.85766,1.86049,1.86612,1.85486,0.605,3,haussiere,haussiere,3,oui,sortie+tm+moyenne,dedans
-GBPCAD,2026-12-14 04:00,1.85517,1.86036,1.86636,1.85436,0.645,3,haussiere,haussiere,3,oui,sortie+tm+moyenne,en_dessous_touche
+GBPCAD,2026-12-14 04:00,1.85517,1.86036,1.86636,1.85436,0.645,3,haussiere,haussiere,3,non,sortie+tm+moyenne,en_dessous_touche
 GBPCAD,2026-12-14 08:00,1.85414,1.85985,1.86631,1.85339,0.695,3,haussiere,haussiere,2,non,tm+moyenne,en_dessous_touche
 GBPCAD,2026-12-14 12:00,1.85749,1.85938,1.86518,1.85358,0.624,3,haussiere,haussiere,2,non,tm+moyenne,dedans
 GBPCAD,2026-12-14 16:00,1.85310,1.85875,1.86468,1.85282,0.638,3,haussiere,haussiere,2,non,tm+moyenne,en_dessous_touche

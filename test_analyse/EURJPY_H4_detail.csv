@@ -81,7 +81,7 @@ EURJPY,2026-12-09 20:00,175.42300,174.63889,175.57966,173.69812,1.077,2,haussier
 EURJPY,2026-12-10 00:00,175.33100,174.70533,175.66315,173.74752,1.096,2,haussiere,haussiere,6,oui,sortie+serie+ecart+sniper+tm+moyenne,au_dessus_nettement
 EURJPY,2026-12-10 04:00,175.00800,174.76333,175.65898,173.86769,1.025,3,haussiere,haussiere,4,oui,sortie+sniper+tm+moyenne,au_dessus_nettement
 EURJPY,2026-12-10 08:00,175.06900,174.80583,175.68266,173.92900,1.003,3,haussiere,haussiere,4,oui,sortie+sniper+tm+moyenne,au_dessus_touche
-EURJPY,2026-12-10 12:00,174.35100,174.81283,175.67286,173.95281,0.984,3,haussiere,haussiere,3,oui,sortie+tm+moyenne,en_dessous_touche
+EURJPY,2026-12-10 12:00,174.35100,174.81283,175.67286,173.95281,0.984,3,haussiere,haussiere,3,non,sortie+tm+moyenne,en_dessous_touche
 EURJPY,2026-12-10 16:00,174.02300,174.79761,175.70216,173.89306,1.035,3,haussiere,,2,non,sortie+moyenne,en_dessous_touche
 EURJPY,2026-12-10 20:00,173.87000,174.77378,175.74943,173.79812,1.116,3,haussiere,baissiere,4,non,serie+ecart+sniper+tm,en_dessous_nettement
 EURJPY,2026-12-11 00:00,174.03200,174.75600,175.77255,173.73945,1.163,3,haussiere,,3,non,sortie+ecart+moyenne,en_dessous_nettement

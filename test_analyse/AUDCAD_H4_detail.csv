@@ -80,9 +80,9 @@ AUDCAD,2026-12-09 16:00,0.94292,0.93812,0.94192,0.93433,0.808,2,haussiere,haussi
 AUDCAD,2026-12-09 20:00,0.94277,0.93844,0.94275,0.93414,0.917,2,haussiere,,3,non,sortie+ecart+tm,au_dessus_touche
 AUDCAD,2026-12-10 00:00,0.94204,0.93873,0.94326,0.93420,0.965,2,haussiere,baissiere,4,oui,serie+ecart+tm+moyenne,au_dessus_touche
 AUDCAD,2026-12-10 04:00,0.94094,0.93893,0.94351,0.93435,0.976,2,haussiere,baissiere,4,oui,serie+ecart+tm+moyenne,dedans
-AUDCAD,2026-12-10 08:00,0.94259,0.93916,0.94403,0.93429,1.037,2,haussiere,baissiere,3,oui,serie+ecart+moyenne,au_dessus_touche
-AUDCAD,2026-12-10 12:00,0.94020,0.93927,0.94414,0.93441,1.036,2,haussiere,baissiere,3,oui,serie+tm+moyenne,dedans
-AUDCAD,2026-12-10 16:00,0.93735,0.93921,0.94414,0.93427,1.051,2,haussiere,baissiere,3,oui,serie+tm+moyenne,en_dessous_touche
+AUDCAD,2026-12-10 08:00,0.94259,0.93916,0.94403,0.93429,1.037,2,haussiere,,3,non,sortie+ecart+tm,au_dessus_touche
+AUDCAD,2026-12-10 12:00,0.94020,0.93927,0.94414,0.93441,1.036,2,haussiere,baissiere,3,non,serie+tm+moyenne,dedans
+AUDCAD,2026-12-10 16:00,0.93735,0.93921,0.94414,0.93427,1.051,2,haussiere,baissiere,3,non,serie+tm+moyenne,en_dessous_touche
 AUDCAD,2026-12-10 20:00,0.93523,0.93909,0.94429,0.93389,1.108,2,haussiere,baissiere,4,oui,serie+sniper+tm+moyenne,en_dessous_nettement
 AUDCAD,2026-12-11 00:00,0.93508,0.93902,0.94440,0.93365,1.144,2,haussiere,baissiere,4,non,serie+ecart+sniper+tm,en_dessous_nettement
 AUDCAD,2026-12-11 04:00,0.93608,0.93894,0.94444,0.93344,1.172,2,haussiere,baissiere,4,non,serie+ecart+sniper+tm,en_dessous_nettement
