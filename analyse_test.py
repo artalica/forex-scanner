@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 import bollinger_check as bc
 import fetch_forex as ff
 
-VERSION = "0.3 (2026-12-28)"
+VERSION = "0.4 (2026-12-28)"
 UTC = timezone.utc
 OUT = os.environ.get("AN_OUT_DIR", "test_analyse")
 
@@ -376,10 +376,17 @@ def synthese(pair, bars_h4, bars_d1):
             break
     # --- précurseur (phase 1 serrée) et statut en trois niveaux
     eb_h4, eb_d1 = etat_bandes(Sh, ih, "H4"), etat_bandes(Sd, i, "D1")
+    ph_h4 = Ph[ih]
     prec = "+".join(t for t, e in (("h4", eb_h4), ("d1", eb_d1)) if e == "P1_serre")
-    prec_n = duree_serre(Sh, ih, "H4") if eb_h4 == "P1_serre" else 0
+    prec_n = 0
+    if eb_h4 == "P1_serre":
+        # âge de la phase 1 des bandes si elle est en cours, sinon durée du resserrement mesurée directement
+        prec_n = max(duree_serre(Sh, ih, "H4"), (ih - ph_h4[2]) if ph_h4 and ph_h4[0] == "1" else 0)
+    h4_contre = bool(eh_now and eh_now["ok"] and direction and eh_now["dir"] == -direction)
     if h4_ok and d1_ok:
         statut = "tendance_installee"
+    elif d1_ok and h4_contre:
+        statut = "d1_h4_contre"
     elif h4_ok:
         statut = "depart_h4"
     elif d1_ok:
