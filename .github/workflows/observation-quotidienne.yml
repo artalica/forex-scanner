@@ -1,0 +1,86 @@
+name: Observation quotidienne de la synthèse (version expérimentale)
+
+# Ce workflow est SÉPARÉ de la production. Il ne modifie ni data/, ni fetch_forex.py, ni le workflow de
+# production, ni analyse_test.py. Il écrit uniquement dans le dossier observation/.
+#
+# - Déclenchement automatique à la fin du workflow « Mise à jour des données Forex ».
+# - Vérification de secours chaque jour à 06h30 UTC : si la synthèse du jour est déjà valide, rien n'est fait ;
+#   sinon l'analyse est lancée (si les données du jour sont valides) ou un statut NON_ANALYSE est publié.
+# - Lancement manuel possible, avec une option pour simuler un échec.
+# Le fichier observation/synthese_quotidienne.csv est réécrit à chaque exécution : jamais une ancienne synthèse
+# ne peut passer pour celle du jour (voir controle_observation.py).
+on:
+  workflow_run:
+    workflows: ["Mise à jour des données Forex"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+    inputs:
+      simuler_echec:
+        description: "Écrire « oui » pour simuler un échec (essai du cas d'échec) ; sinon laisser « non »"
+        default: "non"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forex-observation
+  cancel-in-progress: false
+
+jobs:
+  observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt (version à jour)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Contrôler, analyser et écrire la synthèse du jour
+        env:
+          OBS_DECLENCHEUR: ${{ github.event_name }}
+          OBS_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          OBS_SIMULER: ${{ github.event.inputs.simuler_echec }}
+        run: python controle_observation.py
+
+      # Publication limitée au dossier observation/ ; le reste du dépôt n'est jamais modifié.
+      # Les fichiers du dossier sont ajoutés sans rien supprimer (les archives des jours précédents restent).
+      - name: Publier la synthèse du jour
+        if: always()
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p observation
+          SAVE="$(mktemp -d)"
+          cp -a observation "$SAVE"/observation
+          for i in 1 2 3 4 5; do
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+            mkdir -p observation
+            cp -a "$SAVE"/observation/. observation/
+            find observation -name '.tmp_*' -delete
+            git add -A observation
+            if git diff --cached --quiet; then
+              echo "Aucun changement à publier."
+              exit 0
+            fi
+            git commit -m "Observation quotidienne du $(date -u +%Y-%m-%d_%H%M)"
+            if git push origin "HEAD:$BRANCH"; then
+              echo "Publication réussie (tentative $i)."
+              exit 0
+            fi
+            echo "::warning::Publication refusée (tentative $i/5), nouvelle tentative..."
+            sleep $((i * 5))
+          done
+          echo "::error::Publication impossible après 5 tentatives."
+          exit 1
