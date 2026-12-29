@@ -1,7 +1,21 @@
-statut_observation : NON_ANALYSE
-genere_utc : 2026-12-29 14:48:49
+statut_observation : OK
+genere_utc : 2026-12-29 14:51:11
 date_des_donnees : 2026-12-28
-declencheur : workflow_dispatch+simulation
-raison : échec simulé (essai)
+declencheur : workflow_dispatch
+raison : -
 
-# controle : simulation : ECHEC : échec simulé à la demande
+# controle : programme_empreinte : OK : sha256 952653319488
+# controle : programme_version : OK : version '0.5.3 (2026-12-29)', attendue '0.5.3 (2026-12-29)'
+# controle : production_statut : OK : statut 'OK', 28 paires OK sur 28, 0 en échec
+# controle : production_fraicheur : OK : données générées le 2026-12-29 05:57:33 UTC, âge 8.9 h, date du jour 2026-12-29
+# controle : production_dernieres_bougies : OK : attendues D1 2026-12-28 00:00, H4 2026-12-29 00:00
+# controle : production_csv : OK : 56 séries de 200 bougies, générées 2026-12-29T05:57:33Z
+# controle : analyse_execution : OK : code de sortie 0
+# controle : analyse_sans_telechargement : OK : aucune requête réseau
+# controle : synthese_presente : OK : 28 lignes
+# controle : synthese_28_paires : OK : 28 sur 28
+# controle : synthese_sans_non_analyse : OK
+# controle : synthese_version : OK : 0.5.3 (2026-12-29)
+# controle : synthese_derniere_h1 : OK : 2026-12-28 23:00 UTC, attendue entre 28/12 23:00 et 28/12 23:00
+# controle : synthese_derniere_d1 : OK : valeurs ['2026-12-28'], attendue 2026-12-28 (ou un jour férié avant)
+# controle : concordance_production : OK : 11168 bougies H4 et D1 comparées, 32 ignorées (complément récent), 0 écart
