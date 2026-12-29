@@ -1,6 +1,6 @@
 {
   "program_version": "6.3 (cache des jours M1 des la fin du jour, sans requete du jour en cours, 2026-12-23)",
-  "generated_at_utc": "2026-12-28 05:29:59",
+  "generated_at_utc": "2026-12-29 04:39:38",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
@@ -49,23 +49,23 @@
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "EURCHF": [
-      "6 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (5 min), 12-24 23:00 (25 min), 12-25 02:00 (27 min), 12-25 03:00 (28 min) (UTC)",
+      "7 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (5 min), 12-24 23:00 (25 min), 12-25 02:00 (27 min), 12-25 03:00 (28 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "EURCAD": [
-      "4 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 23:00 (10 min), 12-25 00:00 (29 min), 12-25 04:00 (14 min), 12-25 05:00 (21 min) (UTC)",
+      "5 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 23:00 (10 min), 12-25 00:00 (29 min), 12-25 04:00 (14 min), 12-25 05:00 (21 min) (UTC)",
       "H4: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
     ],
     "EURAUD": [
-      "1 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 23:00 (7 min) (UTC)",
+      "2 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 23:00 (7 min), 12-25 07:00 (29 min) (UTC)",
       "H4: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
     ],
     "EURNZD": [
-      "4 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 00:00 (17 min), 12-25 02:00 (2 min), 12-25 04:00 (5 min), 12-25 05:00 (14 min) (UTC)",
+      "6 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 00:00 (17 min), 12-25 02:00 (2 min), 12-25 04:00 (5 min), 12-25 05:00 (14 min) (UTC)",
       "H4: 2 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00, 12-25 04:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
@@ -79,19 +79,19 @@
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "GBPCHF": [
-      "4 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 00:00 (29 min), 12-25 02:00 (29 min), 12-25 03:00 (13 min), 12-25 04:00 (12 min) (UTC)",
+      "6 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 00:00 (29 min), 12-25 02:00 (29 min), 12-25 03:00 (13 min), 12-25 04:00 (12 min) (UTC)",
       "H4: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
     ],
     "GBPCAD": [
-      "1 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 04:00 (11 min) (UTC)",
+      "2 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 04:00 (11 min), 12-25 06:00 (21 min) (UTC)",
       "H4: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
     ],
     "GBPAUD": [
-      "2 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 00:00 (18 min), 12-25 03:00 (24 min) (UTC)",
+      "3 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 00:00 (18 min), 12-25 03:00 (24 min), 12-25 06:00 (7 min) (UTC)",
       "H4: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
@@ -107,15 +107,15 @@
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "USDCHF": [
-      "6 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (3 min), 12-25 00:00 (29 min), 12-25 02:00 (24 min), 12-25 03:00 (3 min) (UTC)",
+      "7 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (3 min), 12-25 00:00 (29 min), 12-25 02:00 (24 min), 12-25 03:00 (3 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "USDCAD": [
-      "4 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (5 min), 12-24 23:00 (8 min), 12-25 00:00 (16 min), 12-25 04:00 (8 min) (UTC)",
+      "5 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (5 min), 12-24 23:00 (8 min), 12-25 00:00 (16 min), 12-25 04:00 (8 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "AUDUSD": [
-      "6 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (22 min), 12-24 23:00 (19 min), 12-25 00:00 (15 min), 12-25 01:00 (24 min) (UTC)",
+      "7 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (22 min), 12-24 23:00 (19 min), 12-25 00:00 (15 min), 12-25 01:00 (24 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "AUDJPY": [
@@ -129,17 +129,17 @@
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
     ],
     "AUDCAD": [
-      "1 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 23:00 (15 min) (UTC)",
+      "2 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 23:00 (15 min), 12-25 07:00 (25 min) (UTC)",
       "H4: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
     ],
     "AUDNZD": [
-      "5 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (12 min), 12-24 23:00 (28 min), 12-25 02:00 (23 min), 12-25 03:00 (28 min) (UTC)",
+      "6 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (12 min), 12-24 23:00 (28 min), 12-25 02:00 (23 min), 12-25 03:00 (28 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "NZDUSD": [
-      "5 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (26 min), 12-25 02:00 (19 min), 12-25 03:00 (14 min), 12-25 04:00 (15 min) (UTC)",
+      "7 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (26 min), 12-25 02:00 (19 min), 12-25 03:00 (14 min), 12-25 04:00 (15 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "NZDJPY": [
@@ -147,25 +147,25 @@
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "NZDCHF": [
-      "2 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (2 min), 12-24 23:00 (17 min) (UTC)",
+      "3 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (2 min), 12-24 23:00 (17 min), 12-25 07:00 (29 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "NZDCAD": [
-      "4 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (1 min), 12-24 23:00 (3 min), 12-25 00:00 (11 min), 12-25 04:00 (7 min) (UTC)",
+      "5 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (1 min), 12-24 23:00 (3 min), 12-25 00:00 (11 min), 12-25 04:00 (7 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "CADJPY": [
-      "2 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (22 min), 12-24 23:00 (29 min) (UTC)",
+      "3 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (22 min), 12-24 23:00 (29 min), 12-25 07:00 (26 min) (UTC)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite"
     ],
     "CADCHF": [
-      "6 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 23:00 (7 min), 12-25 00:00 (27 min), 12-25 02:00 (20 min), 12-25 03:00 (12 min) (UTC)",
+      "8 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 23:00 (7 min), 12-25 00:00 (27 min), 12-25 02:00 (20 min), 12-25 03:00 (12 min) (UTC)",
       "H4: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
     ],
     "CHFJPY": [
-      "1 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 00:00 (25 min) (UTC)",
+      "2 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-25 00:00 (25 min), 12-25 07:00 (5 min) (UTC)",
       "H4: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)",
       "H4: 1 bougie(s) absente(s) un jour à liquidité réduite",
       "D1: 1 bougie(s) incomplète(s) un jour à liquidité réduite (12-25 00:00)"
@@ -173,7 +173,7 @@
   },
   "record_stats": {
     "EURUSD": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -183,17 +183,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 442
+      "h1_from_m1": 466
     },
     "EURGBP": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -203,17 +203,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 442
+      "h1_from_m1": 466
     },
     "EURJPY": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -223,17 +223,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 442
+      "h1_from_m1": 466
     },
     "EURCHF": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -243,17 +243,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 466
     },
     "EURCAD": {
-      "records": 7718,
+      "records": 7741,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -263,17 +263,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 440
+      "h1_from_m1": 465
     },
     "EURAUD": {
-      "records": 7718,
+      "records": 7741,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -283,17 +283,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 440
+      "h1_from_m1": 465
     },
     "EURNZD": {
-      "records": 7716,
+      "records": 7739,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -303,17 +303,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 2,
-        "compared": 2,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 437
+      "h1_from_m1": 463
     },
     "GBPUSD": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -323,17 +323,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 442
+      "h1_from_m1": 466
     },
     "GBPJPY": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -343,17 +343,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 442
+      "h1_from_m1": 466
     },
     "GBPCHF": {
-      "records": 7717,
+      "records": 7740,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -363,17 +363,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 2,
-        "compared": 2,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 438
+      "h1_from_m1": 464
     },
     "GBPCAD": {
-      "records": 7716,
+      "records": 7739,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -383,17 +383,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 2,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 438
+      "h1_from_m1": 463
     },
     "GBPAUD": {
-      "records": 7716,
+      "records": 7739,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -403,17 +403,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 2,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 438
+      "h1_from_m1": 463
     },
     "GBPNZD": {
-      "records": 7715,
+      "records": 7738,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -423,17 +423,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 2,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 438
+      "h1_from_m1": 462
     },
     "USDJPY": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -443,17 +443,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 442
+      "h1_from_m1": 466
     },
     "USDCHF": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -463,17 +463,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 466
     },
     "USDCAD": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -483,17 +483,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 466
     },
     "AUDUSD": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -503,17 +503,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 466
     },
     "AUDJPY": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -523,17 +523,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 442
+      "h1_from_m1": 466
     },
     "AUDCHF": {
-      "records": 7718,
+      "records": 7741,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -543,17 +543,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 465
     },
     "AUDCAD": {
-      "records": 7718,
+      "records": 7741,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -563,17 +563,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 440
+      "h1_from_m1": 465
     },
     "AUDNZD": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -583,17 +583,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 466
     },
     "NZDUSD": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -603,17 +603,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 2,
-        "compared": 2,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 440
+      "h1_from_m1": 466
     },
     "NZDJPY": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -623,17 +623,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
+        "added": 4,
         "replaced_thin": 0,
-        "compared": 4,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 442
+      "h1_from_m1": 466
     },
     "NZDCHF": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -643,17 +643,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 466
     },
     "NZDCAD": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -663,17 +663,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 466
     },
     "CADJPY": {
-      "records": 7719,
+      "records": 7742,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -683,17 +683,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 1,
-        "compared": 3,
+        "added": 4,
+        "replaced_thin": 0,
+        "compared": 26,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 441
+      "h1_from_m1": 466
     },
     "CADCHF": {
-      "records": 7718,
+      "records": 7741,
       "filler": 2086,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -703,17 +703,17 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 3,
-        "compared": 1,
+        "added": 4,
+        "replaced_thin": 1,
+        "compared": 25,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 438
+      "h1_from_m1": 464
     },
     "CHFJPY": {
-      "records": 7717,
+      "records": 7740,
       "filler": 2089,
       "filler_on_weekend": 2086,
       "real_on_weekend": 0,
@@ -724,73 +724,73 @@
       },
       "alt": {
         "status": "utilisé",
-        "added": 5,
-        "replaced_thin": 2,
-        "compared": 2,
+        "added": 4,
+        "replaced_thin": 1,
+        "compared": 25,
         "conflicts": 0,
         "max_diff_pips": 0.0,
         "rejected": 0
       },
-      "h1_from_m1": 438
+      "h1_from_m1": 463
     }
   },
   "last_closed_candle": {
-    "AUDCAD_H4": "2026-12-28 00:00",
-    "AUDCAD_D1": "2026-12-25 00:00",
-    "AUDCHF_H4": "2026-12-28 00:00",
-    "AUDCHF_D1": "2026-12-25 00:00",
-    "AUDJPY_H4": "2026-12-28 00:00",
-    "AUDJPY_D1": "2026-12-25 00:00",
-    "AUDNZD_H4": "2026-12-28 00:00",
-    "AUDNZD_D1": "2026-12-25 00:00",
-    "AUDUSD_H4": "2026-12-28 00:00",
-    "AUDUSD_D1": "2026-12-25 00:00",
-    "CADCHF_H4": "2026-12-28 00:00",
-    "CADCHF_D1": "2026-12-25 00:00",
-    "CADJPY_H4": "2026-12-28 00:00",
-    "CADJPY_D1": "2026-12-25 00:00",
-    "CHFJPY_H4": "2026-12-28 00:00",
-    "CHFJPY_D1": "2026-12-25 00:00",
-    "EURAUD_H4": "2026-12-28 00:00",
-    "EURAUD_D1": "2026-12-25 00:00",
-    "EURCAD_H4": "2026-12-28 00:00",
-    "EURCAD_D1": "2026-12-25 00:00",
-    "EURCHF_H4": "2026-12-28 00:00",
-    "EURCHF_D1": "2026-12-25 00:00",
-    "EURGBP_H4": "2026-12-28 00:00",
-    "EURGBP_D1": "2026-12-25 00:00",
-    "EURJPY_H4": "2026-12-28 00:00",
-    "EURJPY_D1": "2026-12-25 00:00",
-    "EURNZD_H4": "2026-12-28 00:00",
-    "EURNZD_D1": "2026-12-25 00:00",
-    "EURUSD_H4": "2026-12-28 00:00",
-    "EURUSD_D1": "2026-12-25 00:00",
-    "GBPAUD_H4": "2026-12-28 00:00",
-    "GBPAUD_D1": "2026-12-25 00:00",
-    "GBPCAD_H4": "2026-12-28 00:00",
-    "GBPCAD_D1": "2026-12-25 00:00",
-    "GBPCHF_H4": "2026-12-28 00:00",
-    "GBPCHF_D1": "2026-12-25 00:00",
-    "GBPJPY_H4": "2026-12-28 00:00",
-    "GBPJPY_D1": "2026-12-25 00:00",
-    "GBPNZD_H4": "2026-12-28 00:00",
-    "GBPNZD_D1": "2026-12-25 00:00",
-    "GBPUSD_H4": "2026-12-28 00:00",
-    "GBPUSD_D1": "2026-12-25 00:00",
-    "NZDCAD_H4": "2026-12-28 00:00",
-    "NZDCAD_D1": "2026-12-25 00:00",
-    "NZDCHF_H4": "2026-12-28 00:00",
-    "NZDCHF_D1": "2026-12-25 00:00",
-    "NZDJPY_H4": "2026-12-28 00:00",
-    "NZDJPY_D1": "2026-12-25 00:00",
-    "NZDUSD_H4": "2026-12-28 00:00",
-    "NZDUSD_D1": "2026-12-25 00:00",
-    "USDCAD_H4": "2026-12-28 00:00",
-    "USDCAD_D1": "2026-12-25 00:00",
-    "USDCHF_H4": "2026-12-28 00:00",
-    "USDCHF_D1": "2026-12-25 00:00",
-    "USDJPY_H4": "2026-12-28 00:00",
-    "USDJPY_D1": "2026-12-25 00:00"
+    "AUDCAD_H4": "2026-12-29 00:00",
+    "AUDCAD_D1": "2026-12-28 00:00",
+    "AUDCHF_H4": "2026-12-29 00:00",
+    "AUDCHF_D1": "2026-12-28 00:00",
+    "AUDJPY_H4": "2026-12-29 00:00",
+    "AUDJPY_D1": "2026-12-28 00:00",
+    "AUDNZD_H4": "2026-12-29 00:00",
+    "AUDNZD_D1": "2026-12-28 00:00",
+    "AUDUSD_H4": "2026-12-29 00:00",
+    "AUDUSD_D1": "2026-12-28 00:00",
+    "CADCHF_H4": "2026-12-29 00:00",
+    "CADCHF_D1": "2026-12-28 00:00",
+    "CADJPY_H4": "2026-12-29 00:00",
+    "CADJPY_D1": "2026-12-28 00:00",
+    "CHFJPY_H4": "2026-12-29 00:00",
+    "CHFJPY_D1": "2026-12-28 00:00",
+    "EURAUD_H4": "2026-12-29 00:00",
+    "EURAUD_D1": "2026-12-28 00:00",
+    "EURCAD_H4": "2026-12-29 00:00",
+    "EURCAD_D1": "2026-12-28 00:00",
+    "EURCHF_H4": "2026-12-29 00:00",
+    "EURCHF_D1": "2026-12-28 00:00",
+    "EURGBP_H4": "2026-12-29 00:00",
+    "EURGBP_D1": "2026-12-28 00:00",
+    "EURJPY_H4": "2026-12-29 00:00",
+    "EURJPY_D1": "2026-12-28 00:00",
+    "EURNZD_H4": "2026-12-29 00:00",
+    "EURNZD_D1": "2026-12-28 00:00",
+    "EURUSD_H4": "2026-12-29 00:00",
+    "EURUSD_D1": "2026-12-28 00:00",
+    "GBPAUD_H4": "2026-12-29 00:00",
+    "GBPAUD_D1": "2026-12-28 00:00",
+    "GBPCAD_H4": "2026-12-29 00:00",
+    "GBPCAD_D1": "2026-12-28 00:00",
+    "GBPCHF_H4": "2026-12-29 00:00",
+    "GBPCHF_D1": "2026-12-28 00:00",
+    "GBPJPY_H4": "2026-12-29 00:00",
+    "GBPJPY_D1": "2026-12-28 00:00",
+    "GBPNZD_H4": "2026-12-29 00:00",
+    "GBPNZD_D1": "2026-12-28 00:00",
+    "GBPUSD_H4": "2026-12-29 00:00",
+    "GBPUSD_D1": "2026-12-28 00:00",
+    "NZDCAD_H4": "2026-12-29 00:00",
+    "NZDCAD_D1": "2026-12-28 00:00",
+    "NZDCHF_H4": "2026-12-29 00:00",
+    "NZDCHF_D1": "2026-12-28 00:00",
+    "NZDJPY_H4": "2026-12-29 00:00",
+    "NZDJPY_D1": "2026-12-28 00:00",
+    "NZDUSD_H4": "2026-12-29 00:00",
+    "NZDUSD_D1": "2026-12-28 00:00",
+    "USDCAD_H4": "2026-12-29 00:00",
+    "USDCAD_D1": "2026-12-28 00:00",
+    "USDCHF_H4": "2026-12-29 00:00",
+    "USDCHF_D1": "2026-12-28 00:00",
+    "USDJPY_H4": "2026-12-29 00:00",
+    "USDJPY_D1": "2026-12-28 00:00"
   },
   "status": "OK"
 }
