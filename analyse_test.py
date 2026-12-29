@@ -13,12 +13,13 @@ import bisect
 import csv
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 import bollinger_check as bc
 import fetch_forex as ff
 
-VERSION = "0.5.2 (2026-12-29)"
+VERSION = "0.5.3 (2026-12-29)"
 UTC = timezone.utc
 OUT = os.environ.get("AN_OUT_DIR", "test_analyse")
 
@@ -601,7 +602,20 @@ def main():
             # Comme la production : on s'arrete a la derniere heure de la veille (minuit UTC). Les heures du
             # jour en cours ne sont pas dans le cache et obligeraient a telecharger chez Dukascopy (lent, fragile).
             minuit_utc = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
-            h1 = bc.load_h1(pair, minuit_utc, now_utc - timedelta(days=hist_jours))
+            # Mois anciens (historique > 330 jours) : telecharges un a un, et gardes dans test_bollinger/cache.
+            # Si Dukascopy expire, on reprend aussitot (les mois deja recuperes sont reutilises), tant que
+            # le lancement a moins de 12 minutes ; ainsi un seul lancement suffit le plus souvent.
+            debut_essais = time.monotonic()
+            essai = 0
+            while True:
+                essai += 1
+                try:
+                    h1 = bc.load_h1(pair, minuit_utc, now_utc - timedelta(days=hist_jours))
+                    break
+                except Exception as e_dl:
+                    if essai >= 8 or time.monotonic() - debut_essais > 12 * 60 or "ecuperation" in str(e_dl):
+                        raise
+                    ff.log(f"{pair} : essai {essai} interrompu ({e_dl}) ; reprise avec les mois deja recuperes")
             fins_h1.append(h1[-1]["utc"])
             h1 = bc.to_server_time(h1, None)
             h4 = bc.build_bars(h1, now_srv, "H4")
