@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 import bollinger_check as bc
 import fetch_forex as ff
 
-VERSION = "0.5 (2026-12-28)"
+VERSION = "0.5.2 (2026-12-29)"
 UTC = timezone.utc
 OUT = os.environ.get("AN_OUT_DIR", "test_analyse")
 
@@ -37,12 +37,13 @@ P = {
     "SIGNES_TIENT": 3,                 # nombre de signes pour rester « OK » (respirations tolérées)
     "PENTE_T": 0.06,                   # pente minimale d'une bande sur 2 bougies, en % de la moyenne
     "INTESTIN_DEPL": 0.25,             # rapport de déplacement (en valeur absolue) sous lequel il n'y a pas de tendance
-    "PERIODES": [((12, 20), (1, 5), "fin d'annee : mouvements dus aux clotures de positions, pas de tendance de fond")],
+    "PERIODES": [((12, 20), (1, 5), "fin d'annee : liquidite reduite, mouvements pouvant venir de clotures de positions")],
     "GAP_JOURS": 4,                    # respiration tolérée (jours KO de suite) pour la date de départ
     "PIVOT_K": {"D1": 2, "H4": 3},     # un sommet (creux) = plus haut (bas) que K bougies de chaque côté
     "DEPART_FENETRE": 12,              # bougies suivant le début d'un H4 OK où l'on mesure la taille des corps
     "SERRE_DUREE_MAX": 300,            # plafond du comptage de la durée d'un resserrement
     "MEMOIRE": {"D1": 10, "H4": 18},   # interruption tolérée (bougies réelles) dans un mouvement de fond
+    "ECHAUFFEMENT": 15,                # bougies après la première bougie évaluable dont les états restent peu fiables (indicateurs récursifs)
     "RUPTURE_PONCTUELLE": 6,           # reprise dans le même sens en <= 6 bougies H4 : rupture ponctuelle
     "RUPTURE_RECENTE": 12,             # rupture sans reprise depuis <= 12 bougies H4 : rupture récente
     "REPRISE_FENETRE": 24,             # au-delà de 24 bougies H4 après la rupture, on n'en parle plus
@@ -109,7 +110,10 @@ def deplacement(S, i, tf):
     if i - n < 0 or S["mid"][i - n] is None:
         return None
     larg = [S["up"][k] - S["lo"][k] for k in range(i - n + 1, i + 1)]
-    return (S["mid"][i] - S["mid"][i - n]) / (sum(larg) / len(larg))
+    moy = sum(larg) / len(larg)
+    if moy <= 1e-9 * max(abs(S["mid"][i]), 1e-12):     # bandes nulles ou quasi nulles : rapport non défini
+        return None
+    return (S["mid"][i] - S["mid"][i - n]) / moy
 
 
 def kaufman(S, i, tf):
@@ -120,7 +124,7 @@ def kaufman(S, i, tf):
         return None
     cl = [b["close"] for b in S["bars"][i - n:i + 1]]
     chemin = sum(abs(b - a) for a, b in zip(cl, cl[1:]))
-    return abs(cl[-1] - cl[0]) / chemin if chemin > 0 else 0.0
+    return abs(cl[-1] - cl[0]) / chemin if chemin > 1e-12 * max(abs(cl[-1]), 1e-12) else None   # aucun mouvement : non défini
 
 
 def sortie_a(S, i, d):
@@ -321,7 +325,9 @@ def debut_serie(E, i):
 
 def memoire(E, real, i, d, tol):
     """Mouvement de fond : suite de bougies OK de même sens, avec des interruptions d'au plus tol bougies réelles.
-    Retourne (début, nombre d'interruptions, sens) ou None s'il n'y a pas eu de bougie OK dans les tol dernières.
+    Retourne (début, nombre d'interruptions, sens, limite) ou None s'il n'y a pas eu de bougie OK dans les tol dernières.
+    limite = True si le mouvement remonte jusqu'aux premières bougies évaluables de l'historique : son ancienneté
+    réelle peut être plus grande (l'historique glissant de 325 jours ne montre pas son origine).
     d = None : le sens est celui de la dernière bougie OK trouvée."""
     gap, k, last = 0, i, None
     while k >= 0:
@@ -338,10 +344,14 @@ def memoire(E, real, i, d, tol):
         return None
     d = E[last]["dir"]
     debut, interr, gap, en_trou, k = last, 0, 0, False, last - 1
+    limite = False
     while k >= 0:
         if real[k]:
             e = E[k]
-            if e and e["ok"] and e["dir"] == d:
+            if e is None:                  # on a atteint les bougies que l'historique ne permet pas d'évaluer
+                limite = True
+                break
+            if e["ok"] and e["dir"] == d:
                 if en_trou:
                     interr += 1
                     en_trou = False
@@ -352,7 +362,9 @@ def memoire(E, real, i, d, tol):
                 if gap > tol:
                     break
         k -= 1
-    return debut, interr, d
+    premiere = next((j for j, e in enumerate(E) if e is not None), 0)
+    limite = limite or k < 0 or min(debut, k) < premiere + P["ECHAUFFEMENT"]
+    return debut, interr, d, limite
 
 
 def synthese(pair, bars_h4, bars_d1):
@@ -492,9 +504,11 @@ def synthese(pair, bars_h4, bars_d1):
         "d1_mouvement_sens": nom_dir[m_d1[2]] if m_d1 else "",
         "d1_mouvement_depuis": _jour(d1b[m_d1[0]]) if m_d1 else "",
         "d1_respirations": m_d1[1] if m_d1 else "",
+        "d1_anciennete_limitee": ("oui" if m_d1[3] else "non") if m_d1 else "",
         "h4_mouvement_sens": nom_dir[m_h4[2]] if m_h4 else "",
         "h4_mouvement_depuis": f"{bars_h4[m_h4[0]]['utc']:%Y-%m-%d %H:%M}" if m_h4 else "",
         "h4_respirations": m_h4[1] if m_h4 else "",
+        "h4_anciennete_limitee": ("oui" if m_h4[3] else "non") if m_h4 else "",
         "h4_evenement": evenement,
         "precurseur": prec,
         "precurseur_bougies_h4": prec_n or "",
@@ -531,8 +545,8 @@ def synthese(pair, bars_h4, bars_d1):
 
 
 COLONNES = ["pair", "statut", "direction", "h4_ok", "d1_ok", "jours_consecutifs_h4_d1_ok", "tendance_depuis",
-            "d1_mouvement_sens", "d1_mouvement_depuis", "d1_respirations",
-            "h4_mouvement_sens", "h4_mouvement_depuis", "h4_respirations", "h4_evenement",
+            "d1_mouvement_sens", "d1_mouvement_depuis", "d1_respirations", "d1_anciennete_limitee",
+            "h4_mouvement_sens", "h4_mouvement_depuis", "h4_respirations", "h4_anciennete_limitee", "h4_evenement",
             "precurseur", "precurseur_bougies_h4", "h4_ok_depuis", "h4_ok_nb_bougies", "h4_depart_corps_max",
             "h4_depart_mesure_complete", "phase1_serree_avant_h4", "structure_h4", "structure_d1",
             "h4_bougies_hors_canal", "h4_phase", "h4_phase_direction", "h4_phase_age",
@@ -584,7 +598,10 @@ def main():
     rows, echecs, fins_h1 = [], 0, []
     for pair in pairs:
         try:
-            h1 = bc.load_h1(pair, now_utc, now_utc - timedelta(days=hist_jours))
+            # Comme la production : on s'arrete a la derniere heure de la veille (minuit UTC). Les heures du
+            # jour en cours ne sont pas dans le cache et obligeraient a telecharger chez Dukascopy (lent, fragile).
+            minuit_utc = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
+            h1 = bc.load_h1(pair, minuit_utc, now_utc - timedelta(days=hist_jours))
             fins_h1.append(h1[-1]["utc"])
             h1 = bc.to_server_time(h1, None)
             h4 = bc.build_bars(h1, now_srv, "H4")
