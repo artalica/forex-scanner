@@ -1,5 +1,5 @@
-# analyse_test.py version 0.5.2 (2026-12-29) - TEST, seuils non validés
-# genere le 2026-12-29 06:50 UTC ; paires analysees : 1 sur 1
-# commit : 00e53a4c72 ; historique H1 : 480 jours demandes ; derniere heure H1 (la plus ancienne des paires) : 2026-12-28 23:00 UTC
+# analyse_test.py version 0.5.3 (2026-12-29) - TEST, seuils non validés
+# genere le 2026-12-29 06:58 UTC ; paires analysees : 0 sur 1
+# commit : 3904a7bab7 ; historique H1 : 880 jours demandes ; derniere heure H1 (la plus ancienne des paires) : inconnue
 pair,statut,direction,h4_ok,d1_ok,jours_consecutifs_h4_d1_ok,tendance_depuis,d1_mouvement_sens,d1_mouvement_depuis,d1_respirations,d1_anciennete_limitee,h4_mouvement_sens,h4_mouvement_depuis,h4_respirations,h4_anciennete_limitee,h4_evenement,precurseur,precurseur_bougies_h4,h4_ok_depuis,h4_ok_nb_bougies,h4_depart_corps_max,h4_depart_mesure_complete,phase1_serree_avant_h4,structure_h4,structure_d1,h4_bougies_hors_canal,h4_phase,h4_phase_direction,h4_phase_age,d1_phase,d1_phase_direction,signes_h4,signes_d1,deplacement_h4,deplacement_d1,kaufman_h4,kaufman_d1,largeur_h4_pct,largeur_d1_pct,t3cci_h4,t3cci_d1,accord_d1_h4,h4_contre_depuis,h4_position_bandes,cci_h4,cci_d1,tm_h4,tm_d1,canal_h4,canal_d1,periode_particuliere,derniere_bougie_d1,derniere_bougie_h4,remarque
-AUDUSD,d1_h4_contre,baissiere,non,oui,0,,baissiere,2026-11-16,0,non,haussiere,2026-12-22 20:00,1,non,,,,2026-12-28 20:00,1,0.24,non,oui,H+B-,H-B-,0,1,baissiere,40,4,baissiere,serie+sniper+tm+deplacement,sniper+tm+deplacement,0.709,-0.464,0.100,0.072,0.629,2.965,75.8,-63.0,contre,1,68,hausse,baisse,bleu,rouge,au_dessus_touche,en_dessous_nettement,"fin d'annee : liquidite reduite, mouvements pouvant venir de clotures de positions",2026-12-28,2026-12-28 20:00,
+USDJPY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,NON_ANALYSE : téléchargement impossible (HTTP 503) : https://datafeed.dukascopy.com/datafeed/USDJPY/2025/09/BID_candles_hour_1.bi5
