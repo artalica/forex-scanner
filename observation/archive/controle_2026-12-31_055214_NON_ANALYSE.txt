@@ -1,0 +1,7 @@
+statut_observation : NON_ANALYSE
+genere_utc : 2027-01-01 05:52:14
+date_des_donnees : 2026-12-31
+declencheur : workflow_run
+raison : production non réussie (failure)
+
+# controle : production_conclusion : ECHEC : le workflow de production s'est terminé par : failure
