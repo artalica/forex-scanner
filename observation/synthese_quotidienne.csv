@@ -1,12 +1,17 @@
 # observation quotidienne - statut_observation : NON_ANALYSE
 # date_des_donnees : 2026-12-31 (dernier jour complet, UTC)
-# genere_utc : 2027-01-01 05:52:14
-# declencheur : workflow_run
-# production_generee_utc : inconnue
-# production_statut : inconnu
+# genere_utc : 2027-01-01 07:40:41
+# declencheur : schedule
+# production_generee_utc : 2027-01-01 05:41:46
+# production_statut : FAILED
 # programme : analyse_test.py version 0.5.3 (2026-12-29) ; sha256 9526533194881a2bec8b2f764354e4b057fffd0d74d256014cbd0ef96dbe1e7b
 # controleur : controle_observation.py version 1.0 (2026-12-29)
 # lecture : verifier d'abord statut_observation, puis date_des_donnees (= la veille, en UTC) et genere_utc ; une valeur differente signifie que la synthese n'est pas celle du jour
-# raison : production non réussie (failure)
-# controle : production_conclusion : ECHEC : le workflow de production s'est terminé par : failure
+# raison : contrôle préalable échoué : production_statut (statut 'FAILED', 0 paires OK sur 28, 28 en échec) ; production_dernieres_bougies (attendues D1 2026-12-31 00:00, H4 2027-01-01 00:00 ; écarts : EURUSD_D1=None, EURUSD_H4=None, EURGBP_D1=None, EURGBP_H4=None, EURJPY_D1=None, EURJPY_H4=None) ; production_csv (data/forex_candles.csv absent)
+# controle : programme_empreinte : OK : sha256 952653319488
+# controle : programme_version : OK : version '0.5.3 (2026-12-29)', attendue '0.5.3 (2026-12-29)'
+# controle : production_statut : ECHEC : statut 'FAILED', 0 paires OK sur 28, 28 en échec
+# controle : production_fraicheur : OK : données générées le 2027-01-01 05:41:46 UTC, âge 2.0 h, date du jour 2027-01-01
+# controle : production_dernieres_bougies : ECHEC : attendues D1 2026-12-31 00:00, H4 2027-01-01 00:00 ; écarts : EURUSD_D1=None, EURUSD_H4=None, EURGBP_D1=None, EURGBP_H4=None, EURJPY_D1=None, EURJPY_H4=None
+# controle : production_csv : ECHEC : data/forex_candles.csv absent
 pair,statut,direction,h4_ok,d1_ok,jours_consecutifs_h4_d1_ok,tendance_depuis,d1_mouvement_sens,d1_mouvement_depuis,d1_respirations,d1_anciennete_limitee,h4_mouvement_sens,h4_mouvement_depuis,h4_respirations,h4_anciennete_limitee,h4_evenement,precurseur,precurseur_bougies_h4,h4_ok_depuis,h4_ok_nb_bougies,h4_depart_corps_max,h4_depart_mesure_complete,phase1_serree_avant_h4,structure_h4,structure_d1,h4_bougies_hors_canal,h4_phase,h4_phase_direction,h4_phase_age,d1_phase,d1_phase_direction,signes_h4,signes_d1,deplacement_h4,deplacement_d1,kaufman_h4,kaufman_d1,largeur_h4_pct,largeur_d1_pct,t3cci_h4,t3cci_d1,accord_d1_h4,h4_contre_depuis,h4_position_bandes,cci_h4,cci_d1,tm_h4,tm_d1,canal_h4,canal_d1,periode_particuliere,derniere_bougie_d1,derniere_bougie_h4,remarque
