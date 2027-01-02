@@ -1,94 +1,94 @@
 {
   "program_version": "6.3 (cache des jours M1 des la fin du jour, sans requete du jour en cours, 2026-12-23)",
-  "generated_at_utc": "2027-01-01 05:41:46",
+  "generated_at_utc": "2027-01-02 05:35:25",
   "time_convention": "date/time = heure serveur (New York + 7h : GMT+2 hiver, GMT+3 ete); utc_datetime = ouverture en UTC",
   "candles_per_series": 200,
   "pairs_requested": 28,
   "pairs_ok": [],
   "pairs_failed": {
     "EURUSD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "EURGBP": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "EURJPY": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "EURCHF": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "EURCAD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "EURAUD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "EURNZD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "GBPUSD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "GBPJPY": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "GBPCHF": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "GBPCAD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "GBPAUD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "GBPNZD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "USDJPY": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "USDCHF": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "USDCAD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "AUDUSD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "AUDJPY": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "AUDCHF": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "AUDCAD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "AUDNZD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "NZDUSD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "NZDJPY": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "NZDCHF": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "NZDCAD": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "CADJPY": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "CADCHF": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ],
     "CHFJPY": [
-      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 7 h)"
+      "données trop anciennes : dernière bougie H1 = 2026-12-31 21:00 UTC (retard 24 h)"
     ]
   },
   "warnings": {
@@ -138,11 +138,11 @@
       "complément H1 absent (recent_h1/USDCHF.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée - cause : TypeError | Cannot read properties of undefined (reading '0')"
     ],
     "USDCAD": [
-      "complément H1 absent (recent_h1/USDCAD.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée - cause : TypeError | Cannot read properties of undefined (reading '0')",
-      "5 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (5 min), 12-24 23:00 (8 min), 12-25 00:00 (16 min), 12-25 04:00 (8 min) (UTC)"
+      "complément H1 absent (recent_h1/USDCAD.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée - cause : TypeError | Cannot read properties of undefined (reading '0')"
     ],
     "AUDUSD": [
-      "complément H1 absent (recent_h1/AUDUSD.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée - cause : TypeError | Cannot read properties of undefined (reading '0')"
+      "complément H1 absent (recent_h1/AUDUSD.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée - cause : TypeError | Cannot read properties of undefined (reading '0')",
+      "7 bougie(s) H1 reconstruite(s) depuis M1 avec moins de 30 minutes réelles - ex. 12-24 22:00 (22 min), 12-24 23:00 (19 min), 12-25 00:00 (15 min), 12-25 01:00 (24 min) (UTC)"
     ],
     "AUDJPY": [
       "complément H1 absent (recent_h1/AUDJPY.json introuvable) : l'étape 'Récupérer les heures H1 récentes' n'a pas tourné ou a échoué (voir _status.json) ; aucune heure ne sera ajoutée - cause : TypeError | Cannot read properties of undefined (reading '0')"
@@ -480,26 +480,6 @@
       "h1_from_m1": 0
     },
     "USDCAD": {
-      "records": 7808,
-      "filler": 2086,
-      "filler_on_weekend": 2086,
-      "real_on_weekend": 0,
-      "records_on_weekend": 2086,
-      "weekly_first_real_hour": {
-        "Mon 00h": 48
-      },
-      "alt": {
-        "status": "absent",
-        "added": 0,
-        "replaced_thin": 0,
-        "compared": 0,
-        "conflicts": 0,
-        "max_diff_pips": 0.0,
-        "rejected": 0
-      },
-      "h1_from_m1": 536
-    },
-    "AUDUSD": {
       "records": 8016,
       "filler": 2294,
       "filler_on_weekend": 2278,
@@ -518,6 +498,26 @@
         "rejected": 0
       },
       "h1_from_m1": 0
+    },
+    "AUDUSD": {
+      "records": 7808,
+      "filler": 2086,
+      "filler_on_weekend": 2086,
+      "real_on_weekend": 0,
+      "records_on_weekend": 2086,
+      "weekly_first_real_hour": {
+        "Mon 00h": 48
+      },
+      "alt": {
+        "status": "absent",
+        "added": 0,
+        "replaced_thin": 0,
+        "compared": 0,
+        "conflicts": 0,
+        "max_diff_pips": 0.0,
+        "rejected": 0
+      },
+      "h1_from_m1": 536
     },
     "AUDJPY": {
       "records": 8016,
