@@ -1,0 +1,12 @@
+statut_observation : NON_ANALYSE
+genere_utc : 2027-01-02 07:26:20
+date_des_donnees : 2027-01-01
+declencheur : schedule
+raison : contrôle préalable échoué : production_statut (statut 'FAILED', 0 paires OK sur 28, 28 en échec) ; production_dernieres_bougies (attendues D1 2027-01-01 00:00, H4 2027-01-01 20:00 ; écarts : EURUSD_D1=None, EURUSD_H4=None, EURGBP_D1=None, EURGBP_H4=None, EURJPY_D1=None, EURJPY_H4=None) ; production_csv (data/forex_candles.csv absent)
+
+# controle : programme_empreinte : OK : sha256 952653319488
+# controle : programme_version : OK : version '0.5.3 (2026-12-29)', attendue '0.5.3 (2026-12-29)'
+# controle : production_statut : ECHEC : statut 'FAILED', 0 paires OK sur 28, 28 en échec
+# controle : production_fraicheur : OK : données générées le 2027-01-02 05:35:25 UTC, âge 1.8 h, date du jour 2027-01-02
+# controle : production_dernieres_bougies : ECHEC : attendues D1 2027-01-01 00:00, H4 2027-01-01 20:00 ; écarts : EURUSD_D1=None, EURUSD_H4=None, EURGBP_D1=None, EURGBP_H4=None, EURJPY_D1=None, EURJPY_H4=None
+# controle : production_csv : ECHEC : data/forex_candles.csv absent
